@@ -34,6 +34,7 @@
       {{ with .GetTerms "tags" }}<div><dt>분야</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}</dd></div>{{ end }}
       {{ with .Params.source_url }}<div><dt>원문</dt><dd><a href="{{ . }}">{{ . | replaceRE `^https?://(www\.)?` "" | strings.TrimSuffix "/" }}</a></dd></div>{{ end }}
       {{ with .Params.source_newsletter }}<div><dt>원문 소개</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ if eq .Section "news" }}<div><dt>작성 방식</dt><dd><mark>AI로 정리한 글</mark></dd></div>{{ end }}
     </dl>
   </header>
 
