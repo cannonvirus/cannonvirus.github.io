@@ -11,7 +11,7 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 
 머리말 항목은 `title`, `date`, `description`, `tags`, `draft`입니다. `description`은 검색 결과에 표시되는 문구입니다.
 
-개발일지(Projects 구역)와 Weekly 구역 글의 작성 기준(내용, 문체, 제목과 문구, 그림)은 비공개 VISER 저장소의 `docs/writing-guide.md`를 정본으로 따릅니다.
+개발일지(Projects 구역)와 Weekly 구역 글의 작성 기준(내용, 문체, 제목과 문구, 그림)은 비공개 서재(seojae) 저장소의 `docs/blog-style-guide-ko.md`를 정본으로 따릅니다.
 
 ## 미리보기
 
@@ -68,21 +68,14 @@ GoatCounter를 씁니다. 가입할 때 정한 사이트 코드를 `hugo.yaml`�
 - 목록 제목(2026-10-20): 첫 화면·News·Projects 목록의 글 제목은 Pretendard로 쓰고 밑줄은 가리킬 때만 긋습니다.
 - 2026-10-17 개편(분야·연재 분류, 주차별·연재별 목록, 옆 목차·읽기 진행률(`assets/reading.js`), 글꼴 구분, 보고서형 글 `layout: report`, 인쇄 색): 변경 목록과 적용 순서는 `docs/design-20261017.md`에 있습니다.
 
-## News 글 (VISER 주간 보고서)
+## News 글 (서재 주간 기사)
 
-News 구역의 글은 VISER가 만든다. 이 저장소에서 손으로 고치지 않는다. 고칠 것이 있으면 VISER에 피드백을 주고
-다시 만든다. 절차와 규칙은 VISER 저장소의 `docs/weekly.md` "블로그 게시"에 있다.
+News 구역의 글은 서재(seojae, 2026-11 전 이름 VISER)가 만든다. 이 저장소에서 손으로 고치지 않는다. 고칠 것이 있으면 서재에 피드백을 주고
+다시 만든다. 절차와 규칙은 서재 저장소의 `docs/weekly-ko.md`에 있다.
 
 예외 1회(2026-10-17): 태그 개편으로 News 14편의 머리말 `tags` 줄만 `docs/design-20261017-migrate.py`로 바꿨다.
-VISER로 다시 게시하면 체크가 남아 있는 글만 다시 쓰이므로 14편 전체를 한 번에 바꾸려고 이 방법을 썼다(사용자 결정).
-본문은 바꾸지 않았다. 이후 태그는 다시 VISER가 붙인다. VISER의 태그 목록을 바꾸기 전에는 News 글을 다시 게시하지 않는다(`docs/design-20261017.md` 2.5절·5절).
+당시 VISER로 다시 게시하면 체크가 남아 있는 글만 다시 쓰이므로 14편 전체를 한 번에 바꾸려고 이 방법을 썼다(사용자 결정).
+본문은 바꾸지 않았다(`docs/design-20261017.md` 2.5절, 5절).
 
-```powershell
-# VISER 저장소에서 실행한다
-uv run python monitor.py    # b 주간 보고서 → 주간 페이지에서 실을 글을 체크 → c 블로그에서 y로 게시
-```
-
-- VISER 주간 보고서 페이지에서 블로그에 실을 글을 체크한다. 체크한 글만 이 저장소에 온다.
-- 모니터의 `c`가 체크한 글을 보여 주고 `y`를 받으면 `content/news/<주차>-<이름>/`에 쓰고 그 폴더만 커밋·푸시한다.
-- 초안 단계는 없다. 체크를 풀어도 게시한 글은 내려가지 않는다.
-- 분야 태그는 VISER가 붙인다. 목록은 VISER의 `src/tasks/blog_tags.py`에 있다.
+- 서재의 `weekly-blog`가 주간 기사를 `content/news/<주차>-<이름>/`에 쓰고 커밋, 푸시한다.
+- W38~W43 News 글 끝줄의 VISER는 당시 이름이라 그대로 둔다. `content/projects/viser-*` 개발일지도 당시 이름으로 둔다.
