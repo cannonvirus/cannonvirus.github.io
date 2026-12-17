@@ -70,8 +70,10 @@ footer{border-top:1px solid var(--ink);padding:23px 0 42px;color:var(--dim);font
 blockquote{margin-inline:0;padding:3px 0 3px 18px;border-left:3px solid var(--brand);font-size:.94em;color:#415353}
 blockquote p+p{margin-top:.7em}
 .copy pre,.table-scroll{overflow:auto;max-width:100%;font-size:.89em}
-table{border-collapse:collapse;width:100%;white-space:nowrap}
-td,th{padding:6px 14px;border-bottom:1px solid var(--rule);text-align:left}
+/* 칸 안의 글은 낱말 단위로 줄을 바꾸고, 값과 단위(.nw)만 한 줄로 묶는다. */
+table{border-collapse:collapse;width:100%;overflow-wrap:break-word}
+td,th{padding:7px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top;line-height:1.6}
+td .nw{white-space:nowrap}
 th{background:var(--wash)}
 .copy aside,.copy details{padding:18px 22px;font-size:.96em;border-radius:10px;background:var(--wash)}
 .copy details{border:1px solid var(--rule);background:none}
@@ -88,6 +90,7 @@ header nav{font-size:15px;gap:17px}header nav svg{display:none}
 .heading{margin-bottom:12px}.heading h1{font-size:28px}.all{font-size:14px}
 .info{margin:15px 0 10px}.feature h2{max-width:none;min-height:0;font-size:24px}.feature{padding-bottom:17px}.sub{padding:14px 0;min-height:80px}
 .narrow{margin:25px auto 54px}.pagehead{font-size:32px}.group h2{font-size:21px}.rowlink h3{font-size:17px}.copy{font-size:17px}.copy aside,.copy details{padding:15px}.reader .info{margin-top:20px}
+td,th{padding:6px 8px}
 }
 @media(max-width:375px){.logo{font-size:18px}header nav{gap:12px;font-size:14px}.logo svg{width:23px}.info,time{font-size:13px}.sub h3{font-size:16px}}
 @media print{header,footer,.back,.related{display:none}.wrap{width:auto}body{background:white}}
@@ -112,11 +115,11 @@ header nav a[aria-current]{box-shadow:inset 0 -2px var(--brand)}
 .toc-inline a:hover,.byline a:hover{text-decoration:underline}
 .copy dd{margin:0 0 .8em}
 .copy pre{background:#152727;color:#f5f7f7;padding:1.2em;border-radius:8px;line-height:1.6;letter-spacing:normal}
-.copy code,.copy pre{font-family:"CV Box","CV Coding",Consolas,monospace}
+.copy code,.copy pre,.lead code{font-family:"CV Box","CV Coding",Consolas,monospace}
 .copy :not(pre)>code{background:var(--wash);padding:2px 4px}
 .copy pre code{padding:0;background:none}
-.copy .code-title{display:flex;justify-content:space-between;color:#b2e3d4}
-.copy .copy-button{cursor:pointer}
+.copy .code-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.86em;color:var(--dim)}
+.copy .copy-button{cursor:pointer;padding:3px 10px;border:1px solid var(--rule);border-radius:5px;background:none;color:inherit;font:inherit}
 .copy math[display=block],.copy .math-display{display:block;overflow-x:auto;max-width:100%}
 .copy .is-pick,mark{background:var(--pale);color:var(--brand)}
 .copy .table-scroll{overscroll-behavior-x:contain}
@@ -127,6 +130,8 @@ header nav a[aria-current]{box-shadow:inset 0 -2px var(--brand)}
   .rowlink{gap:10px}.rowlink time{font-size:12px}
   .chips a{font-size:14px;padding:6px 10px}
   .related{font-size:14px;gap:12px}
+  table:has(th:nth-child(4)){font-size:.96em}
+  table:has(th:nth-child(4)) :is(td,th){padding:6px 4px}
 }
 @media(max-width:340px){header nav{gap:9px}.logo{font-size:16px}.logo svg{margin-right:3px}}
 @media print{.table-scroll,.copy pre{white-space:pre-wrap;overflow:visible}table{white-space:normal}}
