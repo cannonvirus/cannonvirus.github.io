@@ -1,6 +1,7 @@
 ---
 title: 로컬 AI 벤치
 description: 로컬 모델을 같은 문항과 같은 채점기로 견준 결과를 모았다.
+draft: true
 ---
 
 ## 공통 기준
