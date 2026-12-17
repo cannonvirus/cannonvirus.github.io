@@ -4,7 +4,7 @@ date: 2026-10-14T12:00:00+09:00
 description: "VISER는 매일 많이 하는 작은 일은 내 PC의 로컬 모델에, 가끔 하는 긴 글은 구독으로 쓰는 Claude Opus에 맡기고, 유료 API는 매일 쓰지 않는다."
 tags: []
 series: ["viser"]
-draft: false
+draft: true
 ---
 
 > 이 글은 직접 만들고 있는 개인 프로젝트의 개발 기록입니다. 저장소는 비공개이며, 본문의 수치는 저장소의 기록에서 가져왔습니다.
