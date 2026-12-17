@@ -2,6 +2,9 @@
        글 머리(제목·날짜·분류) 아래를 두 칸으로 나눠 왼쪽에 목차(post-rail), 오른쪽에 본문을 둔다.
        좁은 화면에서는 목차가 본문 위(toc-inline)로 가고, 진행률은 화면 맨 위의 가는 선으로 보인다. */ -}}
 {{ define "main" }}
+{{ if partial "journal/enabled.html" . }}
+  {{ partial "journal/reader.html" . }}
+{{ else }}
 <div id="top-progress" aria-hidden="true"></div>
 <article class="post has-rail" data-pagefind-body data-pagefind-meta="title:{{ .Title }}">
   <header class="post-head">
@@ -42,4 +45,5 @@
     </div>
   </div>
 </article>
+{{ end }}
 {{ end }}

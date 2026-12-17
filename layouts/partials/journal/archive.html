@@ -1,0 +1,29 @@
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ $keys := slice }}
+{{ $groups := newScratch }}
+{{ range $posts }}
+  {{ $meta := partial "journal/meta.html" . }}
+  {{ if not (in $keys $meta.key) }}
+    {{ $keys = $keys | append $meta.key }}
+    {{ $groups.Set $meta.key (slice .) }}
+  {{ else }}
+    {{ $groups.Add $meta.key (slice .) }}
+  {{ end }}
+{{ end }}
+<div class="narrow">
+  <h1 class="pagehead">{{ if eq .Section "news" }}주간뉴스{{ else }}개발일지{{ end }}<small>{{ len $posts }}편</small></h1>
+  <div class="chips">
+    {{ range $keys }}
+      {{ $lead := index ($groups.Get .) 0 }}
+      <a href="#{{ . }}">{{ (partial "journal/meta.html" $lead).name }}</a>
+    {{ end }}
+  </div>
+  {{ range $keys }}
+    {{ $group := $groups.Get . }}
+    {{ $lead := index $group 0 }}
+    <section class="group" id="{{ . }}">
+      <h2>{{ (partial "journal/meta.html" $lead).name }}<small>{{ len $group }}편</small></h2>
+      {{ range $group }}{{ partial "journal/row.html" (dict "style" "rowlink" "page" .) }}{{ end }}
+    </section>
+  {{ end }}
+</div>

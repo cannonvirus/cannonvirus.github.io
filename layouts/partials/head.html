@@ -32,6 +32,7 @@
 
 {{- /* 테마는 css/*.css를 파일마다 따로 실어 글 하나에 요청이 13번이었다(그중 terminal.css는 주석뿐이라 비어 있었다).
        같은 순서(파일 이름순)로 이어 붙여 한 번에 싣는다. 파일을 같은 css/ 폴더에 두어 fonts.css의 ../fonts/ 주소가 그대로 맞는다. */ -}}
+{{ if not (partial "journal/enabled.html" .) }}
 {{ with resources.Match "css/*.css" }}
   {{ $styles := . | resources.Concat "css/theme.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $styles.Permalink }}">
@@ -44,6 +45,8 @@
 {{ if (fileExists "static/style.css") -}}
   <link rel="stylesheet" href="{{ "style.css" | absURL }}">
 {{- end }}
+
+{{ end }}
 
 <!-- Icons -->
 <link rel="shortcut icon" href="{{ "favicon.png" | absURL }}">

@@ -1,0 +1,24 @@
+{{ $content := .Content }}
+{{ $content = $content | replaceRE `(<h[23] id="[^"]+">)(\d+(?:\.\d+)*\.?)\s+` `${1}<span class="sec-no">${2}</span> ` }}
+{{ if eq .Section "news" }}
+  {{ $content = replaceRE `^\s*<blockquote>\s*<p>이 글은 아래 원문을[\s\S]*?</blockquote>\s*` "" $content 1 }}
+{{ end }}
+{{ $content | safeHTML }}
+
+    {{- /* 그림 출처 목록. 같은 출처는 한 줄로 묶는다. */ -}}
+    {{ $bySource := dict }}
+    {{ $order := slice }}
+    {{ range findRE `<span class="fig-source" data-no="\d+">[^<]*</span>` $content }}
+      {{ $no := replaceRE `^.*data-no="(\d+)".*$` "$1" . }}
+      {{ $src := . | plainify | strings.TrimPrefix "출처: " }}
+      {{ if not (in $order $src) }}{{ $order = $order | append $src }}{{ end }}
+      {{ $bySource = merge $bySource (dict $src ((index $bySource $src | default slice) | append $no)) }}
+    {{ end }}
+    {{ with $order }}
+    <div class="report-sources">
+      <div class="box-label">그림 출처</div>
+      <ul>
+        {{ range . }}<li>그림 {{ delimit (index $bySource .) ", " }}: {{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    {{ end }}

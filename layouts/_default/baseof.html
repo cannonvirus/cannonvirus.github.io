@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  {{ partial "head.html" . }}
+</head>
+<body id="top" class="{{ if eq .Section "news" }}news{{ end }}">
+  {{ $journal := partial "journal/enabled.html" . }}
+  {{ if $journal }}
+    <div class="wrap">
+    <a class="skip" href="#main">본문으로 이동</a>
+    {{ partial "journal/header.html" . }}
+  {{ else }}
+    <div class="container center">
+    {{ partial "header.html" . }}
+  {{ end }}
+  <main id="main"{{ if not $journal }} class="content"{{ end }}>
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ if $journal }}
+    <footer><a href="{{ site.Home.RelPermalink }}">© {{ now.Year }} {{ site.Title }}</a><a href="#top">맨 위로 ↑</a></footer>
+    {{ if .IsPage }}
+      {{ with resources.Get "js/code.js" | js.Build | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+    {{ end }}
+    {{ partial "extended_footer.html" . }}
+  {{ else }}
+    {{ partial "footer.html" . }}
+  {{ end }}
+  </div>
+</body>
+</html>

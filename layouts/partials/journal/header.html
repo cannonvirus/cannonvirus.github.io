@@ -1,0 +1,11 @@
+<header>
+  <a class="logo" href="{{ site.Home.RelPermalink }}" aria-label="cannonvirus.log 첫 화면">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#172727" d="M38 10A20 20 0 1 0 38 30L28 24A9 9 0 1 1 28 16Z"/><circle cx="27" cy="20" r="5.4" fill="#f45732"/></svg>cannonvirus<b>.log</b>
+  </a>
+  <nav aria-label="글 분류">
+    {{ range site.Menus.main }}
+      {{ $kind := cond (eq .Identifier "news") "news" "dev" }}
+      <a class="{{ $kind }}" href="{{ .URL }}"{{ if eq $.Section .Identifier }} aria-current="location"{{ end }}>{{ partial "journal/icon.html" $kind }}{{ .Name }}</a>
+    {{ end }}
+  </nav>
+</header>

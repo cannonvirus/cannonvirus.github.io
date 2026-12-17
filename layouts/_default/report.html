@@ -11,6 +11,9 @@
        - 그림 번호와 표 번호는 render-image.html·render-table.html이 이 형식일 때만 붙인다.
        - 그림 출처: 그림 캡션 끝의 "(출처: …)"를 모아 글 끝에 그림 번호와 함께 적는다. */ -}}
 {{ define "main" }}
+{{ if partial "journal/enabled.html" . }}
+  {{ partial "journal/reader.html" . }}
+{{ else }}
 {{ $week := "" }}
 {{ if eq .Section "news" }}{{ $week = partial "week-of.html" . }}{{ end }}
 {{ $content := .Content }}
@@ -79,4 +82,5 @@
   </div>
   </div>
 </article>
+{{ end }}
 {{ end }}

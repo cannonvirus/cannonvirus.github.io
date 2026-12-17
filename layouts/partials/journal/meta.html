@@ -1,0 +1,20 @@
+{{- /* 목록과 글 머리에서 같은 연재명과 회차, 주차를 쓴다. */ -}}
+{{- $name := "기타" -}}
+{{- $key := "other" -}}
+{{- $number := "" -}}
+{{- $title := .Title -}}
+{{- if eq .Section "news" -}}
+  {{- $key = partial "week-of.html" . -}}
+  {{- $name = replaceRE "^([0-9]{4})-W0?([0-9]+)$" "${1}년 ${2}주차" $key -}}
+{{- else -}}
+  {{- with .GetTerms "series" -}}
+    {{- $series := index . 0 -}}
+    {{- $key = $series.Data.Term -}}
+    {{- $name = $series.LinkTitle -}}
+    {{- with partial "series-pos.html" $ -}}{{ $number = printf "%d편" .no }}{{ end -}}
+    {{- $title = replaceRE "^.+ 개발 #[0-9]+: +" "" $title -}}
+  {{- end -}}
+{{- end -}}
+{{- /* 닫는 따옴표 뒤 조사가 다음 줄로 분리되지 않게 한다. */ -}}
+{{- $title = replaceRE "([”’])([가-힣])" "${1}⁠${2}" $title -}}
+{{- return (dict "key" $key "name" $name "number" $number "title" $title) -}}

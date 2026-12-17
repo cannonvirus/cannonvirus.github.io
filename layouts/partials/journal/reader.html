@@ -1,0 +1,41 @@
+{{ $meta := partial "journal/meta.html" . }}
+{{ $news := eq .Section "news" }}
+{{ $report := eq .Layout "report" }}
+{{ $section := .CurrentSection }}
+<article class="narrow reader{{ if and $report .Description }} report--points{{ end }}" data-pagefind-body data-pagefind-meta="title:{{ .Title }}">
+  <a class="back" href="{{ $section.RelPermalink }}#{{ $meta.key }}" data-pagefind-ignore="all">
+    {{ partial "journal/icon.html" "arrow" }}
+    {{ if $news }}주간뉴스{{ else }}개발일지{{ end }} / {{ $meta.name }}
+  </a>
+  {{ partial "journal/info.html" . }}
+  <h1>{{ $meta.title }}</h1>
+  {{ if $news }}
+    <div class="byline">
+      <span>AI로 정리한 글</span>
+      {{ with .Params.source_url }}<a href="{{ . }}">원문 읽기 ↗</a>{{ end }}
+      {{ with .Params.source_newsletter }}<span>{{ . }}</span>{{ end }}
+    </div>
+  {{ end }}
+  {{ if $report }}
+    {{ with .Description }}<aside class="lead"><div class="box-label">요약</div>{{ . | markdownify }}</aside>{{ end }}
+  {{ else }}
+    {{ partial "cover.html" . }}
+  {{ end }}
+  {{ partial "toc-inline.html" . }}
+  <div class="copy post-body post-content">
+    {{ if $report }}{{ partial "journal/report-body.html" . }}{{ else }}{{ .Content }}{{ end }}
+  </div>
+  {{ partial "fold-init.html" . }}
+  <div class="related" data-pagefind-ignore="all">
+    <a href="{{ $section.RelPermalink }}#{{ $meta.key }}">{{ $meta.name }} 목록</a>
+    {{ if $news }}
+      {{ with .PrevInSection }}<a rel="prev" href="{{ .RelPermalink }}" title="{{ .Title }}">← 이전 글</a>{{ end }}
+      {{ with .NextInSection }}<a rel="next" href="{{ .RelPermalink }}" title="{{ .Title }}">다음 글 →</a>{{ end }}
+    {{ else }}
+      {{ with partial "series-pos.html" . }}
+        {{ with .prev }}<a rel="prev" href="{{ .RelPermalink }}" title="{{ .Title }}">← 이전 회</a>{{ end }}
+        {{ with .next }}<a rel="next" href="{{ .RelPermalink }}" title="{{ .Title }}">다음 회 →</a>{{ end }}
+      {{ end }}
+    {{ end }}
+  </div>
+</article>
