@@ -2,6 +2,7 @@
 title: 룰북과 카드 OCR 벤치
 description: 룰북과 카드를 읽는 로컬 OCR 후보 7종을 한국어와 영어 룰북, 카드 번호, 룰북 표, 속도로 견줬다.
 bench: ocr
+draft: true
 ---
 
 ## 측정 방법
