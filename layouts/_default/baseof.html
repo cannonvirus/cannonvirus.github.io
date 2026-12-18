@@ -18,7 +18,7 @@
     {{ block "main" . }}{{ end }}
   </main>
   {{ if $journal }}
-    <footer><a href="{{ site.Home.RelPermalink }}">© {{ now.Year }} {{ site.Title }}</a><a href="#top">맨 위로 ↑</a></footer>
+    <footer><a href="{{ site.Home.RelPermalink }}">© {{ now.Year }} {{ site.Title }}</a><a href="{{ "about/" | relURL }}">소개</a><a href="{{ "index.xml" | relURL }}">RSS</a><a href="https://github.com/cannonvirus">GitHub</a><a href="#top">맨 위로 ↑</a></footer>
     {{ if .IsPage }}
       {{ with resources.Get "js/code.js" | js.Build | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
     {{ end }}

@@ -2,8 +2,8 @@
        색인 대상은 글 본문(data-pagefind-body)이고 목차·연재 목록·관련 글은 뺀다(data-pagefind-ignore). */ -}}
 {{ define "main" }}
 <link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
-<article class="post search-page">
-  <h1 class="post-title">{{ .Title }}</h1>
+<article class="narrow search-page">
+  <h1 class="pagehead">{{ .Title }}</h1>
   <div id="search"></div>
 </article>
 <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>

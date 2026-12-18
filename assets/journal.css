@@ -162,3 +162,16 @@ dialog.zoom::backdrop { background: transparent; }
 dialog.zoom img { height: auto; padding: 0; border: 1px solid var(--rule); border-radius: 0; }
 dialog.zoom p { margin: 0; font-family: "CV Sans",sans-serif; color: var(--dim); font-size: 0.9rem; text-align: center; }
 html:has(dialog.zoom[open]) { overflow: hidden; }
+
+/* 연재, 분야, 검색 화면 */
+footer{flex-wrap:wrap;gap:8px 20px}
+footer a:last-child{margin-left:auto}
+.term-description{color:var(--dim);margin-bottom:16px}
+.series-start{margin-bottom:0}
+.series-start span{font-size:15px;color:var(--dim)}
+.term-list{list-style:none;padding:0;margin:16px 0 36px}
+.term-list li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule)}
+.term-list__name{font-weight:700;color:var(--brand)}
+.term-list__count,.term-list__desc{font-size:14px;color:var(--dim)}
+.term-list__desc{flex-basis:100%}
+.search-page{--pagefind-ui-primary:var(--brand);--pagefind-ui-text:var(--ink);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--rule);--pagefind-ui-tag:var(--wash);--pagefind-ui-border-width:1px;--pagefind-ui-font:"CV Sans","Malgun Gothic",sans-serif}

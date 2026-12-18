@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="narrow">
+  <h1 class="pagehead">{{ site.Params.missingContentMessage | default "페이지를 찾을 수 없습니다." }}</h1>
+  <p class="chips"><a href="{{ site.Home.RelPermalink }}">{{ site.Params.missingBackButtonLabel | default "첫 화면으로" }}</a></p>
+</div>
+{{ end }}

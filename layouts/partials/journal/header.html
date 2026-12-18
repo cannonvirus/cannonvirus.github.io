@@ -5,7 +5,7 @@
   <nav aria-label="글 분류">
     {{ range site.Menus.main }}
       {{ $kind := cond (eq .Identifier "news") "news" "dev" }}
-      <a class="{{ $kind }}" href="{{ .URL }}"{{ if eq $.Section .Identifier }} aria-current="location"{{ end }}>{{ partial "journal/icon.html" $kind }}{{ .Name }}</a>
+      <a class="{{ $kind }}" href="{{ .URL }}"{{ if or (eq $.Section .Identifier) (and (eq .Identifier "projects") (eq $.Section "series")) }} aria-current="location"{{ end }}>{{ partial "journal/icon.html" $kind }}{{ .Name }}</a>
     {{ end }}
   </nav>
 </header>
