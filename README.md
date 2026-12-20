@@ -13,6 +13,14 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 
 개발일지(Projects 구역)와 Weekly 구역 글의 작성 기준(내용, 문체, 제목과 문구, 그림)은 비공개 서재(seojae) 저장소의 `docs/blog-style-guide-ko.md`를 정본으로 따릅니다.
 
+## 개발일지와 개발 용어
+
+첫 개발일지를 발행하면 홈 맨 위에 최신 글이 나타난다. 글 폴더에 실제 작업 화면을 `cover.png`로 넣으면 제목 옆에 함께 보인다. 프로젝트별로 묶으려면 머리말에 `series: ["Jipsa"]`처럼 적는다.
+
+개발 용어는 `hugo new content glossary/용어이름/index.md`로 시작한다. `title`은 용어명, `english`는 영문 표기, `question`은 처음 든 질문, `description`은 그 상황의 설명이다. `examples`에 두 사례의 제목(`label`)과 내용(`text`)을 적고 본문에 이해한 뜻을 쓴다. 예시에 마크다운 그림도 쓸 수 있다.
+
+발행일이 지난 공개 글이 한 편이면 개발 용어 메뉴에서 글로 바로 이동한다. 두 편부터는 목록으로 연결한다. 홈의 주간 AI 읽기는 최근 세 주를 보여 주고, 전체 글은 `/news/`에 있다.
+
 ## 미리보기
 
 ```powershell
@@ -78,4 +86,4 @@ News 구역의 글은 서재(seojae, 2026-11 전 이름 VISER)가 만든다. 이
 본문은 바꾸지 않았다(`docs/design-20261017.md` 2.5절, 5절).
 
 - 서재의 `weekly-blog`가 주간 기사를 `content/news/<주차>-<이름>/`에 쓰고 커밋, 푸시한다.
-- W38~W43 News 글 끝줄의 VISER는 당시 이름이라 그대로 둔다. `content/projects/viser-*` 개발일지도 당시 이름으로 둔다.
+- 공개가 끝난 연재와 개발일지의 이전 주소는 `content/retired.md`에 모아 안내 페이지로 연결한다.

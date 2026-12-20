@@ -1,5 +1,5 @@
 ---
-title: News
+title: 주간 AI 읽기
 cascade:
   type: posts
 ---

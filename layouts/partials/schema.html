@@ -14,7 +14,7 @@
       "inLanguage" site.Language.Lang
       "author" $owner -}}
 <script type="application/ld+json">{{ $site | jsonify | safeJS }}</script>
-{{- else if and .IsPage (ne .Layout "search") -}}
+{{- else if and .IsPage (ne .Layout "search") (not .Params.noindex) -}}
   {{- $image := (partial "og-image.html" .).RelPermalink -}}
   {{- with .Params.cover }}{{ $image = . }}{{ with $.Resources.GetMatch . }}{{ $image = .RelPermalink }}{{ end }}
   {{- else }}{{ with .Resources.GetMatch "cover.*" }}{{ $image = .RelPermalink }}{{ end }}{{ end -}}

@@ -1,0 +1,36 @@
+<article class="narrow reader glossary" data-pagefind-body data-pagefind-meta="title:{{ .Title }}">
+  <div class="term-title">
+    <div>
+      <strong>{{ .CurrentSection.Title }}</strong>
+      <h1>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h1>
+    </div>
+    <img src="{{ "dev-terms.svg" | relURL }}" alt="" width="102" height="94">
+  </div>
+  <div class="copy post-body post-content">
+    {{ with .Params.question }}
+      <div class="question">
+        <strong>처음 든 질문</strong>
+        <h2>{{ . }}</h2>
+        {{ with $.Description }}<p>{{ . }}</p>{{ end }}
+      </div>
+    {{ end }}
+    {{ with where (.Params.examples | default slice) "text" "ne" "" }}
+      <div class="examples">
+        {{ range . }}
+          <section>
+            {{ with .label }}<h3>{{ . }}</h3>{{ end }}
+            {{ $.RenderString (dict "display" "block") .text }}
+          </section>
+        {{ end }}
+      </div>
+    {{ end }}
+    {{ .Content }}
+  </div>
+  <div class="related" data-pagefind-ignore="all">
+    {{ if gt (len .CurrentSection.RegularPages) 1 }}
+      <a href="{{ .CurrentSection.RelPermalink }}">개발 용어 목록</a>
+    {{ else }}
+      <a href="{{ site.Home.RelPermalink }}">첫 화면으로</a>
+    {{ end }}
+  </div>
+</article>

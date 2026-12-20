@@ -1,42 +1,45 @@
 {{ define "main" }}
-<div class="spread">
-  {{ range site.Menus.main }}
-    {{ $section := site.GetPage (printf "/%s" .Identifier) }}
-    {{ $kind := cond (eq .Identifier "news") "news" "dev" }}
-    <section id="{{ $kind }}">
-      <div class="heading">
-        <h1><a href="{{ $section.RelPermalink }}">{{ .Name }}</a></h1>
-        <a class="all" href="{{ $section.RelPermalink }}">{{ if eq $kind "dev" }}연재별 보기{{ else }}주차별 보기{{ end }}{{ partial "journal/icon.html" "arrow" }}</a>
-      </div>
-      {{ $pages := $section.RegularPages.ByDate.Reverse }}
-      {{ if eq $kind "dev" }}
-        {{/* 연재별로 최신 글을 한 편씩 먼저 고른다. */}}
-        {{ $seen := slice }}
-        {{ $leads := slice }}
-        {{ $rest := slice }}
-        {{ range $pages }}
-          {{ $key := (partial "journal/meta.html" .).key }}
-          {{ if in $seen $key }}
-            {{ $rest = $rest | append . }}
-          {{ else }}
-            {{ $seen = $seen | append $key }}
-            {{ $leads = $leads | append . }}
-          {{ end }}
+  {{ $projects := (site.GetPage "/projects").RegularPages.ByDate.Reverse }}
+  {{ $glossary := site.GetPage "/glossary" }}
+  {{ $terms := $glossary.RegularPages.ByDate.Reverse }}
+  <h1 class="sr-only">{{ site.Title }}</h1>
+
+  {{ if or (not $projects) (not $terms) }}
+    <div class="pending">
+      <b>준비 중</b>
+      {{ if not $projects }}<span>개발일지 · Jipsa</span>{{ end }}
+      {{ if not $terms }}<span>{{ $glossary.Title }}</span>{{ end }}
+    </div>
+  {{ end }}
+
+  {{ with index $projects 0 }}
+    {{ $meta := partial "journal/meta.html" . }}
+    <section class="journal-lead">
+      <a href="{{ .RelPermalink }}">
+        <div>
+          <strong>개발일지{{ if .GetTerms "series" }} · {{ $meta.name }} {{ $meta.number }}{{ end }}</strong>
+          <h2>{{ $meta.title }}</h2>
+          {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        </div>
+        {{ with .Resources.GetMatch (.Params.cover | default "cover.*") }}
+          <img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}">
         {{ end }}
-        {{ $pages = $leads | append $rest }}
-      {{ end }}
-      {{ range $i, $post := first 3 $pages }}
-        {{ if eq $i 0 }}
-          <a class="feature" href="{{ .RelPermalink }}">
-            <span class="art"><img src="{{ printf "%s.svg" $kind | relURL }}" width="560" height="246" alt=""></span>
-            {{ partial "journal/info.html" . }}
-            <h2>{{ (partial "journal/meta.html" .).title }}</h2>
-          </a>
-        {{ else }}
-          {{ partial "journal/row.html" (dict "style" "sub" "page" .) }}
-        {{ end }}
-      {{ else }}<p>아직 등록한 글이 없다.</p>{{ end }}
+      </a>
     </section>
   {{ end }}
-</div>
+
+  {{ with index $terms 0 }}
+    <section class="glossary term-lead">
+      <a href="{{ .RelPermalink }}">
+        <img src="{{ "dev-terms.svg" | relURL }}" alt="" width="88" height="82">
+        <div>
+          <strong>{{ $glossary.Title }}</strong>
+          <h2>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h2>
+          {{ with .Params.question }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </a>
+    </section>
+  {{ end }}
+
+  {{ partial "journal/archive.html" . }}
 {{ end }}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="100" viewBox="0 0 108 100" role="img" aria-label="개발 용어">
+<rect x="0" y="0" width="108" height="100" rx="11" fill="#e7e2fa"/>
+<g stroke="#252641" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16 30 52 20 92 31 92 75 54 84 16 74Z" fill="#9484ce"/>
+<path d="M16 25Q37 21 54 31Q69 21 92 25V69Q68 66 54 78Q38 66 16 69Z" fill="#fffdf6"/>
+<path d="M54 31V78M37 40L28 47 37 54M70 40L80 47 70 54" fill="none"/>
+<path d="M63 16V36L69 32 75 34V14Z" fill="#ff805e"/>
+<path d="M30 14v6M27 17h6M86 80v6M83 83h6" fill="none"/>
+</g></svg>

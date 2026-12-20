@@ -1,0 +1,49 @@
+{{- /* 홈은 최근 세 주를 통째로 보여 주고, 주차별 주소는 전체 목록에 유지한다. */ -}}
+{{ $keys := .keys }}
+{{ if .home }}{{ $keys = first 3 $keys }}{{ end }}
+{{ $more := gt (len .keys) (len $keys) }}
+<section id="news">
+  <div class="weekly-title">
+    <div>
+      {{ if .home }}<h2>{{ .page.Title }}</h2>{{ else }}<h1>{{ .page.Title }}</h1>{{ end }}
+      {{ with .posts }}
+        {{ $latest := index . 0 }}
+        {{ $oldest := index (last 1 .) 0 }}
+        <p>
+          {{ if eq ($latest.Date.Format "2006-01") ($oldest.Date.Format "2006-01") }}
+            {{ $latest.Date.Format "2006년 1월" }}　/　
+          {{ end }}
+          {{ if $more }}
+            <a href="{{ $.page.RelPermalink }}">전체 {{ len . }}편 보기 →</a>
+          {{ else }}
+            <strong>{{ len . }}편</strong>
+          {{ end }}
+        </p>
+      {{ end }}
+    </div>
+    <img src="{{ "news.svg" | relURL }}" width="560" height="246" alt="">
+  </div>
+  {{ range $keys }}
+    {{ $posts := $.groups.Get . }}
+    {{ $first := index $posts 0 }}
+    {{ $sameDay := eq ($first.Date.Format "2006-01-02") ((index (last 1 $posts) 0).Date.Format "2006-01-02") }}
+    {{ $week := replaceRE "^[0-9]{4}-W0?([0-9]+)$" "${1}주차" . }}
+    <section class="week" id="{{ . }}">
+      <div class="stamp">
+        {{ if $.home }}<h3>{{ $week }}</h3>{{ else }}<h2>{{ $week }}</h2>{{ end }}
+        {{ if $sameDay }}<time datetime="{{ $first.Date.Format "2006-01-02" }}">{{ $first.Date.Format "2006.01.02" }}</time>{{ end }}
+      </div>
+      <div class="week-links">
+        {{ range $posts }}
+          <a href="{{ .RelPermalink }}">
+            <b>{{ (partial "journal/meta.html" .).title }}</b>
+            {{ if not $sameDay }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
+            {{ partial "journal/icon.html" "diag" }}
+          </a>
+        {{ end }}
+      </div>
+    </section>
+  {{ else }}
+    <p>첫 주간 글을 준비하고 있습니다.</p>
+  {{ end }}
+</section>

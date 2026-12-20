@@ -1,0 +1,14 @@
+<div class="narrow glossary">
+  <h1 class="pagehead">{{ .Title }}</h1>
+  {{ range .RegularPages.ByDate.Reverse }}
+    <a class="rowlink" href="{{ .RelPermalink }}">
+      <div>
+        <h2>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h2>
+        {{ with .Params.question }}<p>{{ . }}</p>{{ end }}
+      </div>
+      {{ partial "journal/icon.html" "diag" }}
+    </a>
+  {{ else }}
+    <p>첫 개발 용어 글을 준비하고 있습니다.</p>
+  {{ end }}
+</div>

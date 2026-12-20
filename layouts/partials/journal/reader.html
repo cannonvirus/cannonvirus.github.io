@@ -5,7 +5,7 @@
 <article class="narrow reader{{ if and $report .Description }} report--points{{ end }}" data-pagefind-body data-pagefind-meta="title:{{ .Title }}">
   <a class="back" href="{{ $section.RelPermalink }}#{{ $meta.key }}" data-pagefind-ignore="all">
     {{ partial "journal/icon.html" "arrow" }}
-    {{ if $news }}주간뉴스{{ else }}개발일지{{ end }} / {{ $meta.name }}
+    {{ $section.LinkTitle }} / {{ $meta.name }}
   </a>
   {{ partial "journal/info.html" . }}
   <h1>{{ $meta.title }}</h1>

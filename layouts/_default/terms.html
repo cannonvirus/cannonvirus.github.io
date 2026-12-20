@@ -4,7 +4,11 @@
 <div class="narrow terms">
   <h1 class="pagehead">{{ if eq .Data.Plural "tags" }}분야{{ else }}{{ .Title }}{{ end }}</h1>
   {{ with .Content }}<div class="index-content">{{ . }}</div>{{ end }}
-  {{ partial "terms-table.html" (dict "terms" .Data.Terms.ByCount "prefix" (cond (eq .Data.Plural "tags") "#" "")) }}
+  {{ if and (eq .Data.Plural "series") (not .Pages) }}
+    <p>Jipsa의 첫 개발일지를 준비하고 있습니다.</p>
+  {{ else }}
+    {{ partial "terms-table.html" (dict "terms" .Data.Terms.ByCount "prefix" (cond (eq .Data.Plural "tags") "#" "")) }}
+  {{ end }}
 
   {{ if eq .Data.Plural "tags" }}
     {{ with site.Taxonomies.series }}

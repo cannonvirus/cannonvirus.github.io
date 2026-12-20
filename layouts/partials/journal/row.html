@@ -1,8 +1,7 @@
 {{ $meta := partial "journal/meta.html" .page }}
 <a class="{{ .style }}" href="{{ .page.RelPermalink }}">
   <div>
-    {{ if eq .style "sub" }}<small>{{ $meta.name }} {{ $meta.number }}</small>
-    {{ else }}{{ with $meta.number }}<small>{{ . }}</small>{{ end }}{{ end }}
+    {{ with $meta.number }}<small>{{ . }}</small>{{ end }}
     <h3>{{ $meta.title }}</h3>
   </div>
   {{ if and (eq .style "rowlink") $meta.number }}<time>{{ .page.Date.Format "2006.01.02" }}</time>{{ end }}

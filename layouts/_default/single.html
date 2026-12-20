@@ -2,7 +2,9 @@
        글 머리(제목·날짜·분류) 아래를 두 칸으로 나눠 왼쪽에 목차(post-rail), 오른쪽에 본문을 둔다.
        좁은 화면에서는 목차가 본문 위(toc-inline)로 가고, 진행률은 화면 맨 위의 가는 선으로 보인다. */ -}}
 {{ define "main" }}
-{{ if not (in (slice "projects" "news") .Section) }}
+{{ if eq .Section "glossary" }}
+  {{ partial "journal/glossary.html" . }}
+{{ else if not (in (slice "projects" "news") .Section) }}
   {{- /* 소개처럼 연재와 주차가 없는 낱 페이지 */}}
   <article class="narrow reader" data-pagefind-body data-pagefind-meta="title:{{ .Title }}">
     <h1 class="pagehead">{{ .Title }}</h1>

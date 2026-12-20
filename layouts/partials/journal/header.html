@@ -4,8 +4,19 @@
   </a>
   <nav aria-label="글 분류">
     {{ range site.Menus.main }}
-      {{ $kind := cond (eq .Identifier "news") "news" "dev" }}
-      <a class="{{ $kind }}" href="{{ .URL }}"{{ if or (eq $.Section .Identifier) (and (eq .Identifier "projects") (eq $.Section "series")) }} aria-current="location"{{ end }}>{{ partial "journal/icon.html" $kind }}{{ .Name }}</a>
+      {{ $posts := (site.GetPage .Identifier).RegularPages }}
+      {{ if $posts }}
+        {{ $url := .URL }}
+        {{ if and (eq .Identifier "glossary") (eq (len $posts) 1) }}
+          {{ $url = (index $posts 0).RelPermalink }}
+        {{ end }}
+        <a class="{{ .Identifier }}" href="{{ $url }}"{{ if or (eq $.Section .Identifier) (and (eq .Identifier "projects") (eq $.Section "series")) }} aria-current="location"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    {{ end }}
+    {{ with site.GetPage "/search" }}
+      <a class="search" href="{{ .RelPermalink }}"{{ if eq $ . }} aria-current="page"{{ end }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>글 검색
+      </a>
     {{ end }}
   </nav>
 </header>

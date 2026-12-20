@@ -109,6 +109,10 @@ languages:
           url: /projects/
           weight: 10
         - identifier: news
-          name: 주간뉴스
+          name: 주간 AI 읽기
           url: /news/
           weight: 20
+        - identifier: glossary
+          name: 개발 용어
+          url: /glossary/
+          weight: 15

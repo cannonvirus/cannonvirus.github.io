@@ -1,0 +1,2 @@
+{{- /* 첫 글이 올라오기 전인 구역과 연재 목록은 검색 결과에서 숨긴다. */ -}}
+{{- return (and (in (slice "section" "taxonomy") .Kind) (in (slice "projects" "glossary" "series") .Section) (not .Pages)) -}}

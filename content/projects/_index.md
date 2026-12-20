@@ -1,5 +1,5 @@
 ---
-title: Projects
+title: 개발일지
 cascade:
   type: posts
 ---

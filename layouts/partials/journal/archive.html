@@ -1,4 +1,5 @@
-{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ $section := cond .IsHome (site.GetPage "/news") . }}
+{{ $posts := $section.RegularPages.ByDate.Reverse }}
 {{ $keys := slice }}
 {{ $groups := newScratch }}
 {{ range $posts }}
@@ -10,8 +11,12 @@
     {{ $groups.Add $meta.key (slice .) }}
   {{ end }}
 {{ end }}
+{{ if eq $section.Section "news" }}
+  {{ partial "journal/weekly.html" (dict "page" $section "home" .IsHome "keys" $keys "groups" $groups "posts" $posts) }}
+{{ else }}
 <div class="narrow">
-  <h1 class="pagehead">{{ if eq .Section "news" }}주간뉴스{{ else }}개발일지{{ end }}<small>{{ len $posts }}편</small></h1>
+  <h1 class="pagehead">{{ .Title }}{{ if $posts }}<small>{{ len $posts }}편</small>{{ end }}</h1>
+  {{ if not $posts }}<p>Jipsa의 첫 개발일지를 준비하고 있습니다.</p>{{ end }}
   <div class="chips">
     {{ range $keys }}
       {{ $lead := index ($groups.Get .) 0 }}
@@ -27,3 +32,4 @@
     </section>
   {{ end }}
 </div>
+{{ end }}
