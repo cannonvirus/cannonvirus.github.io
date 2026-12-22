@@ -7,6 +7,8 @@ Pretendard(본문·글 제목)와 Nanum Gothic Coding(고정폭 자리의 한글
 
 - 배포 워크플로(pages.yml)가 빌드와 검색 색인 뒤에 public/fonts/site/에 다시 만든다. 새 글에 처음 나온 글자도 들어간다.
 - static/fonts/site/는 로컬 미리보기용 기준본이다. 글꼴 설정을 바꿨을 때만 다시 만들어 커밋한다.
+- 만든 뒤 페이지 머리의 글꼴 주소에 내용의 해시(?v=)를 붙인다. 글꼴이 바뀌면 주소도 바뀌어, 브라우저에 남은 이전 글꼴로
+  새 글을 그리지 않는다. 바뀌지 않은 글꼴은 주소가 같아 다시 받지 않는다. 글꼴 선언은 layouts/partials/fonts.html에 있다.
 - 원본은 assets/fonts/에 있다(SIL Open Font License 1.1). Pretendard 1.3.9, Nanum Gothic Coding 2.000, Fira Code 5.2.
 - 두 글꼴 모두 이름이 예약되어 있다(Reserved Font Name: Pretendard, Nanum…). 글자를 덜어 낸 파일은 OFL의 수정본이라
   같은 이름을 쓸 수 없어, 글꼴 안의 이름을 CV Sans·CV Coding으로 바꾼다. CSS에서도 이 이름으로 부른다.
@@ -15,7 +17,9 @@ Pretendard(본문·글 제목)와 Nanum Gothic Coding(고정폭 자리의 한글
   넓은 선 문자로 그려졌고, 코드 상자의 폴더 구조에서 오른쪽 설명 줄이 어긋났다. CSS에서는 CV Box라는 이름으로
   코드 상자에서만 쓴다(옆 목차의 └는 예전 모양 그대로 CV Coding으로 그린다).
 """
+import hashlib
 import pathlib
+import re
 import sys
 
 from fontTools import subset
@@ -59,6 +63,19 @@ def rename(font, family: str, style: str, origin: str) -> None:
         font["CFF "].cff.fontNames = [full.replace(" ", "")]
 
 
+def stamp(site: pathlib.Path, out: pathlib.Path) -> int:
+    """페이지 머리의 글꼴 주소에 내용의 해시를 붙이고, 글꼴 주소가 있는 페이지 수를 돌려준다. 본문에 적힌 주소는 건드리지 않는다."""
+    marks = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()[:10] for p in out.glob("*.woff2")}
+    pages = 0
+    for page in site.rglob("*.html"):
+        head, tag, body = page.read_bytes().decode("utf-8").partition("</head>")
+        new, found = re.subn(r"/fonts/site/([\w-]+\.woff2)(?:\?v=\w+)?", lambda m: f"/fonts/site/{m[1]}?v={marks[m[1]]}", head)
+        if tag and found:
+            page.write_bytes((new + tag + body).encode("utf-8"))
+            pages += 1
+    return pages
+
+
 # 선 문자. 페이지에 없어도 범위 전체를 넣는다(글자 128개, 몇 KB).
 BOX = "U+2500-257F"
 
@@ -99,6 +116,12 @@ def main() -> None:
     print(f"fira-code-box.woff2: {(out / 'fira-code-box.woff2').stat().st_size // 1024}KB")
     hangul = sum("가" <= c <= "힣" for c in chars)
     print(f"글자 {len(chars)}개(한글 {hangul}자)")
+    # 기준본(static/fonts/site/)을 만들 때는 빌드 폴더의 글꼴이 아니므로 주소를 고치지 않는다.
+    if out.resolve() == (site / "fonts" / "site").resolve():
+        pages = stamp(site, out)
+        if not pages:
+            sys.exit("글꼴 주소를 붙인 페이지가 없다. layouts/partials/fonts.html의 주소를 확인한다.")
+        print(f"글꼴 주소에 해시를 붙인 페이지 {pages}개")
 
 
 if __name__ == "__main__":

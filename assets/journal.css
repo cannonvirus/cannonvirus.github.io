@@ -1,8 +1,3 @@
-@font-face { font-family: "CV Sans"; font-weight: 400; font-display: swap; src: url("/fonts/site/cv-sans-400.woff2") format("woff2"); }
-@font-face { font-family: "CV Sans"; font-weight: 700; font-display: swap; src: url("/fonts/site/cv-sans-700.woff2") format("woff2"); }
-@font-face { font-family: "CV Coding"; font-weight: 400; font-display: swap; src: url("/fonts/site/cv-coding-400.woff2") format("woff2"); }
-@font-face { font-family: "CV Coding"; font-weight: 700; font-display: swap; src: url("/fonts/site/cv-coding-700.woff2") format("woff2"); }
-@font-face { font-family: "CV Box"; font-weight: 300 700; font-display: swap; src: url("/fonts/site/fira-code-box.woff2") format("woff2"); unicode-range: U+2500-257F; }
 :root{--bg:#fcfbf7;--ink:#172727;--dim:#596566;--rule:#d2d6ce;--dev:#006d5d;--news:#af391c;--bright:#f45732;--pale:#def2e9;--brand:var(--dev);--wash:#eef6ef}
 *{box-sizing:border-box}
 html{scroll-padding-top:22px}
