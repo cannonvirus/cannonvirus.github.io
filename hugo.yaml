@@ -21,6 +21,7 @@ pagination:
 
 # 글 끝 "관련 글"(related-posts.html)의 기준. 분야 태그가 겹치는 글을 고르고, 같으면 날짜가 가까운 글을 앞에 둔다.
 # 같은 연재의 글은 연재 목록(series-nav.html)에 이미 있어 관련 글에서 뺀다.
+# 2026-12-20 새 디자인은 관련 글과 연재 목록을 그리지 않아 이 기준은 지금 화면에 쓰이지 않는다.
 related:
   includeNewer: true
   threshold: 80
