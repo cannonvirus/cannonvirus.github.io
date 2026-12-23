@@ -11,7 +11,7 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 
 머리말 항목은 `title`, `date`, `description`, `tags`, `draft`입니다. `description`은 검색 결과에 표시되는 문구입니다.
 
-개발일지(Projects 구역)와 Weekly 구역 글의 작성 기준(내용, 문체, 제목과 문구, 그림)은 비공개 서재(seojae) 저장소의 `docs/blog-style-guide-ko.md`를 정본으로 따릅니다.
+개발일지(`content/projects`)와 주간 AI 읽기(`content/news`) 글의 작성 기준(내용, 문체, 제목과 문구, 그림)은 비공개 서재(seojae) 저장소의 `docs/blog-style-guide-ko.md`를 정본으로 따릅니다.
 
 ## 개발일지와 개발 용어
 
@@ -53,28 +53,28 @@ hugo; npx -y pagefind@1.5.2 --serve
 
 ## 방문 통계
 
-GoatCounter를 씁니다. 가입할 때 정한 사이트 코드를 `hugo.yaml`의 `params.goatcounter`에 넣으면 배포용 빌드에만 스크립트가 실립니다(`layouts/partials/analytics.html`). 비어 있으면 싣지 않습니다. 통계는 `https://<코드>.goatcounter.com`에서 봅니다.
+GoatCounter와 Google 애널리틱스(GA4, 태그는 `layouts/partials/head.html`)를 배포용 빌드에서만 씁니다. GoatCounter는 가입할 때 정한 사이트 코드를 `hugo.yaml`의 `params.goatcounter`에 넣으면 배포용 빌드에만 스크립트가 실립니다(`layouts/partials/analytics.html`). 비어 있으면 싣지 않습니다. 통계는 `https://<코드>.goatcounter.com`에서 봅니다.
 
 ## 테마 보완 사항
 
-- `assets/style.css`: 글꼴(본문·글 제목은 Pretendard, 메뉴·날짜·절 제목·코드는 Fira Code와 Nanum Gothic Coding)과 줄 간격을 지정합니다. 사이트 글꼴(CV Sans·CV Coding·CV Box)의 정의는 `layouts/partials/fonts.html`에 있습니다. `extended_head.html`이 주소에 내용의 해시를 붙여 실으므로, 고친 내용이 배포 즉시 반영됩니다. `assets/reading.js`도 같습니다.
+- `assets/journal.css`: 모든 화면의 글꼴(코드를 뺀 글자는 Pretendard, 코드는 Nanum Gothic Coding)과 줄 간격을 지정합니다. 2026-12-20부터 모든 화면을 이 디자인으로 그리고(`layouts/partials/journal/`), 옛 디자인의 `assets/style.css`와 테마 CSS는 싣지 않습니다. 사이트 글꼴(CV Sans·CV Coding·CV Box)의 정의는 `layouts/partials/fonts.html`에 있습니다. `extended_head.html`이 주소에 내용의 해시를 붙여 실으므로, 고친 내용이 배포 즉시 반영됩니다. `assets/reading.js`도 같습니다.
 - `layouts/partials/extended_head.html`: 스타일 파일, 사이트 글꼴(`fonts.html`), 검색 등록 인증 태그를 출력합니다.
 - 글꼴(2026-10-20): Pretendard와 Nanum Gothic Coding을 CDN에서 받지 않고, 사이트에 쓰인 글자만 남긴 파일 네 개(`/fonts/site/`, 굵기 400·700)를 이 사이트에서 보냅니다. CDN은 글자를 조각내 보내 글 한 편에 글꼴 요청 52개, 약 800KB였고, 바꾼 뒤에는 5개, 약 330KB이며 다음 페이지부터는 받지 않습니다. 배포 워크플로가 빌드와 검색 색인 뒤에 `tools/subset_fonts.py`로 다시 만들어 새 글의 글자도 들어갑니다. 이때 글꼴 주소에 내용의 해시(`?v=`)를 붙여, 다시 온 독자의 브라우저에 남은 이전 글꼴로 새 글을 그리지 않게 합니다(2026-12-22). 원본은 `assets/fonts/`입니다. 코드 상자의 선 문자(├── 등)는 테마의 Fira Code에 없어 넓은 한글 고정폭 글꼴로 그려지며 줄이 어긋났기 때문에, 같은 Fira Code 5.2에서 선 문자만 뽑은 파일(5KB, CV Box)을 코드 상자에만 더합니다. 두 글꼴은 이름이 예약되어 있어(SIL OFL 1.1 Reserved Font Name) 덜어 낸 파일은 CV Sans(Pretendard)·CV Coding(Nanum Gothic Coding)이라는 이름으로 부릅니다. `static/fonts/site/`는 로컬 미리보기용 기준본이라, 미리보기에서 새 글의 처음 나온 글자만 다른 글꼴로 보일 수 있습니다. 기준본을 새로 만들려면 `hugo -d <폴더>` 뒤에 `python -X utf8 tools/subset_fonts.py <폴더> static/fonts/site`를 실행합니다(fonttools, brotli 필요).
 - `layouts/robots.txt`: 사이트맵 주소를 포함합니다.
-- `layouts/partials/footer.html`: 테마 바닥글의 Hugo와 테마 제작자 문구를 빼고 권리 표기와 About·RSS·GitHub 링크만 출력합니다. 위쪽 메뉴의 마지막 항목은 GitHub 대신 About입니다(2026-10-20).
-- `layouts/partials/head.html`: 테마의 head.html을 덮어써 공유 이미지를 글마다 만든 그림으로 바꾸고, 트위터 카드를 큰 그림형으로 합니다. 테마 CSS 13개는 한 파일(`css/theme.css`)로 묶어 싣습니다.
+- 바닥글과 메뉴: 바닥글은 `layouts/_default/baseof.html`이 권리 표기와 소개·RSS·GitHub·맨 위로 링크를 출력합니다. 위쪽 메뉴(`layouts/partials/journal/header.html`)에는 공개한 글이 있는 구역만 나오고 마지막 항목은 글 검색입니다.
+- `layouts/partials/head.html`: 테마의 head.html을 덮어써 공유 이미지를 글마다 만든 그림으로 바꾸고, 트위터 카드를 큰 그림형으로 합니다.
 - About 페이지: `content/about.md`. 글 목록·RSS·사이트맵에는 넣지 않고 바닥글에서 연결합니다.
 - `layouts/partials/og-image.html`: 글별 공유 이미지(1200×630)를 빌드할 때 만듭니다. 바탕은 `assets/og-base.png`, 글꼴은 `assets/fonts/`(SIL Open Font License 1.1, 라이선스 파일 동봉)입니다.
 - `layouts/_default/_markup/render-image.html`: 그림에 가로·세로 크기를 적습니다. PNG는 무손실 webp로, JPG는 손실 webp(q85)로 바꾸고 긴 변을 1600px 이하로 줄입니다. 이미 webp인 그림은 다시 압축하지 않습니다. 움직이는 그림은 GIF 대신 무손실 애니메이션 webp로 넣습니다(빌드 때 GIF를 바꾸면 메모리가 부족합니다).
-- 사이트 검색: `content/search.md`, `layouts/_default/search.html`. 검색 화면의 글꼴은 본문과 같습니다(`style.css`의 `--pagefind-ui-font`). 색인 대상은 글 본문(`data-pagefind-body`)이고 목차·연재 목록·관련 글은 뺍니다.
+- 사이트 검색: `content/search.md`, `layouts/_default/search.html`. 검색 화면의 글꼴은 본문과 같습니다(`journal.css`의 `--pagefind-ui-font`). 색인 대상은 글 본문(`data-pagefind-body`)이고 목차·연재 목록·관련 글은 뺍니다.
 - `hugo.yaml`의 `readingTime: false`: 글 머리의 읽는 시간과 단어 수를 출력하지 않습니다.
-- 연재 페이지(`/series/<이름>/`, `layouts/_default/term.html`): 글을 최신순으로 보이고, 목록 위에 가장 오래된 글(1회)로 가는 "첫 회 읽기" 단추를 둡니다(2026-10-19). Projects 목록(`list-projects.html`)의 연재별 묶음과 글 끝 연재 목록(`series-nav.html`)도 최신순이며, 목록 번호는 `reversed`로 회차와 같게 둡니다.
-- 연재 이전·다음 회(2026-10-20): 연재 글은 글 머리 날짜 옆에 "연재 N편 중 N회"를 적고, 글 끝 연재 목록 위에 같은 연재 기준 "← 이전 회 / 다음 회 →" 버튼을 둡니다(`series-pos.html`, `series-nav.html`). 테마의 이전/다음 글은 구역(Projects) 기준이라 다른 연재로 넘어가므로 연재 글에서는 빼고, 연재가 아닌 글에만 남깁니다.
+- 연재 페이지(`/series/<이름>/`, `layouts/_default/term.html`): 글을 최신순으로 보이고, 목록 위에 가장 오래된 글(1회)로 가는 "첫 회 읽기" 단추를 둡니다(2026-10-19). 개발일지 목록의 연재별 묶음도 최신순입니다. 글 끝에는 연재 목록 대신 목록으로 가는 링크를 둡니다.
+- 이전·다음 글(`layouts/partials/journal/reader.html`): 연재 글은 글 머리에 연재 이름과 "N편"을 적고, 글 끝에 같은 연재의 "← 이전 회 / 다음 회 →"를 둡니다(`series-pos.html`). 주간 글은 글 끝에 "← 이전 글 / 다음 글 →"을 둡니다.
 - 그림 확대(2026-10-20, `assets/zoom.js`): 넓은 화면(1,100px 이상, 마우스)에서 띄우면 1.25배 넘게 커지는 그림에만 돋보기 커서를 달고, 누르면 화면에 맞춰 띄웁니다. 원본보다 크게 늘리지 않습니다. 아무 데나 누르기, Esc, 뒤로 가기로 닫힙니다. 모바일에서는 띄워도 커지지 않고 두 손가락 확대가 이미 되므로 동작하지 않습니다.
-- 표(2026-10-20): Projects 글의 표는 그림으로 그리지 않고 마크다운 표로 씁니다. 그림으로 넣은 표는 모바일에서 글자가 9px 안팎으로 작아졌고 검색·복사가 되지 않았습니다. 표 아래 `{caption="제목" pick="3"}`처럼 열 번호를 적으면 그 열(고른 쪽)을 강조합니다(`render-table.html`). 표 글자는 685px 이상 화면에서 16px, 그보다 좁은 화면에서 15.2px입니다.
-- 목차·용어 상자 접기(2026-10-20): 본문 위 목차(`toc-inline.html`, 옆 목차가 없는 1,100px 미만 화면)는 접어 두고, 용어 상자(`render-codeblock-용어.html`)는 685px 미만 화면에서만 접습니다(`fold-init.html`). 펼쳐 두면 모바일에서 첫 절 제목이 화면 2.4장 아래에 있었습니다(접으면 1.5장). 인쇄할 때는 `reading.js`가 모두 펼칩니다.
-- 목록 제목(2026-10-20): 첫 화면·News·Projects 목록의 글 제목은 Pretendard로 쓰고 밑줄은 가리킬 때만 긋습니다.
-- 2026-10-17 개편(분야·연재 분류, 주차별·연재별 목록, 옆 목차·읽기 진행률(`assets/reading.js`), 글꼴 구분, 보고서형 글 `layout: report`, 인쇄 색): 변경 목록과 적용 순서는 `docs/design-20261017.md`에 있습니다.
+- 표(2026-10-20): Projects 글의 표는 그림으로 그리지 않고 마크다운 표로 씁니다. 그림으로 넣은 표는 모바일에서 글자가 9px 안팎으로 작아졌고 검색·복사가 되지 않았습니다. 표 아래 `{caption="제목" pick="3"}`처럼 열 번호를 적으면 그 열(고른 쪽)을 강조합니다(`render-table.html`). 표 글자는 741px 이상 화면에서 약 16px, 그보다 좁은 화면에서 약 15.1px입니다.
+- 목차·용어 상자 접기(2026-10-20): 본문 위 목차(`toc-inline.html`, 모든 화면)는 접어 두고, 용어 상자(`render-codeblock-용어.html`)는 685px 미만 화면에서만 접습니다(`fold-init.html`). 펼쳐 두면 모바일에서 첫 절 제목이 화면 2.4장 아래에 있었습니다(접으면 1.5장). 인쇄할 때는 `reading.js`가 모두 펼칩니다.
+- 목록 제목: 첫 화면과 구역 목록의 글 제목은 Pretendard로 쓰고, 가리키면 밑줄 대신 배경색이나 글자색이 바뀝니다.
+- 2026-10-17 개편(분야·연재 분류, 주차별·연재별 목록, 옆 목차·읽기 진행률(`assets/reading.js`), 글꼴 구분, 보고서형 글 `layout: report`, 인쇄 색): 변경 목록과 적용 순서는 `docs/design-20261017.md`에 있습니다. 이 가운데 옆 목차, 읽기 진행률, 글 끝 관련 글은 2026-12-20 새 디자인에서 뺐습니다.
 
 ## News 글 (서재 주간 기사)
 
@@ -85,5 +85,6 @@ News 구역의 글은 서재(seojae, 2026-11 전 이름 VISER)가 만든다. 이
 당시 VISER로 다시 게시하면 체크가 남아 있는 글만 다시 쓰이므로 14편 전체를 한 번에 바꾸려고 이 방법을 썼다(사용자 결정).
 본문은 바꾸지 않았다(`docs/design-20261017.md` 2.5절, 5절).
 
-- 서재의 `weekly-blog`가 주간 기사를 `content/news/<주차>-<이름>/`에 쓰고 커밋, 푸시한다.
+- 서재에서 초안을 검토하고 '블로그 발행'을 누르면(명령은 `weekly-blog <주> --publish --reviewed <검토값>`) 직접 채택한 기사를 `content/news/<주차>-<이름>/`에 쓰고 커밋, 푸시한다.
+- 글을 이 저장소에서 직접 내리면 서재의 발행 기록(`~/.seojae/weekly/blog_posts.json`)은 바뀌지 않는다. 그 주의 기록도 함께 고친다.
 - 공개가 끝난 연재와 개발일지의 이전 주소는 `content/retired.md`에 모아 안내 페이지로 연결한다.
