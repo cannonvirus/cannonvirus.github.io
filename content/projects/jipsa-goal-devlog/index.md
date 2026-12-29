@@ -4,6 +4,8 @@ date: 2026-12-29T22:30:00+09:00
 description: "보드게임 백로성 AI 비교 실험기"
 tags: ["agents", "coding-agents"]
 series: ["Jipsa"]
+aliases:
+  - /projects/jipsa-goal-failure/
 draft: false
 ---
 
