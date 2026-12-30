@@ -1,6 +1,6 @@
 /* 판화 디자인. 홈, 목록, 글 본문이 함께 쓰는 종이색·두 잉크·제호·바닥. */
 :root { --newsprint:#fbf8ee; --black:#191916; --red:#be1e1c; --grey:#5d594f; --rule:#b9b3a4;
-  --type:"Times New Roman","CV Serif","Noto Serif KR",serif; --sans:"Franklin Gothic Medium","CV Sans",sans-serif;
+  --type:"Times New Roman","CV Serif","Noto Serif KR",serif; --sans:"CV Sans",sans-serif;
   --edge:clamp(20px,3.44vw,88px); --gap:clamp(24px,2.4vw,62px); --small:clamp(14px,11.3px + .33vw,20px) }
 * { box-sizing:border-box }
 ::selection { background:var(--red); color:white }
@@ -12,7 +12,7 @@ p,h1,h2,h3 { margin:0 }
 .wrap { max-width:2560px; min-height:100vh; min-height:100svh; margin:auto; padding-inline:var(--edge); overflow-x:clip; display:flex; flex-direction:column }
 
 header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px var(--gap); padding-block:clamp(12px,.9vw,22px) clamp(10px,.8vw,20px); border-bottom:clamp(5px,.35vw,9px) double var(--black) }
-.logo { font:900 clamp(42px,4.4vw,112px)/1.05 "Times New Roman","CV Serif",serif; letter-spacing:-.05em; transform:scaleX(1.08); transform-origin:left; padding-bottom:.06em }
+.logo { font:900 clamp(42px,3.5vw,88px)/1.05 "Times New Roman","CV Serif",serif; letter-spacing:-.05em; transform:scaleX(1.08); transform-origin:left; padding-bottom:.06em }
 .logo b { font-weight:900; color:var(--red) }
 header nav { display:flex; align-items:center; gap:clamp(16px,1.6vw,40px); font-weight:bold; font-size:var(--small) }
 header nav a { padding-block:.6em }

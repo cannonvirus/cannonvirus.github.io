@@ -11,7 +11,7 @@
         {{ $latest := index . 0 }}
         {{ $oldest := index (last 1 .) 0 }}
         <p>
-          {{ if eq ($latest.Date.Format "2006-01") ($oldest.Date.Format "2006-01") }}
+          {{ if and (not $.home) (eq ($latest.Date.Format "2006-01") ($oldest.Date.Format "2006-01")) }}
             {{ $latest.Date.Format "2006년 1월" }}　/　
           {{ end }}
           {{ if $more }}

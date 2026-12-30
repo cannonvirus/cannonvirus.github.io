@@ -77,9 +77,9 @@ GoatCounter와 Google 애널리틱스(GA4, 태그는 `layouts/partials/head.html
 
 ## 테마 보완 사항
 
-- 어두운 화면: 이 디자인은 밝은 색만 있어 `color-scheme: only light`를 선언한다. 삼성 인터넷처럼 선언을 무시하는 브라우저는 SVG를 도형마다 다시 칠해(원은 어둡게, path는 밝게) 얼굴과 옷이 한 덩어리가 된다. SVG를 이미지로 바꿔 canvas에 그려도 먹색이 회색이 된다. 작은 `img`도 뒤집힐 수 있지만 비트맵을 옮긴 canvas는 그대로 둔다. 그래서 페이지에는 종이색 바탕의 비트맵을 싣고, 터치 화면에서는 `prints.js`가 그것을 canvas로 옮긴다. SVG는 `template`에 넣어 두고 마우스 화면에서만 꺼낸다. 스크립트가 돌지 않으면 비트맵이 그대로 보인다. 제목의 종이색 테두리는 터치가 없는 700px 이상 화면에서만 쓰고, 터치 화면은 그림을 제목 옆 칸에 둔다. 터치 화면은 `extended_head.html`이 `navigator.maxTouchPoints`로 가려 `html.touch`를 붙인다. 갤럭시는 손가락 화면에서도 `hover:hover`로 답하므로 `hover` 미디어 쿼리로 가리지 않는다.
+- 어두운 화면: 이 디자인은 밝은 색만 있어 `color-scheme: only light`를 선언한다. 삼성 인터넷처럼 선언을 무시하는 브라우저는 SVG를 도형마다 다시 칠해(원은 어둡게, path는 밝게) 얼굴과 옷이 한 덩어리가 된다. SVG를 이미지로 바꿔 canvas에 그려도 먹색이 회색이 된다. 작은 `img`도 뒤집힐 수 있지만 비트맵을 옮긴 canvas는 그대로 둔다. 그래서 페이지에는 종이색 바탕의 비트맵을 싣고, 터치 화면에서는 `prints.js`가 그것을 다 받은 뒤 canvas로 옮긴다. SVG는 `template`에 넣어 두고 마우스 화면에서만 꺼낸다. 스크립트가 돌지 않으면 비트맵이 그대로 보인다. 제목의 종이색 테두리는 터치가 없는 700px 이상 화면에서만 쓰고, 터치 화면은 그림을 제목 옆 칸에 둔다. 터치 화면은 `extended_head.html`이 `navigator.maxTouchPoints`로 가려 `html.touch`를 붙인다. 갤럭시는 손가락 화면에서도 `hover:hover`로 답하므로 `hover` 미디어 쿼리로 가리지 않는다.
 - 글 본문의 옆 목차(1100px 이상)는 지금 읽는 절의 하위 항목만 펼치고, 본문 제목이 지나가면 제목을, 아래에 읽은 비율을 보인다. 창이 낮아 넘치면 스크롤바 없이 지금 절을 따라 밀린다.
-- 판화 디자인(`assets/press/`): 모든 화면은 검정과 빨강 두 잉크의 신문 모양입니다. `base.css`(색·제호·바닥)에 홈은 `home.css`, 그 밖의 화면(목록, 본문, 연재, 분야, 검색, 소개, 개발 용어, 없는 주소)은 `pages.css`를 묶어 싣습니다. 주차 단추는 `home.js`, 옆 목차·진행률과 넓은 표의 '옆으로 밀기' 표시는 `pages.js`입니다. 본문 영문·숫자는 한글과 같은 CV Sans로 쓰고, 글 문단은 한글 40자 폭(40em)으로 제한합니다.
+- 판화 디자인(`assets/press/`): 모든 화면은 검정과 빨강 두 잉크의 신문 모양입니다. `base.css`(색·제호·바닥)에 홈은 `home.css`, 그 밖의 화면(목록, 본문, 연재, 분야, 검색, 소개, 개발 용어, 없는 주소)은 `pages.css`를 묶어 싣습니다. 주차 단추는 `home.js`, 옆 목차·진행률과 넓은 표의 '옆으로 밀기' 표시는 `pages.js`입니다. 고딕으로 쓰는 영문·숫자는 모든 화면에서 한글과 같은 CV Sans로 쓰고, 글 문단은 한글 40자 폭(40em)으로 제한합니다.
 - 삽화(`assets/prints/*.svg`): 글 머리말의 `print: castle`처럼 이름을 적거나, 손으로 고치지 않는 News 글은 `data/prints.json`에 글 폴더 이름과 삽화 이름을 적습니다. 지정이 없는 개발일지는 회차 숫자를 찍은 빨간 원이 나오고, 주간 글은 제목만 나옵니다.
 - 사이트 글꼴(CV Sans·CV Coding·CV Box)의 정의는 `layouts/partials/fonts.html`에 있습니다. `extended_head.html`이 스타일 파일 주소에 내용의 해시를 붙여 실으므로, 고친 내용이 배포 즉시 반영됩니다. `assets/reading.js`도 같습니다.
 - `layouts/partials/extended_head.html`: 스타일 파일, 사이트 글꼴(`fonts.html`), 검색 등록 인증 태그를 출력합니다.

@@ -24,6 +24,7 @@ main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
 .weekly-title,.older-title { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 20px; font-size:var(--small) }
 .weekly-title h2 { font:900 clamp(30px,2.15vw,55px)/1.15 var(--type); letter-spacing:-.04em }
 .weekly-title a,.older-title a { color:var(--red); font-weight:bold }
+.weekly-title>div { flex:1; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 20px }
 .week-switch { display:grid; grid-template-columns:repeat(4,1fr); margin-top:clamp(12px,.8vw,20px); border:2px solid var(--black) }
 .week-switch button { min-height:44px; padding:.55em 0; font:600 var(--small) var(--sans); border:0; border-left:1px solid var(--black); background:none; color:inherit; cursor:pointer }
 .week-switch button:first-child { border-left:0 }
@@ -65,18 +66,19 @@ main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
 .older-links small { font-weight:400 }
 /* 지난 글이 한 편이면 삽화를 옆에 두고 단을 다 쓴다. */
 .older-links.solo { grid-template-columns:minmax(0,1fr) }
-.older-links.solo a { display:grid; grid-template-columns:minmax(0,1fr) clamp(96px,16vw,300px); column-gap:var(--gap); grid-template-rows:1fr auto auto auto 1fr; align-items:center }
+.older-links.solo a { display:grid; grid-template-columns:clamp(96px,min(13vw,16svh),210px) minmax(0,1fr); column-gap:clamp(18px,1.8vw,46px); grid-template-rows:1fr auto auto auto 1fr; align-items:center }
 .older-links.solo a>.meta { grid-row:2 }
-.older-links.solo a>p { grid-column:1 }
+.older-links.solo a>:not(.print) { grid-column:2 }
 .older-links.solo a>p:not(.meta) { grid-row:4 }
 .older-links.solo h3 { grid-row:3; font-size:clamp(22px,13px + 1vw,40px) }
-.older-links.solo .print { grid-column:2; grid-row:1/-1; width:100% }
+.older-links.solo .print { grid-column:1; grid-row:1/-1; width:100% }
 .older-links.solo .plate-number b { font-size:clamp(48px,6vw,100px) }
 /* 주차 단추가 있으면 아래 줄에는 날짜만 둔다. */
 #news.single .stamp h3 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 
 @media (min-width:700px) {
-  .journal-lead a { min-height:clamp(430px,33vw,714px) }
+  .journal-lead a { min-height:clamp(430px,min(33vw,54svh),714px) }
+  .journal-lead:not(.long) h2 { font-size:clamp(58px,min(6.3vw,12.6svh),162px) }
   .journal-lead .print { position:absolute; top:clamp(8px,.7vw,18px); right:0; bottom:clamp(8px,.7vw,18px); width:auto; margin:0 }
   .journal-lead .plate-number { width:auto; top:5%; bottom:12%; right:4% }
   .journal-lead.long .plate-number { bottom:32% }

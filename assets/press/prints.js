@@ -13,7 +13,8 @@
     const canvas = document.createElement("canvas");
     const paint = () => {
       const { width, height } = box.getBoundingClientRect();
-      if (!image.naturalWidth || !width || !height) return;
+      // 덜 받은 그림도 naturalWidth는 있다. 그때 옮기면 빈 종이색만 남으므로 다 받을 때까지 img를 그대로 둔다.
+      if (!image.complete || !image.naturalWidth || !width || !height) return;
       canvas.width = Math.round(width * devicePixelRatio);
       canvas.height = Math.round(height * devicePixelRatio);
       const scale = Math.min(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
