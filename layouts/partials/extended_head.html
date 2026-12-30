@@ -1,3 +1,5 @@
+  {{- /* 터치 화면 표시. 갤럭시는 손가락 화면도 hover:hover로 답해 미디어 쿼리로는 가릴 수 없다. home.css와 prints.js가 쓴다. */ -}}
+  <script>if (navigator.maxTouchPoints > 0) document.documentElement.classList.add("touch")</script>
   {{- /* 판화 디자인. 모든 화면이 쓴다. 홈은 base+home, 그 밖은 base+pages를 한 파일로 묶는다. */ -}}
   {{ $kind := cond .IsHome "home" "pages" }}
   {{ $css := slice (resources.Get "press/base.css") (resources.Get (printf "press/%s.css" $kind)) | resources.Concat (printf "press/%s.bundle.css" $kind) | fingerprint }}
