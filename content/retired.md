@@ -7,6 +7,9 @@ build:
 sitemap:
   disable: true
 aliases:
+  - /projects/jipsa-20261225/
+  - /projects/jipsa-20261226/
+  - /projects/jipsa-20261227/
   - /projects/boardgame-ai-1/
   - /projects/boardgame-ai-2/
   - /projects/boardgame-ai-3/

@@ -15,7 +15,7 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 
 ## 개발일지와 개발 용어
 
-첫 개발일지를 발행하면 홈 맨 위에 최신 글이 나타난다. 글 폴더에 실제 작업 화면을 `cover.png`로 넣으면 제목 옆에 함께 보인다. 프로젝트별로 묶으려면 머리말에 `series: ["Jipsa"]`처럼 적는다.
+첫 개발일지를 발행하면 홈 맨 위에 최신 글이 나타난다. 홈의 큰 그림은 아래 "판화 디자인"의 삽화이고, 글 폴더의 `cover.png`는 글 본문의 제목 아래에 보인다. 프로젝트별로 묶으려면 머리말에 `series: ["Jipsa"]`처럼 적는다.
 
 개발 용어는 `hugo new content glossary/용어이름/index.md`로 시작한다. `title`은 용어명, `english`는 영문 표기, `question`은 처음 든 질문, `description`은 그 상황의 설명이다. `examples`에 두 사례의 제목(`label`)과 내용(`text`)을 적고 본문에 이해한 뜻을 쓴다. 예시에 마크다운 그림도 쓸 수 있다.
 
@@ -57,9 +57,11 @@ GoatCounter와 Google 애널리틱스(GA4, 태그는 `layouts/partials/head.html
 
 ## 테마 보완 사항
 
-- `assets/journal.css`: 모든 화면의 글꼴(코드를 뺀 글자는 Pretendard, 코드는 Nanum Gothic Coding)과 줄 간격을 지정합니다. 2026-12-20부터 모든 화면을 이 디자인으로 그리고(`layouts/partials/journal/`), 옛 디자인의 `assets/style.css`와 테마 CSS는 싣지 않습니다. 사이트 글꼴(CV Sans·CV Coding·CV Box)의 정의는 `layouts/partials/fonts.html`에 있습니다. `extended_head.html`이 주소에 내용의 해시를 붙여 실으므로, 고친 내용이 배포 즉시 반영됩니다. `assets/reading.js`도 같습니다.
+- 판화 디자인(`assets/press/`): 홈, 개발일지·주간 글의 목록과 본문은 검정과 빨강 두 잉크의 신문 모양입니다. `base.css`(색·제호·바닥)에 홈은 `home.css`, 목록과 본문은 `pages.css`를 묶어 싣고 `journal.css`는 싣지 않습니다. 대상 화면은 `layouts/partials/press/enabled.html`이 정합니다. 주차 단추는 `home.js`, 옆 목차·진행률은 `pages.js`입니다.
+- 삽화(`assets/prints/*.svg`): 글 머리말의 `print: castle`처럼 이름을 적거나, 손으로 고치지 않는 News 글은 `data/prints.json`에 글 폴더 이름과 삽화 이름을 적습니다. 지정이 없는 개발일지는 회차 숫자를 찍은 빨간 원이 나오고, 주간 글은 제목만 나옵니다.
+- `assets/journal.css`: 연재, 분야, 검색, 소개, 개발 용어, 공개 종료 안내 화면의 글꼴(코드를 뺀 글자는 Pretendard, 코드는 Nanum Gothic Coding)과 줄 간격을 지정합니다(`layouts/partials/journal/`). 옛 디자인의 `assets/style.css`와 테마 CSS는 싣지 않습니다. 사이트 글꼴(CV Sans·CV Coding·CV Box)의 정의는 `layouts/partials/fonts.html`에 있습니다. `extended_head.html`이 주소에 내용의 해시를 붙여 실으므로, 고친 내용이 배포 즉시 반영됩니다. `assets/reading.js`도 같습니다.
 - `layouts/partials/extended_head.html`: 스타일 파일, 사이트 글꼴(`fonts.html`), 검색 등록 인증 태그를 출력합니다.
-- 글꼴(2026-10-20): Pretendard와 Nanum Gothic Coding을 CDN에서 받지 않고, 사이트에 쓰인 글자만 남긴 파일 네 개(`/fonts/site/`, 굵기 400·700)를 이 사이트에서 보냅니다. CDN은 글자를 조각내 보내 글 한 편에 글꼴 요청 52개, 약 800KB였고, 바꾼 뒤에는 5개, 약 330KB이며 다음 페이지부터는 받지 않습니다. 배포 워크플로가 빌드와 검색 색인 뒤에 `tools/subset_fonts.py`로 다시 만들어 새 글의 글자도 들어갑니다. 이때 글꼴 주소에 내용의 해시(`?v=`)를 붙여, 다시 온 독자의 브라우저에 남은 이전 글꼴로 새 글을 그리지 않게 합니다(2026-12-22). 원본은 `assets/fonts/`입니다. 코드 상자의 선 문자(├── 등)는 테마의 Fira Code에 없어 넓은 한글 고정폭 글꼴로 그려지며 줄이 어긋났기 때문에, 같은 Fira Code 5.2에서 선 문자만 뽑은 파일(5KB, CV Box)을 코드 상자에만 더합니다. 두 글꼴은 이름이 예약되어 있어(SIL OFL 1.1 Reserved Font Name) 덜어 낸 파일은 CV Sans(Pretendard)·CV Coding(Nanum Gothic Coding)이라는 이름으로 부릅니다. `static/fonts/site/`는 로컬 미리보기용 기준본이라, 미리보기에서 새 글의 처음 나온 글자만 다른 글꼴로 보일 수 있습니다. 기준본을 새로 만들려면 `hugo -d <폴더>` 뒤에 `python -X utf8 tools/subset_fonts.py <폴더> static/fonts/site`를 실행합니다(fonttools, brotli 필요).
+- 글꼴(2026-10-20): Pretendard와 Nanum Gothic Coding을 CDN에서 받지 않고, 사이트에 쓰인 글자만 남긴 파일(`/fonts/site/`, 굵기 400·700)을 이 사이트에서 보냅니다. CDN은 글자를 조각내 보내 글 한 편에 글꼴 요청 52개, 약 800KB였고, 바꾼 뒤에는 5개, 약 330KB이며 다음 페이지부터는 받지 않습니다. 배포 워크플로가 빌드와 검색 색인 뒤에 `tools/subset_fonts.py`로 다시 만들어 새 글의 글자도 들어갑니다. 이때 글꼴 주소에 내용의 해시(`?v=`)를 붙여, 다시 온 독자의 브라우저에 남은 이전 글꼴로 새 글을 그리지 않게 합니다(2026-12-22). 판화 디자인의 제목 명조(CV Serif)는 Noto Serif KR(굵기 600~900)에서 제목에 나오는 글자만 뽑습니다. 원본은 `assets/fonts/`입니다. 코드 상자의 선 문자(├── 등)는 테마의 Fira Code에 없어 넓은 한글 고정폭 글꼴로 그려지며 줄이 어긋났기 때문에, 같은 Fira Code 5.2에서 선 문자만 뽑은 파일(5KB, CV Box)을 코드 상자에만 더합니다. 두 글꼴은 이름이 예약되어 있어(SIL OFL 1.1 Reserved Font Name) 덜어 낸 파일은 CV Sans(Pretendard)·CV Coding(Nanum Gothic Coding)이라는 이름으로 부릅니다. `static/fonts/site/`는 로컬 미리보기용 기준본이라, 미리보기에서 새 글의 처음 나온 글자만 다른 글꼴로 보일 수 있습니다. 기준본을 새로 만들려면 `hugo -d <폴더>` 뒤에 `python -X utf8 tools/subset_fonts.py <폴더> static/fonts/site`를 실행합니다(fonttools, brotli 필요).
 - `layouts/robots.txt`: 사이트맵 주소를 포함합니다.
 - 바닥글과 메뉴: 바닥글은 `layouts/_default/baseof.html`이 권리 표기와 소개·RSS·GitHub·맨 위로 링크를 출력합니다. 위쪽 메뉴(`layouts/partials/journal/header.html`)에는 공개한 글이 있는 구역만 나오고 마지막 항목은 글 검색입니다.
 - `layouts/partials/head.html`: 테마의 head.html을 덮어써 공유 이미지를 글마다 만든 그림으로 바꾸고, 트위터 카드를 큰 그림형으로 합니다.

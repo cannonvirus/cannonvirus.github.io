@@ -1,0 +1,85 @@
+/* 홈. 대표 글을 크게 두고 주간 글을 옆 단에 세운다. base.css와 묶어 싣는다. */
+main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
+.weekly-title a:hover,.older-title a:hover { color:var(--red) }
+/* 대표 글. 제목 뒤에 종이색으로 두껍게 한 번 더 찍어 그림에 겹쳐도 읽힌다. */
+.journal-lead a { position:relative; display:flex; flex-direction:column; justify-content:flex-end; height:100%; padding-block:clamp(16px,1.6vw,40px) clamp(22px,1.9vw,48px) }
+.journal-lead .print { width:min(100%,430px); aspect-ratio:1000/1010; margin:0 auto 6px }
+.journal-lead a>div { position:relative }
+.journal-lead .meta strong { padding:.6em 1.15em; background:var(--red); color:white; transform:rotate(-3deg) }
+.journal-lead time { background:var(--newsprint); padding:.1em .4em }
+.journal-lead h2 { font:900 clamp(58px,7.1vw,182px)/1.14 var(--type); letter-spacing:-.05em; margin:.12em 0 .1em; text-wrap:balance; position:relative; isolation:isolate }
+.journal-lead h2::before { content:attr(data-title) / ""; position:absolute; inset:0; z-index:-1; color:var(--newsprint); -webkit-text-stroke:.14em var(--newsprint) }
+.journal-lead.long h2 { font-size:clamp(36px,3.7vw,96px); line-height:1.2 }
+.lede { font:600 clamp(19px,13px + .82vw,34px)/1.5 var(--type); letter-spacing:-.03em; text-wrap:pretty }
+.lede span { background:var(--newsprint); box-decoration-break:clone; -webkit-box-decoration-break:clone }
+.long .lede { font-size:clamp(17px,13px + .5vw,26px) }
+.read-more { display:inline-block; margin-top:1.1em; padding:.65em 1.3em; background:var(--black); color:var(--newsprint); font-size:clamp(16px,12.5px + .53vw,26px); font-weight:700 }
+.journal-lead a:hover .read-more { background:var(--red) }
+.journal-lead a:hover h2,.older-links a:hover h3,.week-links a:hover b { color:var(--red) }
+.journal-lead .plate-number { width:min(74%,330px); aspect-ratio:1 }
+.plate-number b { font:900 clamp(200px,20vw,520px)/1 var(--type); letter-spacing:-.06em }
+
+/* 주간 글. 한 주만 볼 때는 삽화와 함께, 모두 볼 때는 제목만 촘촘히 둔다. */
+#news { display:flex; flex-direction:column; border-top:3px solid var(--black); padding-block:clamp(16px,1.2vw,30px) clamp(8px,.6vw,16px) }
+.weekly-title,.older-title { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 20px; font-size:var(--small) }
+.weekly-title h2 { font:900 clamp(30px,2.15vw,55px)/1.15 var(--type); letter-spacing:-.04em }
+.weekly-title a,.older-title a { color:var(--red); font-weight:bold }
+.week-switch { display:grid; grid-template-columns:repeat(4,1fr); margin-top:clamp(12px,.8vw,20px); border:2px solid var(--black) }
+.week-switch button { min-height:44px; padding:.55em 0; font:600 var(--small) var(--sans); border:0; border-left:1px solid var(--black); background:none; color:inherit; cursor:pointer }
+.week-switch button:first-child { border-left:0 }
+.week-switch button[aria-pressed=true],.week-switch button:hover { background:var(--black); color:var(--newsprint) }
+.week { display:flex; flex-direction:column; scroll-margin-top:20px }
+.week[hidden] { display:none }
+.single .week { flex:1 }
+.stamp time { font-weight:600 }
+.stamp { display:flex; align-items:baseline; gap:1em; padding-top:clamp(12px,.75vw,18px); font-size:var(--small) }
+.stamp h3 { font:900 1.3em/1.2 var(--type); color:var(--red) }
+.week-links { flex:1; display:grid; grid-auto-rows:1fr; counter-reset:plate }
+.week-links a { display:grid; grid-template:"mark arrow" auto "title title" auto/auto 1fr; align-content:center; align-items:center; column-gap:16px; padding-block:clamp(10px,.62vw,16px); border-top:1px solid var(--rule); counter-increment:plate }
+.week-links a:first-child { border-top:0 }
+.week-links a::before,.week-links .arrow { align-self:end }
+.week-links a::before { grid-area:mark; content:"Nº " counter(plate,decimal-leading-zero); font:bold var(--small) var(--type); color:var(--red) }
+.week-links b { grid-area:title; align-self:start; margin-top:.14em; font:800 clamp(20px,14px + .8vw,34px)/1.38 var(--type); letter-spacing:-.045em; text-wrap:balance }
+.arrow { grid-area:arrow; width:clamp(16px,.85vw,22px); aspect-ratio:1 }
+.week-links .print { display:none }
+.single .print { display:block; grid-area:art; aspect-ratio:320/295 }
+.single a:has(.print) { grid-template:"mark arrow art" auto "title title art" auto/auto 1fr clamp(92px,5.6vw,144px) }
+#news:not(.single) .week-links a { grid-template:"mark title arrow" auto/auto 1fr auto; padding-block:clamp(8px,.5vw,13px) }
+#news:not(.single) .week-links a>* { align-self:center }
+#news:not(.single) .week-links a::before { align-self:center }
+#news:not(.single) .week-links b { margin:0; font-size:clamp(18px,13px + .55vw,27px) }
+
+/* 지난 개발일지 */
+.older { border-top:3px solid var(--black); padding-block:clamp(14px,1vw,26px) clamp(18px,1.3vw,34px) }
+.older-title h2 { font:900 clamp(22px,1.4vw,36px)/1.2 var(--type); letter-spacing:-.04em }
+.older-links { display:grid; gap:0 var(--gap); margin-top:clamp(6px,.6vw,16px) }
+.older-links a { padding-block:14px; border-top:1px solid var(--rule) }
+.older-links a:first-child { border-top:0 }
+.older-links .meta { color:var(--grey) }
+.older-links .meta strong { color:var(--red) }
+.older-links h3 { font:800 clamp(19px,13px + .62vw,29px)/1.38 var(--type); letter-spacing:-.045em; margin-block:.25em; text-wrap:balance }
+.older-links a>p:last-child { font-size:var(--small); color:var(--grey); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden }
+
+/* 지난 개발일지가 없으면 대표 글이 왼쪽 단을 끝까지 쓴다. */
+.older-links small { font-weight:400 }
+
+@media (min-width:700px) {
+  .journal-lead a { min-height:clamp(430px,33vw,714px) }
+  .journal-lead .print { position:absolute; top:clamp(8px,.7vw,18px); right:0; bottom:clamp(8px,.7vw,18px); width:auto; margin:0 }
+  .journal-lead .plate-number { width:auto; top:5%; bottom:12%; right:4% }
+  .journal-lead.long .plate-number { bottom:32% }
+  .journal-lead a>div { width:60% }
+  .older-links { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .older-links a,.older-links a:first-child { border-top:0; position:relative; padding-block:8px 0 }
+  .older-links a+a::before { content:""; position:absolute; inset:8px auto 0 calc(var(--gap)/-2); border-left:1px solid var(--rule) }
+}
+@media (min-width:1100px) {
+  main { grid-template:"lead news" auto "older news" 1fr/minmax(0,1.6fr) minmax(0,1fr); column-gap:var(--gap) }
+  .journal-lead { grid-area:lead }
+  .older { grid-area:older }
+  main:not(:has(>.older)) { grid-template:"lead news" 1fr/minmax(0,1.6fr) minmax(0,1fr) }
+  #news { grid-area:news; border-top:0; border-left:1.5px solid var(--black); padding-left:var(--gap) }
+  /* 한 주에 두 편뿐이면 그림을 키워 단을 채운다. */
+  .single .week-links:not(:has(a:nth-child(3))) a:has(.print) { grid-template:"art mark arrow" auto "art title title" auto/42% auto 1fr; column-gap:clamp(18px,1.5vw,38px) }
+  .single .week-links:not(:has(a:nth-child(3))) b { font-size:clamp(23px,1.65vw,43px) }
+}

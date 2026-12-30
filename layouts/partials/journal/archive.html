@@ -13,8 +13,8 @@
 {{ end }}
 {{ if eq $section.Section "news" }}
   {{ partial "journal/weekly.html" (dict "page" $section "home" .IsHome "keys" $keys "groups" $groups "posts" $posts) }}
-{{ else }}
-<div class="narrow">
+{{ else if not .IsHome }}
+<div class="list projects-list">
   <h1 class="pagehead">{{ .Title }}{{ if $posts }}<small>{{ len $posts }}편</small>{{ end }}</h1>
   {{ if not $posts }}<p>Jipsa의 첫 개발일지를 준비하고 있습니다.</p>{{ end }}
   <div class="chips">
@@ -28,7 +28,18 @@
     {{ $lead := index $group 0 }}
     <section class="group" id="{{ . }}">
       <h2>{{ (partial "journal/meta.html" $lead).name }}<small>{{ len $group }}편</small></h2>
-      {{ range $group }}{{ partial "journal/row.html" (dict "style" "rowlink" "page" .) }}{{ end }}
+      {{ range $group }}
+        {{ $meta := partial "journal/meta.html" . }}
+        <a class="rowlink" href="{{ .RelPermalink }}">
+          <div>
+            {{ with $meta.number }}<small>{{ . }}</small>{{ end }}
+            <h3>{{ $meta.title }}</h3>
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+          </div>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+          {{ partial "press/print.html" . }}
+        </a>
+      {{ end }}
     </section>
   {{ end }}
 </div>

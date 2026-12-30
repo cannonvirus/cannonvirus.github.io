@@ -1,0 +1,17 @@
+{{- /* 글에 지정한 삽화. 머리말 print가 없으면 data/prints.json에서 글 폴더 이름으로 찾는다.
+       지정이 없는 개발일지는 회차 숫자를 찍은 빨간 원을 쓰고, 주간 글은 아무것도 그리지 않는다. */ -}}
+{{- $name := .Params.print -}}
+{{- if and (not $name) .File }}{{ $name = index site.Data.prints .File.ContentBaseName }}{{ end -}}
+{{- with $name -}}
+  {{- with resources.Get (printf "prints/%s.svg" .) -}}
+    <i class="print" aria-hidden="true">{{ .Content | strings.TrimSpace | safeHTML }}</i>
+  {{- else -}}
+    {{- errorf "%s: 삽화 assets/prints/%s.svg가 없다" $.File.Path $name -}}
+  {{- end -}}
+{{- else -}}
+  {{- if eq .Section "projects" -}}
+    {{- $plate := printf "%d" .Date.Day -}}
+    {{- with partial "series-pos.html" . }}{{ $plate = printf "%d" .no }}{{ end -}}
+    <i class="print plate-number" aria-hidden="true"><b>{{ $plate }}</b></i>
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,2 @@
+{{- /* 판화 디자인(assets/press/)으로 그리는 화면: 홈, 개발일지·주간 글의 목록과 본문. 나머지는 journal.css를 쓴다. */ -}}
+{{- return (or .IsHome (and (in (slice "projects" "news") .Section) (in (slice "section" "page") .Kind))) -}}
