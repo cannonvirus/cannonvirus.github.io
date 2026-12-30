@@ -16,8 +16,6 @@ header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space
 .logo b { font-weight:900; color:var(--red) }
 nav { display:flex; align-items:center; gap:clamp(16px,1.6vw,40px); font-weight:bold; font-size:var(--small) }
 nav a { padding-block:.6em }
-.pending { order:1; font-weight:400; color:var(--grey) }
-.pending b { color:var(--red); font-size:.85em; margin-left:.3em }
 .search { order:2; display:flex; align-items:center; gap:.6em; padding:.6em 1.3em; border:2px solid }
 .search svg { width:1.1em; height:1.1em }
 nav a:hover,footer a:hover { color:var(--red) }

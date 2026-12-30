@@ -19,7 +19,7 @@ main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
 .journal-lead .plate-number { width:min(74%,330px); aspect-ratio:1 }
 .plate-number b { font:900 clamp(200px,20vw,520px)/1 var(--type); letter-spacing:-.06em }
 
-/* 주간 글. 한 주만 볼 때는 삽화와 함께, 모두 볼 때는 제목만 촘촘히 둔다. */
+/* 주간 글. 한 주만 볼 때는 삽화와 함께, 스크립트가 없어 네 주가 다 보일 때는 제목만 촘촘히 둔다. */
 #news { display:flex; flex-direction:column; border-top:3px solid var(--black); padding-block:clamp(16px,1.2vw,30px) clamp(8px,.6vw,16px) }
 .weekly-title,.older-title { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px 20px; font-size:var(--small) }
 .weekly-title h2 { font:900 clamp(30px,2.15vw,55px)/1.15 var(--type); letter-spacing:-.04em }
@@ -29,8 +29,9 @@ main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
 .week-switch button:first-child { border-left:0 }
 .week-switch button[aria-pressed=true],.week-switch button:hover { background:var(--black); color:var(--newsprint) }
 .week { display:flex; flex-direction:column; scroll-margin-top:20px }
-.week[hidden] { display:none }
-.single .week { flex:1 }
+.week-stack { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
+.week-stack>.week { grid-area:1/1 }
+.week-stack>.week[hidden] { display:flex; visibility:hidden }
 .stamp time { font-weight:600 }
 .stamp { display:flex; align-items:baseline; gap:1em; padding-top:clamp(12px,.75vw,18px); font-size:var(--small) }
 .stamp h3 { font:900 1.3em/1.2 var(--type); color:var(--red) }

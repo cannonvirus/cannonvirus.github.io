@@ -1,7 +1,6 @@
-{{- /* 홈. 최신 개발일지를 크게 두고 오른쪽 단에 최근 세 주의 주간 글, 아래에 지난 개발일지 세 편을 세운다. */ -}}
+{{- /* 홈. 최신 개발일지를 크게 두고 오른쪽 단에 최근 네 주의 주간 글(주마다 4편까지), 아래에 지난 개발일지 세 편을 세운다. */ -}}
 {{ define "main" }}
   {{ $projects := (site.GetPage "/projects").RegularPages.ByDate.Reverse }}
-  {{ $glossary := site.GetPage "/glossary" }}
   <h1 class="sr-only">{{ site.Title }}</h1>
 
   {{ with index $projects 0 }}
@@ -21,29 +20,19 @@
 
   {{ partial "journal/archive.html" . }}
 
-  {{ $older := first 3 (after 1 $projects) }}
-  {{ $term := index $glossary.RegularPages.ByDate.Reverse 0 }}
-  {{ if or $older $term }}
+  {{ with first 3 (after 1 $projects) }}
     <section class="older">
-      {{ with $older }}
-        <div class="older-title"><h2>지난 개발일지</h2><a href="{{ "projects/" | relURL }}">전체 {{ len $projects }}편 보기 →</a></div>
-        <div class="older-links">
-          {{ range . }}
-            {{ $meta := partial "journal/meta.html" . }}
-            <a href="{{ .RelPermalink }}">
-              <p class="meta"><strong>{{ if $meta.number }}{{ $meta.name }} {{ $meta.number }}{{ end }}</strong><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
-              <h3>{{ $meta.title }}</h3>
-              <p>{{ .Description }}</p>
-            </a>
-          {{ end }}
-        </div>
-      {{ end }}
-      {{ with $term }}
-        <div class="older-title"><h2>{{ $glossary.Title }}</h2></div>
-        <div class="older-links">
-          <a href="{{ .RelPermalink }}"><h3>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h3><p>{{ .Params.question }}</p></a>
-        </div>
-      {{ end }}
+      <div class="older-title"><h2>지난 개발일지</h2><a href="{{ "projects/" | relURL }}">전체 {{ len $projects }}편 보기 →</a></div>
+      <div class="older-links">
+        {{ range . }}
+          {{ $meta := partial "journal/meta.html" . }}
+          <a href="{{ .RelPermalink }}">
+            <p class="meta"><strong>{{ if $meta.number }}{{ $meta.name }} {{ $meta.number }}{{ end }}</strong><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
+            <h3>{{ $meta.title }}</h3>
+            <p>{{ .Description }}</p>
+          </a>
+        {{ end }}
+      </div>
     </section>
   {{ end }}
 {{ end }}

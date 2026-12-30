@@ -19,7 +19,7 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 
 개발 용어는 `hugo new content glossary/용어이름/index.md`로 시작한다. `title`은 용어명, `english`는 영문 표기, `question`은 처음 든 질문, `description`은 그 상황의 설명이다. `examples`에 두 사례의 제목(`label`)과 내용(`text`)을 적고 본문에 이해한 뜻을 쓴다. 예시에 마크다운 그림도 쓸 수 있다.
 
-발행일이 지난 공개 글이 한 편이면 개발 용어 메뉴에서 글로 바로 이동한다. 두 편부터는 목록으로 연결한다. 홈의 주간 AI 읽기는 최근 세 주를 보여 주고, 전체 글은 `/news/`에 있다.
+발행일이 지난 공개 글이 한 편이면 개발 용어 메뉴에서 글로 바로 이동한다. 두 편부터는 목록으로 연결한다. 개발 용어 글은 홈 본문에 나오지 않고 위쪽 메뉴에서 연다. 홈의 주간 AI 읽기는 최신순 최근 네 주를 주차 단추로 골라 주마다 4편까지 보여 주고, 전체 글은 `/news/`에 있다. 주차를 바꿔도 칸 높이는 가장 긴 주에 맞춰 그대로다.
 
 ## 미리보기
 
@@ -63,7 +63,7 @@ GoatCounter와 Google 애널리틱스(GA4, 태그는 `layouts/partials/head.html
 - `layouts/partials/extended_head.html`: 스타일 파일, 사이트 글꼴(`fonts.html`), 검색 등록 인증 태그를 출력합니다.
 - 글꼴(2026-10-20): Pretendard와 Nanum Gothic Coding을 CDN에서 받지 않고, 사이트에 쓰인 글자만 남긴 파일(`/fonts/site/`, 굵기 400·700)을 이 사이트에서 보냅니다. CDN은 글자를 조각내 보내 글 한 편에 글꼴 요청 52개, 약 800KB였고, 바꾼 뒤에는 5개, 약 330KB이며 다음 페이지부터는 받지 않습니다. 배포 워크플로가 빌드와 검색 색인 뒤에 `tools/subset_fonts.py`로 다시 만들어 새 글의 글자도 들어갑니다. 이때 글꼴 주소에 내용의 해시(`?v=`)를 붙여, 다시 온 독자의 브라우저에 남은 이전 글꼴로 새 글을 그리지 않게 합니다(2026-12-22). 판화 디자인의 제목 명조(CV Serif)는 Noto Serif KR(굵기 600~900)에서 제목에 나오는 글자만 뽑습니다. 원본은 `assets/fonts/`입니다. 코드 상자의 선 문자(├── 등)는 테마의 Fira Code에 없어 넓은 한글 고정폭 글꼴로 그려지며 줄이 어긋났기 때문에, 같은 Fira Code 5.2에서 선 문자만 뽑은 파일(5KB, CV Box)을 코드 상자에만 더합니다. 두 글꼴은 이름이 예약되어 있어(SIL OFL 1.1 Reserved Font Name) 덜어 낸 파일은 CV Sans(Pretendard)·CV Coding(Nanum Gothic Coding)이라는 이름으로 부릅니다. `static/fonts/site/`는 로컬 미리보기용 기준본이라, 미리보기에서 새 글의 처음 나온 글자만 다른 글꼴로 보일 수 있습니다. 기준본을 새로 만들려면 `hugo -d <폴더>` 뒤에 `python -X utf8 tools/subset_fonts.py <폴더> static/fonts/site`를 실행합니다(fonttools, brotli 필요).
 - `layouts/robots.txt`: 사이트맵 주소를 포함합니다.
-- 바닥글과 메뉴: 바닥글은 `layouts/_default/baseof.html`이 권리 표기와 소개·RSS·GitHub·맨 위로 링크를 출력합니다. 위쪽 메뉴(`layouts/partials/journal/header.html`)에는 공개한 글이 있는 구역만 나오고 마지막 항목은 글 검색입니다.
+- 바닥글과 메뉴: 바닥글은 `layouts/_default/baseof.html`이 권리 표기와 소개·RSS·GitHub·맨 위로 링크를 출력합니다. 위쪽 메뉴(`layouts/partials/journal/header.html`)에는 공개한 글이 있는 구역과 개발 용어가 나오고 마지막 항목은 글 검색입니다.
 - `layouts/partials/head.html`: 테마의 head.html을 덮어써 공유 이미지를 글마다 만든 그림으로 바꾸고, 트위터 카드를 큰 그림형으로 합니다.
 - About 페이지: `content/about.md`. 글 목록·RSS·사이트맵에는 넣지 않고 바닥글에서 연결합니다.
 - `layouts/partials/og-image.html`: 글별 공유 이미지(1200×630)를 빌드할 때 만듭니다. 바탕은 `assets/og-base.png`, 글꼴은 `assets/fonts/`(SIL Open Font License 1.1, 라이선스 파일 동봉)입니다.
