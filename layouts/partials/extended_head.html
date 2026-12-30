@@ -4,11 +4,13 @@
   {{ $css := slice (resources.Get "press/base.css") (resources.Get (printf "press/%s.css" $kind)) | resources.Concat (printf "press/%s.bundle.css" $kind) | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   {{ if or .IsHome .IsPage }}{{ with resources.Get (printf "press/%s.js" $kind) | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}{{ end }}
-  <meta name="color-scheme" content="light">
+  {{- /* 삽화 스크립트는 home.js가 주차를 정리한 뒤에 돌아야 해 뒤에 둔다. */ -}}
+  {{ with resources.Get "press/prints.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+  <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#fbf8ee">
 {{ else if partial "journal/enabled.html" . }}
   {{ with resources.Get "journal.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#fcfbf7">
 {{ else }}
   {{ with resources.Get "style.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}

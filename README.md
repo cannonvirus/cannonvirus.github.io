@@ -57,6 +57,7 @@ GoatCounter와 Google 애널리틱스(GA4, 태그는 `layouts/partials/head.html
 
 ## 테마 보완 사항
 
+- 어두운 화면: 이 디자인은 밝은 색만 있어 `color-scheme: only light`를 선언한다. 선언을 무시하고 색을 뒤집는 휴대폰 브라우저에서도 삽화가 남도록 터치 화면에서는 `prints.js`가 삽화를 canvas로 그리고, 제목의 종이색 테두리는 마우스로 보는 700px 이상 화면에서만 쓰고, 터치 화면은 그림을 제목 옆 칸에 둔다.
 - 글 본문의 옆 목차(1100px 이상)는 지금 읽는 절의 하위 항목만 펼치고, 본문 제목이 지나가면 제목을, 아래에 읽은 비율을 보인다. 창이 낮아 넘치면 스크롤바 없이 지금 절을 따라 밀린다.
 - 판화 디자인(`assets/press/`): 홈, 개발일지·주간 글의 목록과 본문은 검정과 빨강 두 잉크의 신문 모양입니다. `base.css`(색·제호·바닥)에 홈은 `home.css`, 목록과 본문은 `pages.css`를 묶어 싣고 `journal.css`는 싣지 않습니다. 대상 화면은 `layouts/partials/press/enabled.html`이 정합니다. 주차 단추는 `home.js`, 옆 목차·진행률은 `pages.js`입니다.
 - 삽화(`assets/prints/*.svg`): 글 머리말의 `print: castle`처럼 이름을 적거나, 손으로 고치지 않는 News 글은 `data/prints.json`에 글 폴더 이름과 삽화 이름을 적습니다. 지정이 없는 개발일지는 회차 숫자를 찍은 빨간 원이 나오고, 주간 글은 제목만 나옵니다.

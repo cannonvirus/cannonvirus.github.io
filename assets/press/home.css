@@ -8,14 +8,16 @@ main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
 .journal-lead .meta strong { padding:.6em 1.15em; background:var(--red); color:white; transform:rotate(-3deg) }
 .journal-lead time { background:var(--newsprint); padding:.1em .4em }
 .journal-lead h2 { font:900 clamp(58px,7.1vw,182px)/1.14 var(--type); letter-spacing:-.05em; margin:.12em 0 .1em; text-wrap:balance; position:relative; isolation:isolate }
-.journal-lead h2::before { content:attr(data-title) / ""; position:absolute; inset:0; z-index:-1; color:var(--newsprint); -webkit-text-stroke:.14em var(--newsprint) }
 .journal-lead.long h2 { font-size:clamp(36px,3.7vw,96px); line-height:1.2 }
 .lede { font:600 clamp(19px,13px + .82vw,34px)/1.5 var(--type); letter-spacing:-.03em; text-wrap:pretty }
 .lede span { background:var(--newsprint); box-decoration-break:clone; -webkit-box-decoration-break:clone }
 .long .lede { font-size:clamp(17px,13px + .5vw,26px) }
 .read-more { display:inline-block; margin-top:1.1em; padding:.65em 1.3em; background:var(--black); color:var(--newsprint); font-size:clamp(16px,12.5px + .53vw,26px); font-weight:700 }
-.journal-lead a:hover .read-more { background:var(--red) }
-.journal-lead a:hover h2,.older-links a:hover h3,.week-links a:hover b { color:var(--red) }
+/* 터치 화면은 누른 뒤에도 가리킨 색이 남아, 마우스가 있을 때만 바꾼다. */
+@media (hover:hover) {
+  .journal-lead a:hover .read-more { background:var(--red) }
+  .journal-lead a:hover h2,.older-links a:hover h3,.week-links a:hover b { color:var(--red) }
+}
 .journal-lead .plate-number { width:min(74%,330px); aspect-ratio:1 }
 .plate-number b { font:900 clamp(200px,20vw,520px)/1 var(--type); letter-spacing:-.06em }
 
@@ -73,6 +75,13 @@ main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
   .older-links { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .older-links a,.older-links a:first-child { border-top:0; position:relative; padding-block:8px 0 }
   .older-links a+a::before { content:""; position:absolute; inset:8px auto 0 calc(var(--gap)/-2); border-left:1px solid var(--rule) }
+}
+/* 종이색 제목 테두리는 강제 다크에서 글자를 덮는다. 마우스 화면에서만 덧대고, 터치 화면은 그림을 제목 칸 밖에 둔다. */
+@media (min-width:700px) and (hover:hover) {
+  .journal-lead h2::before { content:attr(data-title) / ""; position:absolute; inset:0; z-index:-1; color:var(--newsprint); -webkit-text-stroke:.14em var(--newsprint) }
+}
+@media (min-width:700px) and (hover:none) {
+  .journal-lead .print:not(.plate-number) { left:60%; aspect-ratio:auto }
 }
 @media (min-width:1100px) {
   main { grid-template:"lead news" auto "older news" 1fr/minmax(0,1.6fr) minmax(0,1fr); column-gap:var(--gap) }
