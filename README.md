@@ -7,9 +7,9 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 1. 사이드 프로젝트 글은 `content/projects/글-이름/index.md`에 만듭니다. `hugo new content projects/글-이름/index.md`로 머리말이 포함된 파일을 만들 수 있습니다. News 글은 아래 "News 글" 절의 방식으로 만듭니다.
 2. 작성한 md 본문을 머리말(`---` 구역) 아래에 붙여넣습니다.
 3. 이미지는 같은 폴더에 두고 `![설명](파일명.png)`으로 참조합니다.
-4. 게시할 때 `draft: false`로 바꿉니다.
+4. 게시할 때 `draft: false`로 바꾸고, 푸시하기 전에 아래 "발행 전 삽화 확인"을 합니다.
 
-머리말 항목은 `title`, `date`, `description`, `tags`, `draft`입니다. `description`은 검색 결과에 표시되는 문구입니다.
+머리말 항목은 `title`, `date`, `description`, `tags`, `print`(삽화 이름), `draft`입니다. `description`은 검색 결과에 표시되는 문구입니다.
 
 개발일지(`content/projects`)와 주간 AI 읽기(`content/news`) 글의 작성 기준(내용, 문체, 제목과 문구, 그림)은 비공개 서재(seojae) 저장소의 `docs/blog-style-guide-ko.md`를 정본으로 따릅니다.
 
@@ -20,6 +20,26 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 개발 용어는 `hugo new content glossary/용어이름/index.md`로 시작한다. `title`은 용어명, `english`는 영문 표기, `question`은 처음 든 질문, `description`은 그 상황의 설명이다. `examples`에 두 사례의 제목(`label`)과 내용(`text`)을 적고 본문에 이해한 뜻을 쓴다. 예시에 마크다운 그림도 쓸 수 있다.
 
 발행일이 지난 공개 글이 한 편이면 개발 용어 메뉴에서 글로 바로 이동한다. 두 편부터는 목록으로 연결한다. 개발 용어 글은 홈 본문에 나오지 않고 위쪽 메뉴에서 연다. 홈의 주간 AI 읽기는 최신순 최근 네 주를 주차 단추로 골라 주마다 4편까지 보여 주고, 전체 글은 `/news/`에 있다. 주차를 바꿔도 칸 높이는 가장 긴 주에 맞춰 그대로다.
+
+## 발행 전 삽화 확인
+
+글을 발행하거나 삽화, `assets/press/`, 글 머리 틀을 고치면 푸시하기 전에 실행한다. 종료 코드가 0일 때만 발행한다(playwright, pillow 필요).
+
+```powershell
+hugo -b http://127.0.0.1/ -d <폴더>
+python -X utf8 tools/check_dark.py <폴더>
+```
+
+갤럭시 조건(터치, `hover:hover`, 강제 다크)을 흉내 내 모든 삽화가 밝은 화면과 같은 색인지, 그림이 잘리지 않는지, 본문 그림에 투명한 곳이나 SVG가 없는지 본다. 크로미움으로 흉내 낸 결과이므로 삽화를 그리는 방식을 바꿨을 때는 갤럭시의 삼성 인터넷에서도 어두운 화면으로 한 번 연다.
+
+삽화를 만들 때 지킬 것:
+
+- `assets/prints/<이름>.svg`로 두고 머리말 `print`나 `data/prints.json`으로 지정한다. 틀이나 본문에 SVG를 직접 붙이면 canvas로 옮겨지지 않아 색이 뒤집힌다. 지정이 없는 개발일지에 나오는 숫자 원도 색이 바뀌므로 개발일지마다 삽화를 지정한다.
+- 색은 먹색 `#191916`, 종이색 `#fbf8ee`, 빨강 `#cf2923`만 쓰고 색을 속성에 직접 적는다. 페이지의 CSS 변수, `currentColor`, 외부 파일은 canvas로 옮길 때 전달되지 않는다.
+- 종이색으로 보일 면은 비워 두지 않고 `#fbf8ee`로 칠한다.
+- 그림 전체를 `viewBox` 안에 넣는다. 밖으로 나간 부분은 휴대폰에서 잘린다.
+- `id`는 `hatch-<이름>`처럼 삽화마다 다르게 짓는다. 한 화면에 여러 삽화가 놓인다.
+- 본문 그림은 바탕을 불투명하게 채운 PNG나 webp로 넣는다. 투명한 바탕의 검은 선은 어두운 화면에서 묻힌다.
 
 ## 미리보기
 
@@ -57,7 +77,7 @@ GoatCounter와 Google 애널리틱스(GA4, 태그는 `layouts/partials/head.html
 
 ## 테마 보완 사항
 
-- 어두운 화면: 이 디자인은 밝은 색만 있어 `color-scheme: only light`를 선언한다. 선언을 무시하고 색을 뒤집는 휴대폰 브라우저에서도 삽화가 남도록 터치 화면에서는 `prints.js`가 삽화를 canvas로 그리고, 제목의 종이색 테두리는 마우스로 보는 700px 이상 화면에서만 쓰고, 터치 화면은 그림을 제목 옆 칸에 둔다.
+- 어두운 화면: 이 디자인은 밝은 색만 있어 `color-scheme: only light`를 선언한다. 삼성 인터넷처럼 선언을 무시하는 브라우저는 SVG를 도형마다 다시 칠해(원은 어둡게, path는 밝게) 얼굴과 옷이 한 덩어리가 된다. 그래서 터치 화면에서는 `prints.js`가 종이색을 깐 canvas에 삽화를 그린다. 제목의 종이색 테두리는 터치가 없는 700px 이상 화면에서만 쓰고, 터치 화면은 그림을 제목 옆 칸에 둔다. 터치 화면은 `extended_head.html`이 `navigator.maxTouchPoints`로 가려 `html.touch`를 붙인다. 갤럭시는 손가락 화면에서도 `hover:hover`로 답하므로 `hover` 미디어 쿼리로 가리지 않는다.
 - 글 본문의 옆 목차(1100px 이상)는 지금 읽는 절의 하위 항목만 펼치고, 본문 제목이 지나가면 제목을, 아래에 읽은 비율을 보인다. 창이 낮아 넘치면 스크롤바 없이 지금 절을 따라 밀린다.
 - 판화 디자인(`assets/press/`): 홈, 개발일지·주간 글의 목록과 본문은 검정과 빨강 두 잉크의 신문 모양입니다. `base.css`(색·제호·바닥)에 홈은 `home.css`, 목록과 본문은 `pages.css`를 묶어 싣고 `journal.css`는 싣지 않습니다. 대상 화면은 `layouts/partials/press/enabled.html`이 정합니다. 주차 단추는 `home.js`, 옆 목차·진행률은 `pages.js`입니다.
 - 삽화(`assets/prints/*.svg`): 글 머리말의 `print: castle`처럼 이름을 적거나, 손으로 고치지 않는 News 글은 `data/prints.json`에 글 폴더 이름과 삽화 이름을 적습니다. 지정이 없는 개발일지는 회차 숫자를 찍은 빨간 원이 나오고, 주간 글은 제목만 나옵니다.
