@@ -14,6 +14,19 @@
        바꾼 것이 원본보다 크면 원본을 쓴다. webp·GIF는 이미 압축된 파일이라 다시 압축하지 않는다. */ -}}
 {{- $src := .Destination -}}
 {{- $size := "" -}}
+{{- $video := strings.HasSuffix (lower .Destination) ".mp4" -}}
+{{- /* MP4는 재생 단추가 있는 영상으로 넣는다. 같은 폴더의 `이름-poster.webp`를 첫 화면으로 쓰고, 그 크기를 영상 크기로 적는다. */ -}}
+{{- $poster := "" -}}
+{{- if $video -}}
+  {{- with .Page.Resources.Get .Destination }}{{ $src = .RelPermalink }}{{ else }}{{ errorf "%s: 영상 %s이 없다" .Page.File.Path .Destination }}{{ end -}}
+  {{- $name := replaceRE `(?i)\.mp4$` "-poster.webp" .Destination -}}
+  {{- with .Page.Resources.Get $name -}}
+    {{- $poster = .RelPermalink -}}
+    {{- $size = printf ` width="%d" height="%d"` .Width .Height -}}
+  {{- else -}}
+    {{- errorf "%s: 영상의 첫 화면 %s이 없다" .Page.File.Path $name -}}
+  {{- end -}}
+{{- else -}}
 {{- with .Page.Resources.Get .Destination -}}
   {{- $img := . -}}
   {{- $spec := index (dict "png" "webp lossless" "jpeg" "webp q85") .MediaType.SubType -}}
@@ -25,8 +38,13 @@
   {{- $src = $img.RelPermalink -}}
   {{- $size = printf ` width="%d" height="%d"` $img.Width $img.Height -}}
 {{- end -}}
+{{- end -}}
 <figure class="post-figure"{{ if $report }} id="fig-{{ $no }}"{{ end }}>
+  {{- if $video }}
+  <video src="{{ $src | safeURL }}" poster="{{ $poster | safeURL }}" aria-label="{{ .PlainText }}"{{ $size | safeHTMLAttr }} controls muted playsinline preload="none"></video>
+  {{- else }}
   <img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ $size | safeHTMLAttr }} loading="lazy">
+  {{- end }}
   {{- if $report }}
   <figcaption><span class="fig-no">그림 {{ $no }}.</span> {{ $caption }}{{ with $source }}<span class="fig-source" data-no="{{ $no }}">출처: {{ . }}</span>{{ end }}</figcaption>
   {{- else }}
