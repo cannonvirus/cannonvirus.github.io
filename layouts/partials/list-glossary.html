@@ -1,5 +1,6 @@
 <div class="narrow glossary">
   <h1 class="pagehead">{{ .Title }}</h1>
+  {{ if not .RegularPages }}<p>아직 올라온 용어가 없습니다. 첫 글을 준비하고 있습니다.</p>{{ end }}
   {{ range .RegularPages.ByDate.Reverse }}
     <a class="rowlink" href="{{ .RelPermalink }}">
       <div>

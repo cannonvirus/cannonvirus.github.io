@@ -1,5 +1,4 @@
-{{ if partial "press/enabled.html" . }}
-  {{- /* 판화 디자인. 홈은 base+home, 목록과 본문은 base+pages를 한 파일로 묶는다. */ -}}
+  {{- /* 판화 디자인. 모든 화면이 쓴다. 홈은 base+home, 그 밖은 base+pages를 한 파일로 묶는다. */ -}}
   {{ $kind := cond .IsHome "home" "pages" }}
   {{ $css := slice (resources.Get "press/base.css") (resources.Get (printf "press/%s.css" $kind)) | resources.Concat (printf "press/%s.bundle.css" $kind) | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
@@ -8,15 +7,6 @@
   {{ with resources.Get "press/prints.js" | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#fbf8ee">
-{{ else if partial "journal/enabled.html" . }}
-  {{ with resources.Get "journal.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
-  <meta name="color-scheme" content="only light">
-  <meta name="theme-color" content="#fcfbf7">
-{{ else }}
-  {{ with resources.Get "style.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#1a170f">
-{{ end }}
 {{ partial "fonts.html" . }}
 
 {{ with site.Params.verification.google }}<meta name="google-site-verification" content="{{ . }}">{{ end }}

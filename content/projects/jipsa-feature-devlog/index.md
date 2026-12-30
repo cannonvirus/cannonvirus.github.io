@@ -1,14 +1,14 @@
 ---
 title: "Jipsa 기능 개발 일지"
 date: 2026-12-30T16:00:00+09:00
-description: "AI 쓰면서 하고싶었던 것 구현"
+description: "AI 쓰면서 하고 싶었던 것 구현"
 tags: ["agents", "coding-agents"]
 series: ["Jipsa"]
 print: butler
 draft: false
 ---
 
-**AI 쓰면서 하고싶었던 것 구현**
+**AI 쓰면서 하고 싶었던 것 구현**
 
 AI에게 일을 시키면 터미널에 쌓인 글을 읽고 다음 말을 정하는 일이 남는다. 그 자리를 한 장짜리 결과지로 바꾸려고 집사(Jipsa)를 만들었다. 지금은 여기서 일을 시키고, 만드는 것을 지켜보고, 결과지에서 정한다.
 

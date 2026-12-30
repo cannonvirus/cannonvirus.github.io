@@ -17,7 +17,7 @@
           {{ if $more }}
             <a href="{{ $.page.RelPermalink }}">전체 {{ len . }}편 보기 →</a>
           {{ else }}
-            <strong>{{ len . }}편</strong>
+            <strong>총 {{ len . }}편</strong>
           {{ end }}
         </p>
       {{ end }}
@@ -37,10 +37,10 @@
       <div class="week-links">
         {{ range $posts }}
           <a href="{{ .RelPermalink }}">
-            <b>{{ (partial "journal/meta.html" .).title }}</b>
+            {{- /* 영문 이름과 뒤의 번호(Molmo 3)는 목록에서 한 줄에 둔다. */}}
+            <b>{{ replaceRE "([A-Za-z]) ([0-9])" "${1}\u00a0${2}" (partial "journal/meta.html" .).title }}</b>
             {{ if not (or $.home $sameDay) }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
             {{ partial "press/print.html" . }}
-            {{ if $.home }}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg>{{ end }}
           </a>
         {{ end }}
       </div>

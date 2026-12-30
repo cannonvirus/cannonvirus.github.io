@@ -61,10 +61,21 @@ main { flex:1; display:grid; grid-template-columns:minmax(0,1fr) }
 .older-links .meta { color:var(--grey) }
 .older-links .meta strong { color:var(--red) }
 .older-links h3 { font:800 clamp(19px,13px + .62vw,29px)/1.38 var(--type); letter-spacing:-.045em; margin-block:.25em; text-wrap:balance }
-.older-links a>p:last-child { font-size:var(--small); color:var(--grey); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden }
+.older-links a>p:not(.meta) { font-size:var(--small); color:var(--grey); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden }
 
 /* 지난 개발일지가 없으면 대표 글이 왼쪽 단을 끝까지 쓴다. */
 .older-links small { font-weight:400 }
+/* 지난 글이 한 편이면 삽화를 옆에 두고 단을 다 쓴다. */
+.older-links.solo { grid-template-columns:minmax(0,1fr) }
+.older-links.solo a { display:grid; grid-template-columns:minmax(0,1fr) clamp(96px,16vw,300px); column-gap:var(--gap); grid-template-rows:1fr auto auto auto 1fr; align-items:center }
+.older-links.solo a>.meta { grid-row:2 }
+.older-links.solo a>p { grid-column:1 }
+.older-links.solo a>p:not(.meta) { grid-row:4 }
+.older-links.solo h3 { grid-row:3; font-size:clamp(22px,13px + 1vw,40px) }
+.older-links.solo .print { grid-column:2; grid-row:1/-1; width:100% }
+.older-links.solo .plate-number b { font-size:clamp(48px,6vw,100px) }
+/* 주차 단추가 있으면 아래 줄에는 날짜만 둔다. */
+#news.single .stamp h3 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 
 @media (min-width:700px) {
   .journal-lead a { min-height:clamp(430px,33vw,714px) }

@@ -1,5 +1,5 @@
-{{- /* 그림 아래 설명은 제목(`![대체 문구](경로 "설명")`)을 적은 그림에만 붙인다.
-       그래프는 그림 안에 제목이 있어 설명을 적지 않는다.
+{{- /* 그림 아래 설명은 제목(`![대체 문구](경로 "설명")`)이다. 개발일지 그림에 제목이 없으면 대체 문구를 쓰고,
+       그 밖의 글은 제목을 적은 그림에만 붙인다.
 
        보고서형(layout: report)에서는 모든 그림에 "그림 N." 캡션을 붙인다. 제목이 없으면 대체 문구를 쓴다.
        캡션 끝의 "(출처: …)"는 따로 떼어 작은 글자로 적고, report.html이 글 끝 그림 출처 목록에 모은다. */ -}}
@@ -48,6 +48,6 @@
   {{- if $report }}
   <figcaption><span class="fig-no">그림 {{ $no }}.</span> {{ $caption }}{{ with $source }}<span class="fig-source" data-no="{{ $no }}">출처: {{ . }}</span>{{ end }}</figcaption>
   {{- else }}
-  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+  {{- with or .Title (cond (eq .Page.Section "projects") .PlainText "") }}<figcaption>{{ . }}</figcaption>{{ end }}
   {{- end }}
 </figure>

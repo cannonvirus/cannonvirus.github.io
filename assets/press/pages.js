@@ -7,7 +7,7 @@
     wide.addEventListener("change", fit);
     fit();
   }
-  const body = document.querySelector(".reader .copy");
+  const body = document.querySelector(".sheet .copy");
   if (!body) return;
   const links = Array.from(toc?.querySelectorAll("a[href^='#']") ?? []);
   const heads = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
@@ -56,4 +56,20 @@
   addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
   addEventListener("resize", update);
   update();
+})();
+// 화면보다 넓은 표는 옆으로 밀 수 있다고 알린다.
+(() => {
+  for (const box of document.querySelectorAll(".table-scroll")) {
+    const hint = document.createElement("span");
+    hint.className = "table-hint";
+    hint.textContent = "옆으로 밀기 →";
+    box.before(hint);
+    const mark = () => {
+      const wide = box.scrollWidth - box.clientWidth > 1;
+      hint.hidden = !wide;
+      box.classList.toggle("is-more", wide && box.scrollLeft + box.clientWidth < box.scrollWidth - 1);
+    };
+    box.addEventListener("scroll", mark, { passive: true });
+    new ResizeObserver(mark).observe(box);
+  }
 })();

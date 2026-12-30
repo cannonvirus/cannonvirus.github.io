@@ -15,19 +15,21 @@
   {{ partial "journal/weekly.html" (dict "page" $section "home" .IsHome "keys" $keys "groups" $groups "posts" $posts) }}
 {{ else if not .IsHome }}
 <div class="list projects-list">
-  <h1 class="pagehead">{{ .Title }}{{ if $posts }}<small>{{ len $posts }}편</small>{{ end }}</h1>
+  <h1 class="pagehead">{{ .Title }}{{ if $posts }}<small>총 {{ len $posts }}편</small>{{ end }}</h1>
   {{ if not $posts }}<p>Jipsa의 첫 개발일지를 준비하고 있습니다.</p>{{ end }}
+  {{ if gt (len $keys) 1 }}
   <div class="chips">
     {{ range $keys }}
       {{ $lead := index ($groups.Get .) 0 }}
       <a href="#{{ . }}">{{ (partial "journal/meta.html" $lead).name }}</a>
     {{ end }}
   </div>
+  {{ end }}
   {{ range $keys }}
     {{ $group := $groups.Get . }}
     {{ $lead := index $group 0 }}
     <section class="group" id="{{ . }}">
-      <h2>{{ (partial "journal/meta.html" $lead).name }}<small>{{ len $group }}편</small></h2>
+      <h2>{{ (partial "journal/meta.html" $lead).name }}<small>총 {{ len $group }}편</small></h2>
       {{ range $group }}
         {{ $meta := partial "journal/meta.html" . }}
         <a class="rowlink" href="{{ .RelPermalink }}">

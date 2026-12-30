@@ -12,7 +12,7 @@
           <p class="meta"><strong>개발일지{{ if $meta.number }} · {{ $meta.name }} {{ $meta.number }}{{ end }}</strong><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
           <h2 data-title="{{ $meta.title }}">{{ $meta.title }}</h2>
           {{ with .Description }}<p class="lede"><span>{{ . }}</span></p>{{ end }}
-          <span class="read-more">글 읽기　↗</span>
+          <span class="read-more">글 읽기　→</span>
         </div>
       </a>
     </section>
@@ -21,15 +21,17 @@
   {{ partial "journal/archive.html" . }}
 
   {{ with first 3 (after 1 $projects) }}
+    {{ $solo := eq (len .) 1 }}
     <section class="older">
       <div class="older-title"><h2>지난 개발일지</h2><a href="{{ "projects/" | relURL }}">전체 {{ len $projects }}편 보기 →</a></div>
-      <div class="older-links">
+      <div class="older-links{{ if $solo }} solo{{ end }}">
         {{ range . }}
           {{ $meta := partial "journal/meta.html" . }}
           <a href="{{ .RelPermalink }}">
             <p class="meta"><strong>{{ if $meta.number }}{{ $meta.name }} {{ $meta.number }}{{ end }}</strong><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
             <h3>{{ $meta.title }}</h3>
             <p>{{ .Description }}</p>
+            {{ if $solo }}{{ partial "press/print.html" . }}{{ end }}
           </a>
         {{ end }}
       </div>

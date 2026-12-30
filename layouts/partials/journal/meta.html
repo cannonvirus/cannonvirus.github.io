@@ -11,7 +11,7 @@
     {{- $series := index . 0 -}}
     {{- $key = $series.Data.Term -}}
     {{- $name = $series.LinkTitle -}}
-    {{- with partial "series-pos.html" $ -}}{{ $number = printf "%d편" .no }}{{ end -}}
+    {{- with partial "series-pos.html" $ -}}{{ $number = printf "%d화" .no }}{{ end -}}
     {{- $title = replaceRE "^.+ 개발 #[0-9]+: +" "" $title -}}
   {{- end -}}
 {{- end -}}

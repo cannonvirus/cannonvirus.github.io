@@ -14,11 +14,11 @@ p,h1,h2,h3 { margin:0 }
 header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px var(--gap); padding-block:clamp(12px,.9vw,22px) clamp(10px,.8vw,20px); border-bottom:clamp(5px,.35vw,9px) double var(--black) }
 .logo { font:900 clamp(42px,4.4vw,112px)/1.05 "Times New Roman","CV Serif",serif; letter-spacing:-.05em; transform:scaleX(1.08); transform-origin:left; padding-bottom:.06em }
 .logo b { font-weight:900; color:var(--red) }
-nav { display:flex; align-items:center; gap:clamp(16px,1.6vw,40px); font-weight:bold; font-size:var(--small) }
-nav a { padding-block:.6em }
+header nav { display:flex; align-items:center; gap:clamp(16px,1.6vw,40px); font-weight:bold; font-size:var(--small) }
+header nav a { padding-block:.6em }
 .search { order:2; display:flex; align-items:center; gap:.6em; padding:.6em 1.3em; border:2px solid }
 .search svg { width:1.1em; height:1.1em }
-nav a:hover,footer a:hover { color:var(--red) }
+header nav a:hover,footer a:hover { color:var(--red) }
 
 .meta { display:flex; align-items:center; gap:1em; font-size:var(--small) }
 time { font-family:var(--type); font-weight:600; letter-spacing:.04em }
@@ -34,8 +34,8 @@ footer a:first-child { font:bold 1.15em var(--type); margin-right:auto }
 
 @media (max-width:699px) {
   .logo { flex:1 1 100% }
-  nav { flex:1; flex-wrap:wrap; justify-content:space-between; gap:0 12px }
-  nav a { padding-block:.75em }
+  header nav { flex:1; flex-wrap:wrap; justify-content:space-between; gap:0 12px }
+  header nav a { padding-block:.75em }
   .search { padding:.55em .8em }
   footer a:first-child { flex:1 1 100% }
 }

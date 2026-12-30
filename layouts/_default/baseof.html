@@ -4,8 +4,8 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   {{ partial "head.html" . }}
 </head>
-<body id="top" class="{{ if partial "press/enabled.html" . }}{{ if .IsPage }}read-page{{ else if not .IsHome }}index-page{{ end }}{{ else if eq .Section "news" }}news{{ end }}">
-  {{ if and .IsPage (partial "press/enabled.html" .) }}<div id="top-progress" aria-hidden="true"></div>{{ end }}
+<body id="top">
+  {{ if and .IsPage (in (slice "projects" "news") .Section) }}<div id="top-progress" aria-hidden="true"></div>{{ end }}
   {{ $journal := partial "journal/enabled.html" . }}
   {{ if $journal }}
     <div class="wrap">

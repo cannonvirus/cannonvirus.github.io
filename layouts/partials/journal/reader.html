@@ -40,7 +40,7 @@
         {{ if $news }}
           {{ $prev = .PrevInSection }}{{ $next = .NextInSection }}
         {{ else }}
-          {{ $unit = "회" }}
+          {{ $unit = "화" }}
           {{ with partial "series-pos.html" . }}{{ $prev = .prev }}{{ $next = .next }}{{ end }}
         {{ end }}
         {{ with $prev }}<a rel="prev" href="{{ .RelPermalink }}"><small>← 이전 {{ $unit }}</small><b>{{ .Title }}</b></a>{{ end }}
