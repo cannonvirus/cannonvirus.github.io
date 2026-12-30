@@ -4,6 +4,7 @@
     python -X utf8 tools/check_dark.py <폴더>
 
 갤럭시처럼 터치 화면이면서 hover:hover로 답하는 브라우저를 밝은 화면과 강제 다크로 열고, 삽화가 두 화면에서 같은 색인지 본다.
+SVG를 canvas에 그릴 때 색이 바뀌는 삼성 인터넷의 동작도 함께 흉내 낸다.
 삽화가 viewBox 밖으로 나가 잘리는지, 비트맵이 SVG와 같은 그림인지, 글 폴더에 투명하거나 SVG인 그림이 있는지도 본다. 문제가 있으면 목록을 찍고 1로 끝난다.
 크로미움의 강제 다크로 흉내 낸 결과라 삼성 인터넷의 색과 똑같지는 않다.
 """
@@ -22,6 +23,17 @@ from render_prints import FOLDER, render
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIMIT = 24  # 채널 차이 허용치(0~255). 원래 색을 지킨 삽화는 0에 가깝고 뒤집힌 삽화는 200을 넘는다.
+# 삼성 인터넷은 SVG를 canvas에 그려도 색을 바꾸지만 크로미움은 그대로 둔다. 폰 캡처에서 먹색이 회색(133,134,129)이 된 것을 필터로 흉내 낸다.
+SVG_ON_CANVAS = """(() => {
+  const draw = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function (image, ...rest) {
+    const svg = /^data:image\\/svg|\\.svg([?#]|$)/.test(image.currentSrc || "");
+    this.save();
+    if (svg) this.filter = "contrast(.21) brightness(1.25)";
+    draw.call(this, image, ...rest);
+    this.restore();
+  };
+})()"""
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -34,6 +46,8 @@ def shots(play, base, pages, dark):
     browser = play.chromium.launch(args=["--blink-settings=forceDarkModeEnabled=true"] if dark else [])
     context = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, reduced_motion="reduce")
     context.add_init_script("Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => 5 })")
+    if dark:
+        context.add_init_script(SVG_ON_CANVAS)
     page = context.new_page()
     # 조건이 재현되지 않으면 검사가 늘 통과하므로 먼저 확인한다.
     page.set_content('<body style="margin:0;background:#fff">')
