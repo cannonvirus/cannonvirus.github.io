@@ -57,6 +57,7 @@ GoatCounter와 Google 애널리틱스(GA4, 태그는 `layouts/partials/head.html
 
 ## 테마 보완 사항
 
+- 글 본문의 옆 목차(1100px 이상)는 지금 읽는 절의 하위 항목만 펼치고, 본문 제목이 지나가면 제목을, 아래에 읽은 비율을 보인다. 창이 낮아 넘치면 스크롤바 없이 지금 절을 따라 밀린다.
 - 판화 디자인(`assets/press/`): 홈, 개발일지·주간 글의 목록과 본문은 검정과 빨강 두 잉크의 신문 모양입니다. `base.css`(색·제호·바닥)에 홈은 `home.css`, 목록과 본문은 `pages.css`를 묶어 싣고 `journal.css`는 싣지 않습니다. 대상 화면은 `layouts/partials/press/enabled.html`이 정합니다. 주차 단추는 `home.js`, 옆 목차·진행률은 `pages.js`입니다.
 - 삽화(`assets/prints/*.svg`): 글 머리말의 `print: castle`처럼 이름을 적거나, 손으로 고치지 않는 News 글은 `data/prints.json`에 글 폴더 이름과 삽화 이름을 적습니다. 지정이 없는 개발일지는 회차 숫자를 찍은 빨간 원이 나오고, 주간 글은 제목만 나옵니다.
 - `assets/journal.css`: 연재, 분야, 검색, 소개, 개발 용어, 공개 종료 안내 화면의 글꼴(코드를 뺀 글자는 Pretendard, 코드는 Nanum Gothic Coding)과 줄 간격을 지정합니다(`layouts/partials/journal/`). 옛 디자인의 `assets/style.css`와 테마 CSS는 싣지 않습니다. 사이트 글꼴(CV Sans·CV Coding·CV Box)의 정의는 `layouts/partials/fonts.html`에 있습니다. `extended_head.html`이 주소에 내용의 해시를 붙여 실으므로, 고친 내용이 배포 즉시 반영됩니다. `assets/reading.js`도 같습니다.

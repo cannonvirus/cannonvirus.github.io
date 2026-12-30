@@ -12,13 +12,46 @@
   const links = Array.from(toc?.querySelectorAll("a[href^='#']") ?? []);
   const heads = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
   const bar = document.querySelector("#top-progress");
+  // 옆 목차의 제목(본문 제목이 지나가면 보인다)과 읽은 비율.
+  const title = document.querySelector(".reader .head h1");
+  const railTitle = document.createElement("div");
+  railTitle.className = "rail-title";
+  railTitle.textContent = title?.textContent.trim() ?? "";
+  const meter = document.createElement("div");
+  meter.className = "rail-progress";
+  meter.setAttribute("aria-hidden", "true");
+  const percent = document.createElement("span");
+  meter.append(document.createElement("i"), percent);
+  if (toc) {
+    toc.classList.add("tree");
+    toc.querySelector("summary").after(railTitle);
+    toc.append(meter);
+  }
+  let current;
   const update = () => {
     let now = 0;
     heads.forEach((head, i) => { if (head && head.getBoundingClientRect().top <= innerHeight * .3) now = i; });
     links.forEach((a, i) => a.toggleAttribute("aria-current", i === now));
+    railTitle.hidden = !title || title.getBoundingClientRect().bottom > 0;
+    const link = links[now];
+    if (link && link !== current) {
+      current = link;
+      const group = link.closest("#TableOfContents > ul > li");
+      for (const li of toc.querySelectorAll("#TableOfContents > ul > li")) li.classList.toggle("open", li === group);
+    }
+    // 낮은 창에서는 지금 절이 목차 밖으로 나가지 않게 목차만 민다.
+    if (link && toc.scrollHeight > toc.clientHeight) {
+      const at = link.getBoundingClientRect(), frame = toc.getBoundingClientRect();
+      const over = at.bottom - (frame.bottom - meter.offsetHeight);
+      if (over > 0) toc.scrollTop += over;
+      else if (at.top < frame.top) toc.scrollTop -= frame.top - at.top;
+    }
     const box = body.getBoundingClientRect();
     const total = box.height - innerHeight;
-    bar.style.width = 100 * (total > 0 ? Math.min(1, Math.max(0, -box.top / total)) : 1) + "%";
+    const read = 100 * (total > 0 ? Math.min(1, Math.max(0, -box.top / total)) : 1);
+    bar.style.width = read + "%";
+    meter.style.setProperty("--read", read + "%");
+    percent.textContent = Math.round(read) + "%";
   };
   addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
   addEventListener("resize", update);
