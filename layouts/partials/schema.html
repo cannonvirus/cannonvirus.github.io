@@ -24,7 +24,7 @@
       "@type" "BlogPosting"
       "@id" (printf "%s#article" .Permalink)
       "headline" (.Title | plainify)
-      "description" (.Description | default .Summary | plainify)
+      "description" (.Description | default (partial "bold.html" .Summary) | plainify)
       "url" .Permalink
       "mainEntityOfPage" .Permalink
       "datePublished" (.Date.Format $iso)

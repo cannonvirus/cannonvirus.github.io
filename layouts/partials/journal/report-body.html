@@ -1,4 +1,4 @@
-{{ $content := .Content }}
+{{ $content := partial "bold.html" .Content }}
 {{ $content = $content | replaceRE `(<h[23] id="[^"]+">)(\d+(?:\.\d+)*\.?)\s+` `${1}<span class="sec-no">${2}</span> ` }}
 {{ if eq .Section "news" }}
   {{ $content = replaceRE `^\s*<blockquote>\s*<p>이 글은 아래 원문을[\s\S]*?</blockquote>\s*` "" $content 1 }}

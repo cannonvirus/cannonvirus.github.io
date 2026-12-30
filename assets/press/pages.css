@@ -43,6 +43,8 @@ h3,h4 { font-weight:800 }
 .copy { font-size:clamp(17px,15px + .3vw,21px); line-height:1.9; letter-spacing:-.012em }
 .copy>*,.copy>div>* { margin:0 0 1.3em }
 .copy>p:first-of-type::first-line { font-weight:700 }
+/* Franklin Gothic Medium은 굵기가 하나라 굵은 숫자·영문이 보통 글자와 같게 그려진다. 굵기 700이 있는 글꼴로 바꾼다. */
+.copy strong:not(:is(h2,h3,h4,blockquote) *) { font-family:"CV Sans",sans-serif }
 .copy h2 { font-size:1.75em; margin:1.9em 0 .7em; padding-top:.55em; border-top:3px solid var(--black) }
 .copy h3 { font-size:1.36em; margin:1.7em 0 .6em }
 .copy h4 { font-size:1.15em; margin:1.5em 0 .5em }
