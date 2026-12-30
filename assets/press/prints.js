@@ -1,36 +1,33 @@
-// 휴대폰 브라우저의 강제 다크는 SVG를 도형마다 다시 칠하지만(원은 어둡게, path는 밝게) canvas 그림은 그대로 둔다.
-// 터치 화면(html.touch, extended_head.html)에서만 삽화를 canvas로 옮겨 그린다. 마우스 화면은 가리키면 판이 밀리는 SVG를 유지한다.
-// 바탕이 어두워져도 먹선이 보이도록 종이색을 먼저 깐다. 밝은 화면에서는 바탕과 같은 색이라 보이지 않는다.
+// 휴대폰 브라우저의 강제 다크는 SVG를 도형마다 다시 칠하고(원은 어둡게, path는 밝게) 작은 img도 뒤집지만 canvas는 그대로 둔다.
+// 그래서 삽화의 기본은 종이색 바탕의 비트맵 img이고, 터치 화면(html.touch, extended_head.html)에서는 그것을 canvas로 옮긴다.
+// 마우스 화면은 template에 든 SVG를 꺼내 가리키면 판이 밀리게 한다.
 (() => {
-  if (!document.documentElement.classList.contains("touch")) return;
+  const boxes = Array.from(document.querySelectorAll(".print")).filter(box => box.querySelector("template"));
+  if (!document.documentElement.classList.contains("touch")) {
+    for (const box of boxes) box.replaceChildren(box.querySelector("template").content);
+    return;
+  }
   const paper = getComputedStyle(document.documentElement).getPropertyValue("--newsprint");
-  const sources = new Map();
-  const paint = (box, width, height) => {
-    const copy = sources.get(box).cloneNode(true);
-    copy.setAttribute("width", width);
-    copy.setAttribute("height", height);
-    const image = new Image();
-    image.onload = () => {
-      const canvas = document.createElement("canvas");
+  for (const box of boxes) {
+    const image = box.querySelector("img");
+    const canvas = document.createElement("canvas");
+    const paint = () => {
+      const { width, height } = box.getBoundingClientRect();
+      if (!image.naturalWidth || !width || !height) return;
       canvas.width = Math.round(width * devicePixelRatio);
       canvas.height = Math.round(height * devicePixelRatio);
-      canvas.style.cssText = "display:block;width:100%;height:100%";
+      const scale = Math.min(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+      const [w, h] = [image.naturalWidth * scale, image.naturalHeight * scale];
       const context = canvas.getContext("2d");
       context.fillStyle = paper;
       context.fillRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      box.replaceChildren(canvas);
+      context.imageSmoothingQuality = "high";
+      context.drawImage(image, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+      if (!canvas.isConnected) image.after(canvas);
+      image.hidden = true;
     };
-    image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(copy));
-  };
-  // 숨은 삽화는 크기가 생길 때 그리고, 화면을 돌려 크기가 바뀌면 다시 그린다.
-  const sizes = new ResizeObserver(entries => {
-    for (const { target, contentRect: { width, height } } of entries) if (width && height) paint(target, width, height);
-  });
-  for (const box of document.querySelectorAll(".print")) {
-    const svg = box.querySelector(":scope > svg");
-    if (!svg) continue;
-    sources.set(box, svg);
-    sizes.observe(box);
+    // 숨은 삽화는 크기가 생길 때 그리고, 화면을 돌려 크기가 바뀌면 다시 그린다.
+    image.addEventListener("load", paint);
+    new ResizeObserver(paint).observe(box);
   }
 })();

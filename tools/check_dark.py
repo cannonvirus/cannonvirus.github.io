@@ -4,7 +4,7 @@
     python -X utf8 tools/check_dark.py <폴더>
 
 갤럭시처럼 터치 화면이면서 hover:hover로 답하는 브라우저를 밝은 화면과 강제 다크로 열고, 삽화가 두 화면에서 같은 색인지 본다.
-삽화가 viewBox 밖으로 나가 잘리는지, 글 폴더에 투명하거나 SVG인 그림이 있는지도 본다. 문제가 있으면 목록을 찍고 1로 끝난다.
+삽화가 viewBox 밖으로 나가 잘리는지, 비트맵이 SVG와 같은 그림인지, 글 폴더에 투명하거나 SVG인 그림이 있는지도 본다. 문제가 있으면 목록을 찍고 1로 끝난다.
 크로미움의 강제 다크로 흉내 낸 결과라 삼성 인터넷의 색과 똑같지는 않다.
 """
 import functools
@@ -13,9 +13,12 @@ import io
 import pathlib
 import sys
 import threading
+from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
+
+from render_prints import FOLDER, render
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIMIT = 24  # 채널 차이 허용치(0~255). 원래 색을 지킨 삽화는 0에 가깝고 뒤집힌 삽화는 200을 넘는다.
@@ -40,9 +43,14 @@ def shots(play, base, pages, dark):
     found = {}
     for path in pages:
         page.goto(base + path, wait_until="load")
-        page.wait_for_timeout(400)
-        found[path] = [Image.open(io.BytesIO(item.screenshot())).convert("RGB")
-                       for item in page.locator(".print").all() if item.is_visible()]
+        found[path] = []
+        for item in page.locator(".print").all():
+            if item.is_visible():
+                # 삽화는 화면 가까이 와야 받으므로 옮겨 놓고, 비트맵이 canvas에 그려질 때까지 기다린다.
+                item.scroll_into_view_if_needed()
+                if item.locator("img").count():
+                    item.locator("canvas").wait_for()
+                found[path].append(Image.open(io.BytesIO(item.screenshot())).convert("RGB"))
     browser.close()
     return found
 
@@ -67,6 +75,26 @@ def clipped(play):
     browser.close()
 
 
+def stale(play):
+    """SVG를 고치고 비트맵을 다시 만들지 않은 삽화."""
+    for name, image in render(play):
+        file = FOLDER / f"{name}.webp"
+        if file.exists():
+            with Image.open(file) as saved:
+                same = saved.size == image.size and max(
+                    high for _, high in ImageChops.difference(saved.convert("RGB"), image).getextrema()) <= LIMIT
+            if same:
+                continue
+        yield f"assets/prints/{name}.webp: SVG와 다르다. tools/render_prints.py를 실행한다"
+
+
+def run(job, *args):
+    """검사마다 브라우저를 따로 띄워 함께 돌린다."""
+    with sync_playwright() as play:
+        result = job(play, *args)
+        return result if isinstance(result, dict) else list(result)
+
+
 def unsafe_images():
     for file in sorted((ROOT / "content").rglob("*")):
         name = file.relative_to(ROOT).as_posix()
@@ -89,9 +117,12 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
     problems, count = list(unsafe_images()), 0
-    with sync_playwright() as play:
-        problems += clipped(play)
-        light, dark = shots(play, base, pages, False), shots(play, base, pages, True)
+    with ThreadPoolExecutor(4) as pool:
+        light, dark = (pool.submit(run, shots, base, pages, mode) for mode in (False, True))
+        checks = [pool.submit(run, job) for job in (clipped, stale)]
+        for check in checks:
+            problems += check.result()
+        light, dark = light.result(), dark.result()
     for path in pages:
         if len(light[path]) != len(dark[path]) or not light[path]:
             problems.append(f"{path}: 보이는 삽화 수가 밝은 화면 {len(light[path])}개, 강제 다크 {len(dark[path])}개다")

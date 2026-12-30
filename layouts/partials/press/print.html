@@ -4,7 +4,14 @@
 {{- if and (not $name) .File }}{{ $name = index site.Data.prints .File.ContentBaseName }}{{ end -}}
 {{- with $name -}}
   {{- with resources.Get (printf "prints/%s.svg" .) -}}
-    <i class="print" aria-hidden="true">{{ .Content | strings.TrimSpace | safeHTML }}</i>
+    {{- $svg := . -}}
+    {{- /* 휴대폰의 강제 다크가 SVG의 색을 뒤집으므로 비트맵을 기본으로 싣고, SVG는 prints.js가 마우스 화면에서만 꺼낸다. */ -}}
+    {{- with resources.Get (printf "prints/%s.webp" $name) -}}
+      {{- $img := . | fingerprint -}}
+      <i class="print" aria-hidden="true"><img src="{{ $img.RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy"><template>{{ $svg.Content | strings.TrimSpace | safeHTML }}</template></i>
+    {{- else -}}
+      {{- errorf "%s: assets/prints/%s.webp가 없다. tools/render_prints.py를 실행한다" $.File.Path $name -}}
+    {{- end -}}
   {{- else -}}
     {{- errorf "%s: 삽화 assets/prints/%s.svg가 없다" $.File.Path $name -}}
   {{- end -}}
