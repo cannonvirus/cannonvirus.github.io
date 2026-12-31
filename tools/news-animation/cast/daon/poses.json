@@ -1,0 +1,194 @@
+{
+  "character": "다온",
+  "canvas": {
+    "width": 720,
+    "height": 720
+  },
+  "coordinates": "왼쪽 위가 원점이다. [x, y]는 오른쪽과 아래로 증가하는 픽셀 좌표다. 허리띠 가운데, 두 눈 사이 콧등, 오른손 검지 끝을 각각 기준으로 한다.",
+  "poses": [
+    {
+      "id": "01",
+      "name": "편히 앉아 오른쪽 보기",
+      "file": "poses/01.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        307,
+        224
+      ],
+      "fingertip": [
+        401,
+        567
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "02",
+      "name": "눈 깜빡이기",
+      "file": "poses/02.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        305,
+        224
+      ],
+      "fingertip": [
+        404,
+        567
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "03",
+      "name": "왼쪽을 보며 말하기",
+      "file": "poses/03.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        278,
+        227
+      ],
+      "fingertip": [
+        27,
+        379
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "04",
+      "name": "오른쪽 판 살펴보기",
+      "file": "poses/04.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        394,
+        290
+      ],
+      "fingertip": [
+        407,
+        560
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "05",
+      "name": "턱에 손을 대고 생각하기",
+      "file": "poses/05.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        337,
+        278
+      ],
+      "fingertip": [
+        344,
+        336
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "06",
+      "name": "오른손 들어 준비하기",
+      "file": "poses/06.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        311,
+        224
+      ],
+      "fingertip": [
+        362,
+        331
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "07",
+      "name": "몸을 기울여 팔 뻗기",
+      "file": "poses/07.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        407,
+        257
+      ],
+      "fingertip": [
+        604,
+        263
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "08",
+      "name": "오른쪽 앞을 검지로 짚기",
+      "file": "poses/08.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        456,
+        312
+      ],
+      "fingertip": [
+        700,
+        372
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "09",
+      "name": "손 거두기",
+      "file": "poses/09.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        423,
+        291
+      ],
+      "fingertip": [
+        522,
+        491
+      ],
+      "hand": "오른손"
+    },
+    {
+      "id": "10",
+      "name": "고개 끄덕이며 웃기",
+      "file": "poses/10.webp",
+      "waist": [
+        287,
+        530
+      ],
+      "face_center": [
+        342,
+        274
+      ],
+      "fingertip": [
+        410,
+        556
+      ],
+      "hand": "오른손"
+    }
+  ],
+  "animation_offset": [
+    -54,
+    0
+  ]
+}

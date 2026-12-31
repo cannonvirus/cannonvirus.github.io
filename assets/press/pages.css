@@ -55,10 +55,9 @@ h3,h4 { font-weight:800 }
 .copy blockquote { margin-inline:0; padding:6px 0 6px 20px; border-left:6px solid var(--red); font:600 1.05em/1.8 var(--type) }
 .copy blockquote p+p { margin-top:.7em }
 .copy .is-pick { background:#f6dcd3 }
-/* 줄마다 글자 아래에만 형광펜을 긋는다. 본문의 굵기와 줄 높이는 그대로 둔다. */
+/* 줄마다 글자의 위아래까지 분홍으로 덮는다. 본문의 굵기와 줄 높이는 그대로 둔다. */
 .copy mark {
-  color:inherit;
-  background:linear-gradient(transparent 30%, #edff60 30% 92%, transparent 92%);
+  color:inherit; background:#f6dcd3; padding:.12em .2em;
   -webkit-box-decoration-break:clone; box-decoration-break:clone;
   -webkit-print-color-adjust:exact; print-color-adjust:exact
 }

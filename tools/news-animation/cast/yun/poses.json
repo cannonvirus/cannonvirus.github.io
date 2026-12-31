@@ -1,0 +1,181 @@
+{
+  "character": "yun",
+  "canvas": {
+    "width": 720,
+    "height": 720
+  },
+  "coordinates": "좌상단이 [0, 0]이다. 픽셀 단위로 오른쪽이 +x, 아래가 +y다.",
+  "hand": "윤의 왼손이다. 화면 오른쪽의 검지 끝 또는 주먹을 쥐었을 때 보이는 검지 끝마디다.",
+  "poses": [
+    {
+      "id": "01",
+      "file": "poses/01.webp",
+      "name": "편히 앉아 오른쪽을 봄",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        398,
+        635
+      ],
+      "face_center": [
+        329,
+        233
+      ]
+    },
+    {
+      "id": "02",
+      "file": "poses/02.webp",
+      "name": "눈을 감고 깜빡임",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        397,
+        635
+      ],
+      "face_center": [
+        328,
+        233
+      ]
+    },
+    {
+      "id": "03",
+      "file": "poses/03.webp",
+      "name": "몸을 세우며 말을 꺼냄",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        511,
+        542
+      ],
+      "face_center": [
+        323,
+        218
+      ]
+    },
+    {
+      "id": "04",
+      "file": "poses/04.webp",
+      "name": "왼손을 들어 올림",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        449,
+        392
+      ],
+      "face_center": [
+        344,
+        232
+      ]
+    },
+    {
+      "id": "05",
+      "file": "poses/05.webp",
+      "name": "손바닥을 펴며 내밂",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        587,
+        386
+      ],
+      "face_center": [
+        336,
+        232
+      ]
+    },
+    {
+      "id": "06",
+      "file": "poses/06.webp",
+      "name": "손바닥을 내밀며 제안함",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        661,
+        384
+      ],
+      "face_center": [
+        381,
+        237
+      ]
+    },
+    {
+      "id": "07",
+      "file": "poses/07.webp",
+      "name": "왼손을 거두는 중간",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        407,
+        518
+      ],
+      "face_center": [
+        354,
+        237
+      ]
+    },
+    {
+      "id": "08",
+      "file": "poses/08.webp",
+      "name": "고개를 기울이고 들음",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        398,
+        634
+      ],
+      "face_center": [
+        367,
+        267
+      ]
+    },
+    {
+      "id": "09",
+      "file": "poses/09.webp",
+      "name": "멀리 오른쪽 판을 봄",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        398,
+        633
+      ],
+      "face_center": [
+        336,
+        202
+      ]
+    },
+    {
+      "id": "10",
+      "file": "poses/10.webp",
+      "name": "웃으며 고개를 끄덕임",
+      "waist": [
+        300,
+        640
+      ],
+      "fingertip": [
+        396,
+        636
+      ],
+      "face_center": [
+        333,
+        273
+      ]
+    }
+  ]
+}
