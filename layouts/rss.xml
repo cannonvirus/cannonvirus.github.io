@@ -1,4 +1,4 @@
-{{- /* Hugo 내장 RSS와 같은 출력이다. 항목 설명만 다르다. 요약은 bold.html을 거치고, 길잡이가 있는 주간 글은 원문 소식을 쓴다. */ -}}
+{{- /* Hugo 내장 RSS와 같은 출력이다. 항목 설명의 요약만 bold.html을 거친다. */ -}}
 {{- $pages := cond .IsHome site.RegularPages .Pages -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -16,7 +16,7 @@
 				<link>{{ .Permalink }}</link>
 				<pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
 				<guid>{{ .Permalink }}</guid>
-				<description>{{ $summary := partial "bold.html" .Summary }}{{ with partial "news-brief.html" . }}{{ $summary = .news }}{{ end }}{{ $summary | transform.XMLEscape | safeHTML }}</description>
+				<description>{{ partial "bold.html" .Summary | transform.XMLEscape | safeHTML }}</description>
 			</item>
 		{{- end }}
 	</channel>

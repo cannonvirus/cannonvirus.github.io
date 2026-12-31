@@ -30,7 +30,6 @@
   <div class="sheet">
     <aside>{{ partial "toc-inline.html" . }}</aside>
     <div class="column">
-      {{ if $news }}{{ partial "journal/brief.html" . }}{{ end }}
       <div class="copy post-body post-content">
         {{ if $report }}{{ partial "journal/report-body.html" . }}{{ else }}{{ .Content }}{{ end }}
       </div>
