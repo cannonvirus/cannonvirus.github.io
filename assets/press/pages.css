@@ -55,6 +55,17 @@ h3,h4 { font-weight:800 }
 .copy blockquote { margin-inline:0; padding:6px 0 6px 20px; border-left:6px solid var(--red); font:600 1.05em/1.8 var(--type) }
 .copy blockquote p+p { margin-top:.7em }
 .copy mark,.copy .is-pick { background:#f6dcd3 }
+/* 분류 하이라이트(highlight.html). 두 잉크 안에서 분류표와 칠한 모양을 함께 달리해 색만으로 가르지 않는다. */
+.copy mark { color:inherit; -webkit-box-decoration-break:clone; box-decoration-break:clone; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+.copy .hl { padding:.12em .2em }
+.copy .hl-tag { display:inline-block; margin-right:.25em; padding:.1em .55em; border:1.5px solid var(--red); background:var(--red); color:white; font-size:.72em; font-weight:700; line-height:1.45; letter-spacing:0; vertical-align:.12em }
+.copy .hl-key { font-weight:700 }
+.copy .hl-claim { background:linear-gradient(transparent 58%,#f3c4b6 58%,#f3c4b6 92%,transparent 92%) }
+.copy .hl-claim .hl-tag { border-color:var(--black); background:var(--black); color:var(--newsprint) }
+.copy .hl-opinion { background:none; text-decoration:underline wavy var(--red) 1.5px; text-underline-offset:.32em; text-decoration-skip-ink:none }
+.copy .hl-opinion .hl-tag { background:var(--newsprint); color:var(--red) }
+.copy .hl-example { background:#ebe4d0 }
+.copy .hl-example .hl-tag { border-color:var(--black); background:var(--newsprint); color:var(--black) }
 figure { margin:2em 0; max-width:100% }
 .post-figure img,.post-figure video { display:block; max-width:100%; height:auto; margin-inline:auto; border:2px solid var(--black) }
 .post-figure video { width:100% }

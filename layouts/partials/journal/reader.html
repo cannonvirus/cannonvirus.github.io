@@ -31,7 +31,7 @@
     <aside>{{ partial "toc-inline.html" . }}</aside>
     <div class="column">
       <div class="copy post-body post-content">
-        {{ if $report }}{{ partial "journal/report-body.html" . }}{{ else }}{{ .Content }}{{ end }}
+        {{ if $report }}{{ partial "journal/report-body.html" . }}{{ else }}{{ partial "highlight.html" .Content }}{{ end }}
       </div>
       {{ partial "fold-init.html" . }}
       <div class="related" data-pagefind-ignore="all">

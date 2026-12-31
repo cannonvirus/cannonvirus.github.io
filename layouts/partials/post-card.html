@@ -10,7 +10,7 @@
   </div>
   {{ partial "post-tags.html" . }}
   <div class="post-content">
-    {{ with .Description }}<p>{{ . | markdownify }}</p>{{ else }}{{ .Summary }}{{ end }}
+    {{ with .Description }}<p>{{ . | markdownify }}</p>{{ else }}{{ partial "summary.html" . }}{{ end }}
   </div>
   <div>
     <a class="read-more button inline" href="{{ .RelPermalink }}">[{{ site.Params.ReadMore }}]</a>

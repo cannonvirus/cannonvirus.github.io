@@ -1,0 +1,7 @@
+{{- /* 본문의 ==주장: 문장.==을 분류표가 달린 하이라이트로 바꾼다. 분류는 아래 네 가지이고, 분류가 없는 ==문장==은 바탕만 칠한다.
+       인자는 렌더링된 HTML(.Content)이다. 요약은 summary.html이 하이라이트를 뺀다. */ -}}
+{{- $html := . -}}
+{{- range $name, $class := dict "핵심" "key" "주장" "claim" "의견" "opinion" "예시" "example" -}}
+  {{- $html = $html | replaceRE (printf `<mark>%s:\s*` $name) (printf `<mark class="hl hl-%s"><b class="hl-tag">%s</b> ` $class $name) -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}
