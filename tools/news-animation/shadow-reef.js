@@ -148,24 +148,25 @@ function slider(y,x,held,i){
  seg(-14,h-7,14,h-7,'#e48b38',3)
  })
 }
-const colorAt=5, saveAt=5.94
-const drags=[[1.82,2.12],[2.85,3.39],[3.97,4.27]]
+const colorAt=6, saveAt=6.94
+const drags=[[1.82,2.52],[3.25,3.99],[4.57,5.27]]
 const starts=[29,22,11], travels=[90,128,92]
 const saveX=672, saveY=614
 function scene(t){
- if(t>=10.3)t=0
+ if(t>=11.3)t=0
  K=deep
- const saved=t>=saveAt && t<9.55, color=t>=colorAt && t<10.24?2:0
- const press=pulse(t,5.69,saveAt,6.08,6.24)
- const values=drags.map(([a,b])=>e(t,a,b)-e(t,9.55,10.25))
+ const saved=t>=saveAt && t<10.55, color=t>=colorAt && t<11.24?2:0
+ const press=pulse(t,6.69,saveAt,7.08,7.24)
+ const values=drags.map(([a,b])=>e(t,a,b)-e(t,10.55,11.25))
  const held=drags.findIndex(([a,b])=>t>=a && t<b+.12)
  const handles=starts.map((v,i)=>rail+v+travels[i]*values[i])
  const [opacity,h,b]=values
  layer('bench',bench)
  at(-3,121,.625,0,()=>{
  g.save()
- g.shadowOffsetX=(5+28*h)*S*.625;g.shadowOffsetY=(8+45*h)*S*.625
- g.shadowBlur=(4+31*b)*S*.625;g.shadowColor=tone[color]+Math.round(67+121*opacity).toString(16)
+ // 높이가 낮을 때도 그림자 가장자리가 스티커 밖에 보여야 첫 조절에서 농도 차이를 읽을 수 있다.
+ g.shadowOffsetX=(12+19*h)*S*.625;g.shadowOffsetY=(35+41*h)*S*.625
+ g.shadowBlur=(6+36*b)*S*.625;g.shadowColor=tone[color]+Math.round(42+158*opacity).toString(16)
  P(cut,'#fcfce9');g.restore()
  whale()
  if(saved)for(let [x,y,i] of [[502,196,0],[573,344,1],[109,151,2],[55,349,3]])star(x,y,22*pulse(t,saveAt+.12*i,saveAt+.27+.12*i,saveAt+.55+.08*i,saveAt+1+.08*i),'#ffcf3b',deep,.2)
@@ -190,30 +191,30 @@ function artist(t,held,handles,press) {
  const {between,person,blink}=NewsActors
  const [lean,drop,tilt,gaze]=between(t,[
    [0,0,0,.01,-.25],[.8,0,0,.02,-.42],[1.39,25,1,-.04,-.15],
-   [1.82,47,0,.02,-.27],[2.21,18,-6,.03,.04],[2.8,60,20,.2,.78],
-   [3.48,24,9,.16,.7],[3.97,61,26,.22,.9],[4.42,37,23,.23,.98],
-   [4.99,53,35,.32,1],[5.35,38,30,.28,1],[5.94,49,43,.37,1],
-   [6.25,38,34,.34,1],[6.89,-4,-5,-.12,-.34],[7.65,0,0,.01,-.25]
+   [1.82,47,0,.02,-.27],[2.61,18,-6,.03,.04],[3.2,60,20,.2,.78],
+   [4.08,24,9,.16,.7],[4.57,61,26,.22,.9],[5.42,37,23,.23,.98],
+   [5.99,53,35,.32,1],[6.35,38,30,.28,1],[6.94,49,43,.37,1],
+   [7.25,38,34,.34,1],[7.89,-4,-5,-.12,-.34],[8.65,0,0,.01,-.25]
  ])
  // 검지와 엄지가 손잡이를 감쌀 수 있도록 쥔 동안에는 같은 위치를 쓴다.
  const start=i=>rail+starts[i], end=i=>start(i)+travels[i]
  let [x,y,ex,ey,angle]=between(t,[
    [0,922,588,-69,-33,0],[.75,922,588,-69,-33,0],
    [1.07,844,527,-31,-35,-.18],[1.41,742,376,60,-62,-.44],
-   [1.82,start(0),rows[0],116,-97,-.44],[2.22,end(0),rows[0],96,-80,-.61],
-   [2.48,730,339,68,-67,-.49],
-   [2.85,start(1),rows[1],112,-66,-.12],[3.49,end(1),rows[1],30,-46,-.25],
-   [3.69,757,437,15,-39,-.08],
-   [3.97,start(2),rows[2],118,-50,-.02],[4.38,end(2),rows[2],62,-39,-.05],
-   [4.62,741,499,29,-39,.08],[colorAt,swatch,colorY,78,-25,.09],
-   [5.13,swatch,colorY,78,-25,.09],[5.39,745,530,37,-30,.17],
-   [5.69,saveX,saveY,66,-19,.26],[6.12,saveX,saveY,66,-17,.26],
-   [6.36,786,536,11,-35,.02],[6.65,897,551,-51,-33,-.08],[7,922,588,-69,-33,0]
+   [1.82,start(0),rows[0],116,-97,-.44],[2.62,end(0),rows[0],96,-80,-.61],
+   [2.88,730,339,68,-67,-.49],
+   [3.25,start(1),rows[1],112,-66,-.12],[4.09,end(1),rows[1],30,-46,-.25],
+   [4.29,757,437,15,-39,-.08],
+   [4.57,start(2),rows[2],118,-50,-.02],[5.38,end(2),rows[2],62,-39,-.05],
+   [5.62,741,499,29,-39,.08],[colorAt,swatch,colorY,78,-25,.09],
+   [6.13,swatch,colorY,78,-25,.09],[6.39,745,530,37,-30,.17],
+   [6.69,saveX,saveY,66,-19,.26],[7.12,saveX,saveY,66,-17,.26],
+   [7.36,786,536,11,-35,.02],[7.65,897,551,-51,-33,-.08],[8,922,588,-69,-33,0]
  ])
  if(held>=0){x=handles[held];y=rows[held]+3}
- const hand=t<1.05||t>=6.55?'rest':t<4.53?'grip':'point'
+ const hand=t<1.05||t>=7.55?'rest':t<5.53?'grip':'point'
  const size=1.23
  person(g,'sora',967,603,size,{mirror:true,turn:.89,lean,drop,tilt,gaze,glance:.89,
-   smile:t>=6.7&&t<7.5?1.4:.85,blink:blink(t,.5,2.51,4.62,6.89),
+   smile:t>=7.7&&t<8.5?1.4:.85,blink:blink(t,.5,2.91,5.62,7.89),
    tip:[(967-x)/size,(y+press*8-603)/size],elbow:[ex,ey],hand,angle})
 }

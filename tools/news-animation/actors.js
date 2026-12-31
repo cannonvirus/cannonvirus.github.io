@@ -2,10 +2,10 @@
 const NewsActors = (() => {
   const ink = '#222039', ivory = '#fff9e8'
   const cast = {
-    daon: { name:'다온', hair:'#39304e', light:'#65506a', skin:'#ffd6b4', shade:'#f6a483', coat:'#ffbe35', fold:'#ed902f' },
-    yun:  { name:'윤', hair:'#273453', light:'#444f71', skin:'#f2ae79', shade:'#db805e', coat:'#328b88', fold:'#206569' },
-    sora: { name:'소라', hair:'#8f3940', light:'#c35948', skin:'#ffcfaa', shade:'#ea9073', coat:'#f97753', fold:'#d0483c' },
-    dam:  { name:'담', hair:'#242742', light:'#414064', skin:'#ca805b', shade:'#ad6047', coat:'#98a6ff', fold:'#6175c8' }
+    daon: { name:'다온', hair:'#39304e', light:'#65506a', skin:'#ffd6b4', shade:'#f6a483', coat:'#ffbe35', fold:'#ed902f', iris:'#955339', shine:'#ffbb53', gleam:'#94728a', blush:'#ffb199' },
+    yun: { name:'윤', hair:'#273453', light:'#444f71', skin:'#f2ae79', shade:'#db805e', coat:'#328b88', fold:'#206569', iris:'#815133', shine:'#ffd774', gleam:'#6e82a5', blush:'#ed9169' },
+    sora: { name:'소라', hair:'#8f3940', light:'#c35948', skin:'#ffcfaa', shade:'#ea9073', coat:'#f97753', fold:'#d0483c', iris:'#277678', shine:'#a4f0c4', gleam:'#ff9f71', blush:'#ffae95' },
+    dam: { name:'담', hair:'#242742', light:'#414064', skin:'#ca805b', shade:'#ad6047', coat:'#98a6ff', fold:'#6175c8', iris:'#955035', shine:'#ffd278', gleam:'#686799', blush:'#e89374' }
   }
 
   function pens(g) {
@@ -23,105 +23,183 @@ const NewsActors = (() => {
     return {path,line,oval}
   }
 
-  // 양쪽 눈은 얼굴의 같은 좌표계에 둔다. 옆을 볼 때도 볼의 윤곽에 코를 덧대지 않는다.
+  // 눈꺼풀은 눈매를 남긴 채 감기고 동공만 시선을 따라간다. 작은 기록 사진에서도 윗선과 빛점을 구별한다.
+  function eye(g,id,side,pose) {
+    const {glance=0,gaze=0,blink=0,smile=1}=pose
+    const {iris,shine,shade}=cast[id], {line,oval,path}=pens(g)
+    const round=id==='daon', keen=id==='sora', relaxed=id==='dam'
+    const lid=relaxed?7:keen?9:round?12:10
+    const look=side*glance, open=1-blink, lift=(smile-1)*6
+    g.save()
+    g.scale(side,1)
+    // 눈썹, 눈꼬리와 아랫눈꺼풀의 각도를 따로 정한다.
+    g.save()
+    g.translate(0,-lid-8+gaze*2-lift+look*1.6)
+    if(id==='yun') path('M-12 2Q-3 -7 12 -2Q4 -2 -9 6Z',ink,0)
+    else if(keen) path('M-12 3Q1 -5 13 -2Q3 -3 -10 6Z',ink,0)
+    else path('M-12 2Q0 -8 12 -1Q3 -3 -9 5Z',ink,0)
+    g.restore()
+    g.translate(0,3*blink-lift)
+    if(open<.18) {
+      line(smile>1?'M-11 2Q-3 -7 12 0':'M-11 0Q-2 8 12 -1',4)
+    } else {
+      g.scale(1,open)
+      const socket=keen?'M-12 1Q-8 -12 14 -10Q13 11 0 11Q-11 11 -12 1Z':
+        relaxed?'M-13 -3Q-6 -10 14 -7Q13 10 0 10Q-10 10 -13 -3Z':
+        'M-13 0Q-10 -16 5 -12Q13 -10 13 -1Q12 13 0 13Q-11 13 -13 0Z'
+      path(socket,'#fffaf0',0)
+      g.save()
+      g.clip(new Path2D(socket))
+      g.translate(look*4.4,2.8*gaze-1)
+      oval(0,0,9.6,13,ink)
+      oval(0,4,7.7,7.3,iris)
+      path('M-6 6Q1 11 6 5Q3 14 -5 9Z',shine,0)
+      oval(0,-1.8,5.7,8.1,ink)
+      oval(-3*side,-4,2.9,2.9,'#fffdf0')
+      oval(4*side,5.6,1.4,1.4,'#fffdf0')
+      g.restore()
+      if(keen) path('M-14 3Q-11 -12 6 -12Q15 -11 19 -15L13 -6Q-6 -10 -14 3Z',ink,1.1)
+      else if(relaxed) path('M-14 0Q-11 -13 15 -8L13 -4Q-7 -8 -14 0Z',ink,1)
+      else path('M-14 2Q-12 -18 5 -14Q14 -13 15 -3Q7 -14 -4 -9Q-10 -6 -14 2Z',ink,1.5)
+      if(keen||round) line('M11 -8Q14 -7 17 -10',2.4)
+      line('M6 11L9 9',1.8,shade)
+    }
+    g.restore()
+  }
+
+  // 앞머리 실루엣으로 이마에 드리운 그늘과 밝은 머리카락의 방향을 맞춘다.
+  function fringe(g,id,turn) {
+    const {hair,light,gleam,shade,coat}=cast[id], {path,line,oval}=pens(g)
+    const cut={
+      daon:'M-84 5C-109 -57 -54 -115 10 -104Q79 -101 90 -29L96 -14L78 -18Q45 -22 26 -52Q28 -37 34 -31Q13 -30 3 -45Q-14 -20 -53 -13L-40 -26Q-61 -24 -63 7L-73 24Q-70 -4 -84 5Z',
+      yun:'M-86 9Q-118 -14 -94 -36Q-102 -60 -76 -68Q-65 -99 -43 -89Q-8 -116 10 -93Q68 -113 79 -77Q110 -73 95 -46L101 -40Q93 -29 78 -33Q65 -16 41 -35Q17 -24 2 -40Q-17 -22 -44 -28L-34 -38Q-54 -35 -59 -13L-66 -17L-70 7Z',
+      sora:'M-83 2C-98 -65 -40 -105 12 -98Q87 -95 89 -18L76 -9L65 -36L64 -20L42 -23Q31 -32 29 -48L26 -25Q11 -22 -17 -25L-22 -45L-24 -25L-43 -20L-45 -43L-55 -11L-60 -15Q-63 8 -54 34Q-72 22 -74 1Z',
+      dam:'M-82 6Q-107 -12 -89 -38Q-106 -59 -81 -75Q-63 -111 -37 -100Q-15 -118 8 -102Q36 -121 54 -98Q89 -101 85 -72Q112 -60 89 -37Q85 -18 65 -12L68 -27Q45 -16 22 -23L28 -33Q-2 -22 -25 -42L-24 -30Q-43 -33 -53 -48Q-55 -17 -70 -5L-69 11Z'
+    }[id]
+    g.save()
+    g.translate(6*turn,0)
+    g.save()
+    g.translate(0,6)
+    g.clip(new Path2D('M-72 -63H75V-6L66 28H-71Z'))
+    path(cut,shade,0)
+    g.restore()
+    path(cut,hair,id==='yun'?2.4:3.7)
+    if(id==='daon'){
+      path('M-80 -32Q-54 -94 -1 -92L-14 -83Q-3 -87 13 -85Q-18 -75 -43 -48L-41 -57Q-60 -52 -80 -32M29 -87Q70 -76 78 -41Q53 -71 29 -87',light,0)
+      path('M-60 -55Q-47 -71 -31 -73L-39 -63L-46 -65ZM-28 -68L-19 -73L-24 -66Z',gleam,0)
+      line('M-46 -27Q-7 -36 13 -76M60 -30Q35 -47 30 -66',2.2,light)
+      line('M-76 -17L-57 -35M-70 -11L-53 -26',6,ink)
+      line('M-76 -17L-57 -35M-70 -11L-53 -26',3.7,coat)
+    } else if(id==='yun'){
+      path('M-85 -46Q-66 -51 -65 -68Q-49 -90 -23 -73Q-43 -73 -45 -57Q-71 -63 -85 -46M-27 -81Q-10 -106 5 -89Q-8 -91 -13 -81M30 -84Q56 -99 70 -72Q58 -82 49 -73Z',light,0)
+      path('M-64 -60Q-58 -76 -42 -72L-54 -66L-54 -60Z',gleam,0)
+      line('M6 -53Q19 -68 38 -58M-33 -41Q-15 -40 -12 -50M68 -50Q75 -47 80 -56',3.6,light)
+    } else if(id==='sora'){
+      path('M-76 -29Q-61 -91 7 -88Q-22 -81 -39 -53L-41 -62L-50 -48L-54 -53ZM-25 -56Q-9 -81 12 -82Q4 -74 3 -55ZM22 -83Q59 -82 74 -43L63 -50L61 -45Q47 -70 22 -83',light,0)
+      path('M-53 -60L-38 -71L-44 -60L-50 -56M-21 -61L-8 -67L-12 -61L-19 -57M37 -66L46 -61L52 -53Z',gleam,0)
+      line('M-67 -38L-48 -52',12)
+      line('M-67 -38L-48 -52',6,'#ffdb71')
+      line('M-12 -47L-10 -33M38 -52L44 -34M-67 -14Q-70 5 -61 20',2.5,light)
+    } else {
+      path('M-55 -64Q-38 -94 -16 -77Q-28 -78 -33 -66ZM-10 -69Q5 -99 31 -81Q52 -91 67 -65Q48 -77 40 -64Q19 -76 -10 -69M18 -42Q31 -35 55 -49Q36 -25 18 -42',light,0)
+      path('M6 -77L22 -81L15 -74L8 -74ZM39 -77L48 -75L45 -72Z',gleam,0)
+    }
+    g.restore()
+  }
+
   function head(g, id, pose={}) {
-    const { turn=.75, tilt=0, glance=0, gaze=0, blink=0, talk=0, smile=1 } = pose
-    const {hair,light,skin,shade,coat} = cast[id], {path,line,oval}=pens(g)
+    const {turn=.75, tilt=0, gaze=0, talk=0, smile=1}=pose
+    const {hair,light,skin,shade,coat,blush}=cast[id], {path,line,oval}=pens(g)
     const bun=id==='daon', specs=id==='yun', bob=id==='sora', phones=id==='dam'
-    const u=turn, x=32*u, cheek=15*u, y=gaze*3
+    const u=turn, x=30*u, chin=22*u, y=2*gaze
     g.save()
     g.lineJoin=g.lineCap='round'
     g.rotate(tilt)
-    if (bun) {
+    if(bun) {
       g.save()
-      g.translate(-u*70,-102+25*Math.abs(u))
-      oval(0,0,42,39,hair,4)
-      path('M-32 1Q-30 -34 7 -28Q-15 -24 -32 1',light,0)
-      line('M-36 22Q-9 0 31 18',11,ink)
-      line('M-36 22Q-9 0 31 18',5,'#ff8751')
+      g.translate(-u*66,-101+21*Math.abs(u))
+      path('M-39 18Q-57 -8 -31 -26Q-19 -49 9 -38Q41 -40 43 -11Q56 11 23 31L-15 39Z',hair)
+      path('M-40 0Q-34 -32 -3 -32Q-20 -26 -22 -15Q-34 -13 -40 0M0 -31Q28 -34 34 -15Q15 -27 0 -21',light,0)
+      line('M-24 10Q-8 -18 18 -17',3,light)
+      path('M-37 15Q-58 -14 -65 4L-62 21L-43 23Q-55 31 -50 51Q-34 46 -29 25L7 20L-3 8Z','#ff7152',3.6)
+      oval(-39,19,8,8,coat,3.2)
       g.restore()
     }
-    if (bob) {
-      path('M-95 -13C-98 -78 -45 -105 1 -103C62 -101 91 -66 96 -8Q97 54 116 62Q104 71 89 70L98 80Q62 94 37 80H-48Q-81 92 -106 78L-93 71Q-109 71 -117 61Q-97 57 -95 -13Z',hair)
-      line('M-98 54Q-86 42 -89 14M90 36Q91 51 99 58',5,light)
-    } else if (specs) {
-      path('M-84 14Q-113 -2 -92 -25Q-113 -59 -78 -69Q-78 -99 -46 -94Q-14 -129 14 -104Q52 -126 68 -90Q108 -92 96 -53Q118 -31 91 -5L73 51Q-5 97 -78 51Z',hair)
+    if(bob) {
+      path('M-98 1C-103 -81 -48 -109 1 -104C67 -105 100 -60 98 -2Q94 50 119 60Q112 69 94 68L103 83Q68 94 40 80L43 90Q3 99 -37 84L-59 91L-55 82Q-93 93 -112 74L-99 66L-116 57Q-97 47 -98 1Z',hair)
+      path('M-89 -18Q-82 40 -106 57Q-85 62 -80 33Q-81 58 -91 73Q-64 66 -67 43L-70 -17M91 -7Q91 49 105 60Q88 64 83 44Q81 67 91 78Q62 73 63 42L73 -17Z',light,0)
+    } else if(specs){
+      path('M-86 21Q-110 10 -99 -12Q-116 -34 -95 -49Q-96 -72 -78 -75Q-75 -99 -49 -97Q-26 -119 -2 -102Q26 -123 51 -99Q86 -103 87 -73Q112 -55 93 -23L78 47Q-8 98 -78 48Z',hair)
     } else {
-      oval(-3*u,-11,96,91,hair,4)
+      oval(-3*u,-11,95,90,hair,4)
     }
-    path(`M-84 -19Q-83 -83 1 -81Q84 -80 84 -17L84 20C84 63 51 78 ${cheek} 81C-46 81 -83 65 -84 17Z`,skin)
-    for (const s of [-1,1]) {
-      if (s*u>.45) continue
-      const ear=81*s+u*9
-      oval(ear,19,16,19,skin,3.8)
-      oval(ear-s*11,18,9,16,skin)
-      line(`M${ear+s*6} 19q${-s*6} -9 ${-s*10} 2`,3,shade)
-      if (bun) oval(ear+s*2,35,6,6,coat,2.8)
-    }
+    const face=`M-84 -19Q-83 -80 1 -81Q84 -80 84 -17L82 17C81 53 49 73 ${chin+9} 80Q${chin} 82 ${chin-10} 80C-57 72 -83 54 -84 17Z`
+    path(face,skin)
     g.save()
-    g.translate(7*u,0)
-    if (bun) {
-      path('M-86 4C-115 -64 -55 -108 2 -104C53 -104 94 -66 86 -14Q57 -13 27 -39Q16 -28 -2 -28L7 -43Q-25 -12 -61 -12L-72 8L-75 -2Z',hair)
-      path('M-72 -45Q-53 -90 -3 -85Q-38 -77 -72 -45M23 -78Q57 -71 69 -47Q45 -69 23 -78',light,0)
-      line('M-69 -22l17 -15M-59 -17l17 -14',5,coat)
-    } else if (specs) {
-      path('M-87 5Q-112 -45 -73 -68Q-45 -107 1 -88Q81 -111 89 -38Q64 -9 33 -31Q1 -12 -17 -39Q-22 -21 -45 -22L-54 -34Q-58 -8 -76 -9L-78 5Z',hair,0)
-      path('M-77 -51Q-70 -88 -36 -82Q-54 -77 -58 -58Q-67 -59 -77 -51M-22 -83Q-15 -105 7 -98L-5 -91Z',light,0)
-      line('M-65 -53Q-54 -64 -44 -63',5,light)
-    } else if (bob) {
-      path('M-85 3Q-100 -78 -12 -95C42 -102 93 -69 84 -1L70 5L58 -26L37 -22L28 -44L26 -23Q-9 -18 -33 -23L-37 -35L-41 -21L-62 -20L-71 5Z',hair,3.8)
-      path('M-70 -50Q-42 -93 10 -82Q-15 -74 -31 -55L-33 -63Q-53 -59 -70 -50',light,0)
-      line('M-66 -37L-48 -49',12,ink)
-      line('M-66 -37L-48 -49',6,'#ffdf82')
-    } else if (phones) {
-      path('M-86 8Q-100 -12 -91 -45Q-110 -79 -75 -84Q-51 -121 -16 -98Q3 -126 34 -101Q68 -116 77 -80Q112 -74 87 -37Q80 -21 51 -14Q58 -21 55 -32Q28 -9 4 -22Q10 -26 11 -34Q-18 -16 -49 -34L-71 11Z',hair)
-      path('M3 -71Q39 -104 67 -75Q50 -79 38 -70Q31 -78 3 -71M-57 -59Q-49 -85 -20 -80Q-43 -70 -57 -59',light,0)
-    }
+    g.clip(new Path2D(face))
+    g.scale(u<0?-1:1,1)
+    path('M-91 -1L-67 -6C-72 38 -41 70 18 82L-72 80Z',shade,0)
     g.restore()
     for (const s of [-1,1]) {
-      const ex=x+s*(34-6*u*u), ey=12+y, w=1-.22*Math.max(0,s*u)
+      const ear=81*s+u*9, show=Math.min(1,Math.max(0,1.6-2.8*s*u))
+      if(!show) continue
+      g.save()
+      g.translate(ear,18)
+      g.scale(s*show,show)
+      oval(0,0,16,19,skin,3.8)
+      oval(-11,-1,9,16,skin)
+      path('M-7 1Q-1 -12 8 -2Q2 -5 1 2L4 6Q-4 10 -7 1',shade,0)
+      if (bun) {
+        oval(2,16,5,5,coat,2.5)
+        path('M2 19L8 27L2 34L-4 27Z',ivory,2.4)
+      }
+      g.restore()
+    }
+    fringe(g,id,u)
+    const gap=34-6*u*u
+    for (const s of [-1,1]) {
+      const ex=x+s*gap, ey=11+y, w=1-.24*Math.max(0,s*u)
       g.save()
       g.translate(ex,ey)
       g.scale(w,1)
-      const blush=phones?'#e99c79':specs?'#ea8863':'#ff9b80'
-      oval(s*8,20,10.5,5,blush)
-      if (!bob) line('M-9 -20Q0 -25 10 -21',3.6)
-      if (blink>.78) {
-        line(smile>1?'M-9 2Q0 -8 9 2':'M-9 1Q0 8 9 1',4.2)
-      } else {
-        const dx=glance*4, height=(specs?11:14)*(1-blink)
-        oval(dx,0,6.8,height,ink)
-        if (height>6) oval(dx-1.4,-height*.5,2,2.5,ivory)
-        if (bun||bob) line(`M${dx-6} ${-height+3}q6 -5 13 0`,2.8)
+      oval(s*8,20,13,5.5,blush)
+      if(bob||bun) for(let i=-1;i<=1;i++)line(`M${s*8+5*i} 18l-2 4`,1.7,shade)
+      eye(g,id,s,pose)
+      if (specs) {
+        oval(0,0,24,22,'#fffce615',4)
+        line('M-20 1Q-19 -14 -5 -17',2.4,'#ffdda1')
+        line('M12 15Q19 10 20 2',2.2,'#ffbf42')
       }
-      if (specs) oval(0,0,23,23,'#fffce61a',4)
       g.restore()
     }
     if (specs) {
-      const gap=34-6*u*u
-      const left=23*(1-.22*Math.max(0,-u)), right=23*(1-.22*Math.max(0,u))
-      line(`M${x-gap+left} ${y+9}Q${x} ${y+3} ${x+gap-right} ${y+9}`,3.6)
-      line(`M${x-gap-left} ${y+8}L${-78+9*u} 7M${x+gap+right} ${y+8}L${78+9*u} 7`,3.5)
+      const left=24*(1-.24*Math.max(0,-u)),right=24*(1-.24*Math.max(0,u))
+      line(`M${x-gap+left} ${y+8}Q${x} ${y+2} ${x+gap-right} ${y+8}`,3.7)
+      line(`M${x-gap-left} ${y+7}L${-78+9*u} 6M${x+gap+right} ${y+7}L${78+9*u} 6`,3.7)
+      oval(x-gap-left,7+y,3.3,3.3,'#ffe691',1.6)
     }
     g.save()
-    g.translate(x*.95,44+y)
-    if (talk>.15) {
+    g.translate(x,44+y)
+    if(talk>.15) {
       g.scale(1,talk)
       path('M-12 -2Q0 1 12 -2Q10 15 0 15Q-10 15 -12 -2Z','#7a3444',3.5)
       path('M-7 10Q-2 5 7 9Q2 16 -7 10Z','#ff9679',0)
     } else {
-      line(`M-10 0Q0 ${10*smile} 10 -1`,3.6)
+      const a=(bob?6:specs?8:10)*smile
+      line(`M-10 0Q0 ${a} 10 ${phones?-3:-1}`,3.2)
     }
     g.restore()
-    if (phones) {
-      const side=u<0?1:-1
+    if(phones) {
       g.save()
-      g.scale(-side,1)
-      line('M-86 10C-87 -53 -80 -104 0 -104Q49 -105 76 -71',18)
-      line('M-86 10C-87 -53 -80 -104 0 -104Q49 -105 76 -71',10,'#66dfcd')
-      oval(-80,17,30,41,'#29707b',4)
+      g.scale(u<0?-1:1,1)
+      line('M-86 10C-87 -53 -80 -105 0 -105Q49 -106 76 -71',20)
+      line('M-86 10C-87 -53 -80 -105 0 -105Q49 -106 76 -71',11,'#66dfcd')
+      line('M-71 -67Q-44 -113 14 -107',3,ivory)
+      oval(-80,17,30,41,'#235468',4)
       oval(-86,16,26,34,'#70dfc5',3.6)
-      line('M-94 17l7 8 12 -17',5,'#244354')
+      oval(-87,17,19,26,'#3a9b9d',2.6)
+      path('M-87 -1L-83 12L-74 17L-83 21L-87 34L-91 22L-100 17L-91 12Z',ivory,2)
+      line('M-104 6Q-102 -5 -94 -9',3,ivory)
       g.restore()
     }
     g.restore()
@@ -146,8 +224,8 @@ const NewsActors = (() => {
     },
     grip: {
       wrist:[-61,9],
-      outline:'M-77 -7Q-59 -6 -47 -24Q-34 -45 5 -39Q21 -38 22 -27Q21 -21 11 -22Q-16 -26 -16 -5Q-16 14 -1 17Q14 17 13 26Q10 37 -15 32L-45 26L-72 26Z',
-      fingers:'M-42 -20Q-32 -34 -16 -34M-37 -10Q-31 -23 -21 -24'
+      outline:'M-76 -7L-60 -9L-43 -32Q-39 -38 -30 -36Q-25 -42 -16 -40L6 -35Q15 -33 14 -26Q13 -21 6 -22L-11 -23L3 -18Q12 -15 9 -8Q8 -3 0 -5L-17 -9L-27 -1Q-30 13 -16 15L2 14Q14 11 16 20Q17 27 6 30L-17 35Q-29 38 -47 29L-73 26Z',
+      fingers:'M-11 -23L-21 -26L-31 -17M-30 -36L-42 -20M-17 -9L-26 -13L-35 -6M-27 -1Q-38 4 -36 16'
     },
     mouse: {
       wrist:[-75,-3],
@@ -157,31 +235,37 @@ const NewsActors = (() => {
   }
 
   // 어깨, 팔꿈치와 손목을 지나는 곡선을 따라 소매의 안팎과 접히는 주름을 한꺼번에 그린다.
-  function sleeve(g, colors, shoulder, elbow, wrist) {
-    const {coat,fold}=colors, {line,path,oval}=pens(g)
+  function sleeve(g, id, shoulder, elbow, wrist) {
+    const {coat,fold}=cast[id], {line,path,oval}=pens(g)
     const [sx,sy]=shoulder, [ex,ey]=elbow, [wx,wy]=wrist
     const b=Math.atan2(wy-ey,wx-ex)
-    const mid=[(sx+ex)/2,(sy+ey)/2]
-    const fore=[ex*.64+wx*.36,ey*.64+wy*.36]
-    const d=`M${sx} ${sy}L${mid}Q${ex} ${ey} ${fore}L${wx} ${wy}`
+    const a=Math.atan2(ey-sy,ex-sx)
+    // 어깨에서 팔꿈치까지는 둥글게 부풀고 소맷단에서는 손목 폭으로 좁아진다.
+    function offset(x,y,angle,r) { return [x-Math.sin(angle)*r,y+Math.cos(angle)*r] }
+    const top=r=>offset(sx,sy,a,r)
+    const bend=r=>offset(ex,ey,b,r)
+    const fore=r=>offset((ex+wx)/2,(ey+wy)/2,b,r)
+    const end=r=>offset(wx,wy,b,r)
+    const arm=r=>offset((sx+ex)/2,(sy+ey)/2,a,r)
+    const side=`Q${arm(36)} ${offset(ex,ey,a,30)}Q${bend(34)} ${fore(30)}L${end(20)}`
+    const outline=`M${top(28)}${side}L${end(-20)}Q${fore(-31)} ${bend(-28)}Q${arm(-27)} ${top(-28)}A28 28 0 0 0 ${top(28)}Z`
+    path(outline,coat,4)
     g.save()
-    g.lineCap='butt'
-    for (const [r,c] of [[30.5,ink],[26.5,coat]]) {
-      oval(sx,sy,r,r,c)
-      line(d,2*r,c)
-    }
+    g.clip(new Path2D(outline))
+    path(`M${top(25)}Q${arm(21)} ${offset(ex,ey,a,16)}Q${bend(27)} ${fore(18)}L${end(14)}L${end(43)}L${bend(54)}L${offset(ex,ey,a,54)}L${top(44)}Z`,fold,0)
+    line(`M${top(20)}Q${arm(18)} ${arm(23)}`,3,'#fff6da71')
     g.restore()
     g.save()
     g.translate(ex,ey)
     g.rotate(b)
     const length=Math.hypot(wy-ey,wx-ex)
-    if (length>53) {
-      path(`M20 16Q${length/2} 23 ${length-16} 14L${length-16} 26Q23 26 20 20Z`,fold,0)
-      line('M2 -17Q12 -21 21 -20',3,fold)
-    }
+    if (length>53) path('M-9 -8Q0 -20 23 -18L10 -15L15 -12Q4 -14 -9 -8',fold,0)
     g.translate(length,0)
-    path('M-17 -28Q-6 -30 6 -24L6 23Q-3 29 -17 28Z',ivory,3.5)
-    line('M-10 -17V14',2.5,coat)
+    const cuff=id==='dam'?fold:ivory
+    path('M-20 -25Q-9 -29 6 -21L6 20Q-7 25 -20 26Z',cuff,3.5)
+    path('M-18 12L4 9V18L-18 24Z','#34274d23',0)
+    if(id==='sora'||id==='dam') line('M-13 -23V23M-6 -22V21',2.6,id==='dam'?ivory:coat)
+    else oval(-7,10,3.8,3.8,coat,1.8)
     g.restore()
   }
 
@@ -205,13 +289,28 @@ const NewsActors = (() => {
     if (id==='daon'||id==='yun') {
       path('M-25 -3L0 17L-18 40L-45 11ZM24 -3L0 17L20 40L42 11Z',ivory,3.6)
       line(`M0 18L${-lean} ${-neck}`,3)
-      for (const v of [52,80,108]) if (v+neck<-10) oval(9-lean*(v-18)/(-neck-18),v,4,4,ivory,2.5)
+      if(id==='daon'){
+        for (const v of [52,80,108]) if (v+neck<-10) oval(9-lean*(v-18)/(-neck-18),v,4,4,ivory,2.5)
+        path('M-3 19L-26 36L-35 19Q-28 12 -3 19M3 19L26 36L35 19Q28 12 3 19','#ff7550',3)
+        oval(0,21,7,7,fold,3)
+      } else {
+        g.save()
+        g.rotate(Math.atan2(lean,-neck-18))
+        path('M-6 23L-13 97L0 111L13 97L6 23Z','#264d62',3)
+        path('M-8 54L9 40L10 49L-9 64ZM-10 75L10 58L11 62L-11 80Z','#ffc358',0)
+        g.restore()
+        path('M-10 16H10L6 29H-6Z','#385574',3)
+      }
     } else if (id==='sora') {
       path('M-33 3Q0 24 31 3L39 14Q1 49 -39 15Z',ivory,3.6)
       line('M-25 15Q0 32 25 15',3,coat)
+      path('M32 46L59 43L62 67L50 76L34 70Z',fold,2.7)
+      line('M35 52L56 50',3,ivory)
     } else {
       path('M-54 15Q-77 -12 -23 -12Q-17 9 4 14Q19 4 21 -10Q48 -14 53 10L16 30L2 22Q-23 39 -54 15Z',fold,4)
       line('M-8 27L-4 68M15 30L18 61',4,ivory)
+      line('M-4 65V72M18 58V65',6)
+      path('M39 44L43 54L52 58L43 62L40 72L36 62L27 58L36 54Z','#9bf9da',2.6)
     }
     g.restore()
     g.save()
@@ -225,9 +324,13 @@ const NewsActors = (() => {
     g.translate(...tip)
     g.rotate(angle)
     path(shape.outline,skin)
+    g.save()
+    g.clip(new Path2D(shape.outline))
+    path('M-73 13Q-35 30 -7 12L8 30L-27 47H-80Z',shade,0)
+    g.restore()
     line(shape.fingers,3)
     g.restore()
-    sleeve(g,colors,[lean-52,shoulder+8],elbow,wrist)
+    sleeve(g,id,[lean-52,shoulder+8],elbow,wrist)
     g.restore()
   }
 
