@@ -38,6 +38,7 @@
           <a href="{{ .RelPermalink }}">
             {{- /* 영문 이름과 뒤의 번호(Molmo 3)는 목록에서 한 줄에 둔다. */}}
             <b>{{ replaceRE "([A-Za-z]) ([0-9])" "${1}\u00a0${2}" (partial "journal/meta.html" .).title }}</b>
+            {{ if not $.home }}{{ with partial "news-brief.html" . }}<small>{{ .topic }}</small>{{ end }}{{ end }}
             {{ if not (or $.home $sameDay) }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}
             {{ partial "press/print.html" . }}
           </a>

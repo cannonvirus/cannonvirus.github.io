@@ -1,0 +1,4 @@
+{{- /* 주간 글의 길잡이. 머리말 brief가 없으면 data/news-briefs.json에서 글 폴더 이름으로 찾는다. 없으면 빈 값이다. */ -}}
+{{- $brief := .Params.brief -}}
+{{- if and (not $brief) .File (eq .Section "news") }}{{ $brief = index hugo.Data "news-briefs" .File.ContentBaseName }}{{ end -}}
+{{- return $brief -}}
