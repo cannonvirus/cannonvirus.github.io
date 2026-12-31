@@ -8,7 +8,7 @@
     <div>
       <a class="back" href="{{ $section.RelPermalink }}#{{ $meta.key }}" data-pagefind-ignore="all">
         {{ partial "journal/icon.html" "arrow" }}
-        {{ $section.LinkTitle }} / {{ $meta.name }}
+        {{ $section.LinkTitle }}{{ if not $news }} / {{ $meta.name }}{{ end }}
       </a>
       {{ partial "journal/info.html" . }}
       <h1>{{ $meta.title }}</h1>

@@ -1,11 +1,11 @@
-{{- /* 목록과 글 머리에서 같은 연재명과 회차, 주차를 쓴다. */ -}}
+{{- /* 목록과 글 머리에서 같은 연재명과 회차, 주간 글의 발행일(26.12.28)을 쓴다. */ -}}
 {{- $name := "기타" -}}
 {{- $key := "other" -}}
 {{- $number := "" -}}
 {{- $title := .Title -}}
 {{- if eq .Section "news" -}}
   {{- $key = partial "week-of.html" . -}}
-  {{- $name = replaceRE "^([0-9]{4})-W0?([0-9]+)$" "${1}년 ${2}주차" $key -}}
+  {{- $name = .Date.Format "06.01.02" -}}
 {{- else -}}
   {{- with .GetTerms "series" -}}
     {{- $series := index . 0 -}}

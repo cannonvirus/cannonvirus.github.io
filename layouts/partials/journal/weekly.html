@@ -1,4 +1,4 @@
-{{- /* 홈은 최근 네 주를 주마다 4편까지 보여 주고, 주차별 주소는 전체 목록에 유지한다. */ -}}
+{{- /* 홈은 최근 네 주를 주마다 4편까지 보여 주고, 주별 주소(#2026-W52)는 전체 목록에 유지한다. */ -}}
 {{ $keys := .keys }}
 {{ if .home }}{{ $keys = first 4 $keys }}{{ end }}
 {{ $more := or .home (gt (len .keys) (len $keys)) }}
@@ -28,11 +28,10 @@
     {{ if $.home }}{{ $posts = first 4 $posts }}{{ end }}
     {{ $first := index $posts 0 }}
     {{ $sameDay := eq ($first.Date.Format "2006-01-02") ((index (last 1 $posts) 0).Date.Format "2006-01-02") }}
-    {{ $week := replaceRE "^[0-9]{4}-W0?([0-9]+)$" "${1}주차" . }}
+    {{ $name := (partial "journal/meta.html" $first).name }}
     <section class="week" id="{{ . }}">
       <div class="stamp">
-        {{ if $.home }}<h3>{{ $week }}</h3>{{ else }}<h2>{{ $week }}</h2>{{ end }}
-        {{ if or $.home $sameDay }}<time datetime="{{ $first.Date.Format "2006-01-02" }}">{{ $first.Date.Format "2006.01.02" }}</time>{{ end }}
+        {{ if $.home }}<h3>{{ $name }}</h3>{{ else }}<h2>{{ $name }}</h2>{{ end }}
       </div>
       <div class="week-links">
         {{ range $posts }}

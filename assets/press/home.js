@@ -1,4 +1,4 @@
-// 주차 단추를 만든다. 스크립트가 없으면 네 주의 글이 차례로 모두 보인다.
+// 주마다 날짜 단추를 만든다. 스크립트가 없으면 네 주의 글이 차례로 모두 보인다.
 (() => {
   const news = document.querySelector("#news");
   const weeks = Array.from(news.querySelectorAll(".week"));
@@ -6,8 +6,8 @@
   const group = document.createElement("div");
   group.className = "week-switch";
   group.setAttribute("role", "group");
-  group.setAttribute("aria-label", "첫 화면에서 볼 주차");
-  // 주를 한 칸에 겹쳐 두면 칸 높이가 가장 긴 주로 정해져 주차를 바꿔도 아래가 움직이지 않는다.
+  group.setAttribute("aria-label", "첫 화면에서 볼 주");
+  // 주를 한 칸에 겹쳐 두면 칸 높이가 가장 긴 주로 정해져 주를 바꿔도 아래가 움직이지 않는다.
   const stack = document.createElement("div");
   stack.className = "week-stack";
   weeks[0].before(stack);
