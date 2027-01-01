@@ -35,7 +35,9 @@
       </div>
       <div class="week-links">
         {{ range $posts }}
-          <a href="{{ .RelPermalink }}">
+          {{- /* 화면의 Nº는 주소의 번호를 쓴다. 중간 글을 내려도 번호가 당겨지지 않는다. 주소에 번호가 없는 글은 CSS가 놓인 순서로 센다. */}}
+          {{- $no := "" }}{{ with findRESubmatch `-N([0-9]+)/$` .RelPermalink }}{{ $no = strings.TrimLeft "0" (index . 0 1) }}{{ end }}
+          <a href="{{ .RelPermalink }}"{{ with $no }} style="counter-set:plate {{ . }}"{{ end }}>
             {{- /* 영문 이름과 뒤의 번호(Molmo 3)는 목록에서 한 줄에 둔다. */}}
             <b>{{ replaceRE "([A-Za-z]) ([0-9])" "${1}\u00a0${2}" (partial "journal/meta.html" .).title }}</b>
             {{ if not (or $.home $sameDay) }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ end }}

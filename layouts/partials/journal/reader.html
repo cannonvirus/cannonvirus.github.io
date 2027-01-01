@@ -38,7 +38,13 @@
         <a href="{{ $section.RelPermalink }}#{{ $meta.key }}">{{ $meta.name }} 목록</a>
         {{ $prev := false }}{{ $next := false }}{{ $unit := "글" }}
         {{ if $news }}
-          {{ $prev = .PrevInSection }}{{ $next = .NextInSection }}
+          {{ $list := partial "journal/news-order.html" (dict "section" $section "order" "asc") }}
+          {{- range $i, $p := $list -}}
+            {{- if eq $p $ -}}
+              {{- if gt $i 0 -}}{{- $prev = index $list (sub $i 1) -}}{{- end -}}
+              {{- if lt (add $i 1) (len $list) -}}{{- $next = index $list (add $i 1) -}}{{- end -}}
+            {{- end -}}
+          {{- end -}}
         {{ else }}
           {{ $unit = "화" }}
           {{ with partial "series-pos.html" . }}{{ $prev = .prev }}{{ $next = .next }}{{ end }}
