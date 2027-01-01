@@ -3,6 +3,7 @@ title: "클로드 코드, ‘사람 검토 없이 AI 학습에 쓴다’고 하�
 date: 2026-12-07T09:00:00+09:00
 description: ""
 tags: []
+url: /news/2026-w49-N04/
 week: "2026-W49"
 source_url: "https://xinyadu.github.io/blog/claude-code-sabotage.html"
 article_format: freeform

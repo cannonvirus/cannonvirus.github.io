@@ -3,6 +3,7 @@ title: "구글 Antigravity, 코딩 도중 AI 모델을 바꾸고 여러 에이�
 date: 2026-12-07T09:00:00+09:00
 description: ""
 tags: []
+url: /news/2026-w49-N01/
 week: "2026-W49"
 source_url: "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
 article_format: freeform

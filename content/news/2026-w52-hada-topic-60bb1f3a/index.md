@@ -3,6 +3,7 @@ title: "GitHub Next가 AI 대화창에서 결정할 일을 카드로 꺼낸 이�
 date: 2026-12-28T09:00:00+09:00
 description: ""
 tags: []
+url: /news/2026-w52-N02/
 week: "2026-W52"
 source_url: "https://maggieappleton.com/unreasonable-times"
 article_format: freeform

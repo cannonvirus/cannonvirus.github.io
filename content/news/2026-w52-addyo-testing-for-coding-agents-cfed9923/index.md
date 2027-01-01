@@ -3,6 +3,7 @@ title: "코딩 에이전트에 맡길 일의 범위는 테스트의 질에 달�
 date: 2026-12-28T09:00:00+09:00
 description: ""
 tags: []
+url: /news/2026-w52-N01/
 week: "2026-W52"
 source_url: "https://addyo.substack.com/p/testing-for-coding-agents"
 article_format: freeform

@@ -3,6 +3,7 @@ title: "클로드 에이전트의 중복 작업을 부르는 규칙을 찾는 �
 date: 2026-12-14T09:00:00+09:00
 description: ""
 tags: []
+url: /news/2026-w50-N02/
 week: "2026-W50"
 source_url: "https://claude.dev/blog/unhobbling-agent-harnesses/"
 article_format: freeform

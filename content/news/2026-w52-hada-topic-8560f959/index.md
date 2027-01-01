@@ -3,6 +3,7 @@ title: "산업별 AI, 업무 시스템을 바꾸기 쉬워지면 무엇이 고�
 date: 2026-12-28T09:00:00+09:00
 description: ""
 tags: []
+url: /news/2026-w52-N03/
 week: "2026-W52"
 source_url: "https://insights.euclid.vc/p/dude-who-moved-my-moat"
 article_format: freeform
