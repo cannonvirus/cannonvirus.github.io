@@ -30,6 +30,11 @@ def durations(image):
     return times
 
 
+def metadata(image):
+    """다시 저장할 때 넘겨줄 색 프로필과 촬영·편집 정보. 넘기지 않으면 저장하면서 사라진다."""
+    return {key: image.info[key] for key in ("icc_profile", "exif", "xmp") if image.info.get(key)}
+
+
 def same_pixels(one, two):
     """시간 순서로 견줘 모든 순간의 픽셀이 같은지 본다. 같은 화면이 이어진 프레임은 저장할 때 합쳐질 수 있다."""
     def scenes(image):
@@ -98,7 +103,7 @@ def resave(file):
     out = io.BytesIO()
     with Image.open(io.BytesIO(before)) as image:
         image.save(out, "WEBP", save_all=True, duration=durations(image), loop=image.info["loop"],
-                   lossless=True, quality=100, method=6, kmin=0, kmax=0)
+                   lossless=True, quality=100, method=6, kmin=0, kmax=0, **metadata(image))
     if out.tell() >= len(before):
         return
     with Image.open(io.BytesIO(before)) as one, Image.open(out) as two:
@@ -121,7 +126,7 @@ def convert(file):
         frames = (image.seek(number) or image.convert("RGB") for number in range(image.n_frames))
         first = next(frames)
         first.save(out, "AVIF", save_all=True, append_images=frames, duration=times,
-                   quality=QUALITY, max_threads=2)
+                   quality=QUALITY, max_threads=2, **metadata(image))
     if why := mismatch(file, out):
         sys.exit(f"{file}: {why}")
     replace(file.with_suffix(".avif"), out.getvalue())
