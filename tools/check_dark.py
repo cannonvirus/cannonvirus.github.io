@@ -5,7 +5,7 @@
 
 갤럭시처럼 터치 화면이면서 hover:hover로 답하는 브라우저를 밝은 화면과 강제 다크로 열고, 삽화가 두 화면에서 같은 색인지 본다.
 SVG를 canvas에 그릴 때 색이 바뀌는 삼성 인터넷의 동작도 함께 흉내 낸다.
-삽화가 viewBox 밖으로 나가 잘리는지, 비트맵이 SVG와 같은 그림인지, 글 폴더에 투명하거나 SVG인 그림이 있는지도 본다. 문제가 있으면 목록을 찍고 1로 끝난다.
+삽화가 viewBox 밖으로 나가 잘리는지, 비트맵이 SVG와 같은 그림인지, 글 폴더에 투명하거나 SVG인 그림이 있는지, 본문 애니메이션마다 같은 그림의 AVIF가 있는지도 본다. 문제가 있으면 목록을 찍고 1로 끝난다.
 크로미움의 강제 다크로 흉내 낸 결과라 삼성 인터넷의 색과 똑같지는 않다.
 """
 import functools
@@ -14,11 +14,12 @@ import io
 import pathlib
 import sys
 import threading
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 
+from animation_avif import animated, problem
 from render_prints import FOLDER, render
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -120,6 +121,15 @@ def unsafe_images():
                     yield f"{name}: 투명한 곳이 있어 어두운 바탕에서 선이 묻힌다. 바탕색을 채운다"
 
 
+def unpaired():
+    """AVIF를 만들지 않았거나, WebP를 고치고 AVIF를 다시 만들지 않은 본문 애니메이션."""
+    files = [file for file in sorted((ROOT / "content").rglob("*.webp")) if animated(file)]
+    with ProcessPoolExecutor(4) as pool:
+        for file, why in zip(files, pool.map(problem, files)):
+            if why:
+                yield f"{file.relative_to(ROOT).as_posix()}: {why}. tools/animation_avif.py를 실행한다"
+
+
 def main():
     site = pathlib.Path(sys.argv[1]).resolve()
     pages = sorted("/" + file.parent.relative_to(site).as_posix().strip(".") + "/" for file in site.rglob("index.html")
@@ -131,9 +141,9 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}"
     problems, count = list(unsafe_images()), 0
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(5) as pool:
         light, dark = (pool.submit(run, shots, base, pages, mode) for mode in (False, True))
-        checks = [pool.submit(run, job) for job in (clipped, stale)]
+        checks = [pool.submit(run, job) for job in (clipped, stale)] + [pool.submit(lambda: list(unpaired()))]
         for check in checks:
             problems += check.result()
         light, dark = light.result(), dark.result()
