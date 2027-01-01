@@ -38,7 +38,7 @@
         <a href="{{ $section.RelPermalink }}#{{ $meta.key }}">{{ $meta.name }} 목록</a>
         {{ $prev := false }}{{ $next := false }}{{ $unit := "글" }}
         {{ if $news }}
-          {{ $list := partial "journal/news-order.html" (dict "section" $section "order" "asc") }}
+          {{ $list := partial "journal/news-order.html" (dict "pages" $section.RegularPages "order" "asc") }}
           {{- range $i, $p := $list -}}
             {{- if eq $p $ -}}
               {{- if gt $i 0 -}}{{- $prev = index $list (sub $i 1) -}}{{- end -}}

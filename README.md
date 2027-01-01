@@ -49,7 +49,7 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 
 개발 용어는 `hugo new content glossary/용어이름/index.md`로 시작한다. `title`은 용어명, `english`는 영문 표기, `question`은 처음 든 질문, `description`은 그 상황의 설명이다. `examples`에 두 사례의 제목(`label`)과 내용(`text`)을 적고 본문에 이해한 뜻을 쓴다. 예시에 마크다운 그림도 쓸 수 있다.
 
-발행일이 지난 공개 글이 한 편이면 개발 용어 메뉴에서 글로 바로 이동한다. 두 편부터는 목록으로 연결한다. 개발 용어 글은 홈 본문에 나오지 않고 위쪽 메뉴에서 연다. 홈의 주간 AI 읽기는 최신순 최근 네 주를 날짜 단추로 골라 주마다 4편까지 보여 주고, 전체 글은 `/news/`에 있다. 같은 날 글은 주소 번호(N01, N02…)순으로 놓고 화면의 Nº에도 그 번호를 쓰며, 글 끝의 이전·다음 글도 이 차례를 따른다(`layouts/partials/journal/news-order.html`). 주는 발행일(그 주 다음 월요일)을 `26.12.28`처럼 적어 부르고, 글 머리에도 같은 표기를 쓴다. 주를 바꿔도 칸 높이는 가장 긴 주에 맞춰 그대로다.
+발행일이 지난 공개 글이 한 편이면 개발 용어 메뉴에서 글로 바로 이동한다. 두 편부터는 목록으로 연결한다. 개발 용어 글은 홈 본문에 나오지 않고 위쪽 메뉴에서 연다. 홈의 주간 AI 읽기는 최신순 최근 네 주를 날짜 단추로 골라 주마다 4편까지 보여 주고, 전체 글은 `/news/`에 있다. 발행 시각이 같은 글은 주소 번호(N01, N02…)순으로 놓고 화면의 Nº에도 그 번호를 쓰며, 글 끝의 이전·다음 글과 RSS도 이 차례를 따른다(`layouts/partials/journal/news-order.html`). 주는 발행일(그 주 다음 월요일)을 `26.12.28`처럼 적어 부르고, 글 머리에도 같은 표기를 쓴다. 주를 바꿔도 칸 높이는 가장 긴 주에 맞춰 그대로다.
 
 ## 발행 전 삽화 확인
 
@@ -152,7 +152,7 @@ GoatCounter와 Google 애널리틱스(GA4, 태그는 `layouts/partials/head.html
 - 사이트 글꼴(CV Sans·CV Coding·CV Box)의 정의는 `layouts/partials/fonts.html`에 있습니다. `extended_head.html`이 스타일 파일 주소에 내용의 해시를 붙여 실으므로, 고친 내용이 배포 즉시 반영됩니다. `assets/reading.js`도 같습니다.
 - `layouts/partials/extended_head.html`: 스타일 파일, 사이트 글꼴(`fonts.html`), 검색 등록 인증 태그를 출력합니다.
 - 글꼴(2026-10-20): Pretendard와 Nanum Gothic Coding을 CDN에서 받지 않고, 사이트에 쓰인 글자만 남긴 파일(`/fonts/site/`, 굵기 400·700)을 이 사이트에서 보냅니다. CDN은 글자를 조각내 보내 글 한 편에 글꼴 요청 52개, 약 800KB였고, 바꾼 뒤에는 5개, 약 330KB이며 다음 페이지부터는 받지 않습니다. 배포 워크플로가 빌드와 검색 색인 뒤에 `tools/subset_fonts.py`로 다시 만들어 새 글의 글자도 들어갑니다. 이때 글꼴 주소에 내용의 해시(`?v=`)를 붙여, 다시 온 독자의 브라우저에 남은 이전 글꼴로 새 글을 그리지 않게 합니다(2026-12-22). 판화 디자인의 제목 명조(CV Serif)는 Noto Serif KR(굵기 600~900)에서 제목에 나오는 글자만 뽑습니다. 원본은 `assets/fonts/`입니다. 코드 상자의 선 문자(├── 등)는 테마의 Fira Code에 없어 넓은 한글 고정폭 글꼴로 그려지며 줄이 어긋났기 때문에, 같은 Fira Code 5.2에서 선 문자만 뽑은 파일(5KB, CV Box)을 코드 상자에만 더합니다. 두 글꼴은 이름이 예약되어 있어(SIL OFL 1.1 Reserved Font Name) 덜어 낸 파일은 CV Sans(Pretendard)·CV Coding(Nanum Gothic Coding)이라는 이름으로 부릅니다. `static/fonts/site/`는 로컬 미리보기용 기준본이라, 미리보기에서 새 글의 처음 나온 글자만 다른 글꼴로 보일 수 있습니다. 기준본을 새로 만들려면 `hugo -d <폴더>` 뒤에 `python -X utf8 tools/subset_fonts.py <폴더> static/fonts/site`를 실행합니다(fonttools, brotli 필요).
-- 굵은 글씨 보정: `**39%**로`처럼 닫는 별표 앞이 기호이고 뒤에 한글이 붙으면 마크다운이 별표를 그대로 남깁니다. `layouts/partials/bold.html`이 주간 글 본문과 요약(공유 설명, 구조화 데이터, RSS)에서 이런 자리를 굵은 글씨로 바꿉니다. RSS 틀 `layouts/rss.xml`은 이 보정 때문에 두며 나머지 출력은 Hugo 내장 RSS와 같습니다.
+- 굵은 글씨 보정: `**39%**로`처럼 닫는 별표 앞이 기호이고 뒤에 한글이 붙으면 마크다운이 별표를 그대로 남깁니다. `layouts/partials/bold.html`이 주간 글 본문과 요약(공유 설명, 구조화 데이터, RSS)에서 이런 자리를 굵은 글씨로 바꿉니다. RSS 틀 `layouts/rss.xml`은 이 보정과 글 차례(`news-order.html`) 때문에 두며 나머지 출력은 Hugo 내장 RSS와 같습니다.
 - `layouts/robots.txt`: 사이트맵 주소를 포함합니다.
 - 바닥글과 메뉴: 바닥글은 `layouts/_default/baseof.html`이 권리 표기와 소개·RSS·GitHub·맨 위로 링크를 출력합니다. 위쪽 메뉴(`layouts/partials/journal/header.html`)에는 공개한 글이 있는 구역과 개발 용어가 나오고 마지막 항목은 글 검색입니다.
 - `layouts/partials/head.html`: 테마의 head.html을 덮어써 공유 이미지를 글마다 만든 그림으로 바꾸고, 트위터 카드를 큰 그림형으로 합니다.

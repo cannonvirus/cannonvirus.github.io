@@ -1,7 +1,7 @@
 {{ $section := cond .IsHome (site.GetPage "/news") . }}
 {{ $posts := $section.RegularPages.ByDate.Reverse }}
 {{ if eq $section.Section "news" }}
-  {{ $posts = partial "journal/news-order.html" (dict "section" $section "order" "desc") }}
+  {{ $posts = partial "journal/news-order.html" (dict "pages" $section.RegularPages "order" "desc") }}
 {{ end }}
 {{ $keys := slice }}
 {{ $groups := newScratch }}
