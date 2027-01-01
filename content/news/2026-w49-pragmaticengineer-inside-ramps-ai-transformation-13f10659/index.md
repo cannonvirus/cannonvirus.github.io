@@ -3,7 +3,6 @@ title: "램프, 사내 개발자 99%가 쓰는 코딩 AI ‘인스펙트’ 외�
 date: 2026-12-07T09:00:00+09:00
 description: ""
 tags: []
-url: /news/2026-w49-N03/
 week: "2026-W49"
 source_url: "https://newsletter.pragmaticengineer.com/p/inside-ramps-ai-transformation"
 article_format: freeform

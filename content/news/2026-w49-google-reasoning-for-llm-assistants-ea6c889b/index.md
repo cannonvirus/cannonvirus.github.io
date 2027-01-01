@@ -3,7 +3,6 @@ title: "구글 리서치, AI 비서가 한쪽 말만 듣고 상대의 의도를 
 date: 2026-12-07T09:00:00+09:00
 description: ""
 tags: []
-url: /news/2026-w49-N02/
 week: "2026-W49"
 source_url: "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/"
 article_format: freeform

@@ -3,7 +3,6 @@ title: "Molmo 3의 점 찍기와 영역 표시를 vLLM에 옮긴 방법"
 date: 2026-12-21T09:00:00+09:00
 description: ""
 tags: []
-url: /news/2026-w51-N02/
 week: "2026-W51"
 source_url: "https://huggingface.co/blog/allenai/molmo3-vllm"
 article_format: freeform

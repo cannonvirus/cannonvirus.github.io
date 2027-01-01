@@ -3,7 +3,6 @@ title: "AI의 시애틀 상담료 조사 절반 이상에서 검색어에 금액
 date: 2026-12-21T09:00:00+09:00
 description: ""
 tags: []
-url: /news/2026-w51-N01/
 week: "2026-W51"
 source_url: "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
 article_format: freeform

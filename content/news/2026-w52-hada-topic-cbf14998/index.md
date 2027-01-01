@@ -3,7 +3,6 @@ title: "fast.ai 필자가 AI와 함께 문제를 찾자고 제안한 이유"
 date: 2026-12-28T09:00:00+09:00
 description: ""
 tags: []
-url: /news/2026-w52-N05/
 week: "2026-W52"
 source_url: "https://www.fast.ai/posts/2026-12-09-problem-finding/"
 article_format: freeform

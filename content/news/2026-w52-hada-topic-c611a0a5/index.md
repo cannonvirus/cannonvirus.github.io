@@ -3,7 +3,6 @@ title: "AI 에이전트가 스스로 결과를 확인하고 고치게 하는 9�
 date: 2026-12-28T09:00:00+09:00
 description: ""
 tags: []
-url: /news/2026-w52-N04/
 week: "2026-W52"
 source_url: "https://jonathannen.com/principles-of-loop-engineering/"
 article_format: freeform

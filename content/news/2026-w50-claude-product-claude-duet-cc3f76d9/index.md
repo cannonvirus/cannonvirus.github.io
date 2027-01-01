@@ -3,7 +3,6 @@ title: "클로드 듀엣이 회의 준비부터 밀린 연락까지 먼저 챙�
 date: 2026-12-14T09:00:00+09:00
 description: ""
 tags: []
-url: /news/2026-w50-N01/
 week: "2026-W50"
 source_url: "https://claude.com/product/claude-duet"
 article_format: freeform
