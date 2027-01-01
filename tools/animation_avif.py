@@ -6,8 +6,10 @@
 WebP는 일정 간격으로 끼는 전체 화면 저장을 끄고 다시 저장한다. 더 작고 모든 프레임의 픽셀과 재생 시간이 같을 때만 바꾼다.
 """
 import io
+import os
 import pathlib
 import sys
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image, ImageChops
@@ -54,8 +56,10 @@ def gap(one, two):
 
 
 def replace(file, data):
-    """다 쓴 임시 파일로 바꿔치기해, 쓰다가 실패해도 기존 파일이 남게 한다."""
-    temp = file.with_name(file.name + ".tmp")
+    """이름이 겹치지 않는 임시 파일에 다 쓴 뒤 바꿔치기해, 쓰다가 실패해도 기존 파일이 남게 한다."""
+    handle, name = tempfile.mkstemp(dir=file.parent, prefix=file.name + ".", suffix=".tmp")
+    os.close(handle)
+    temp = pathlib.Path(name)
     try:
         temp.write_bytes(data)
         temp.replace(file)
