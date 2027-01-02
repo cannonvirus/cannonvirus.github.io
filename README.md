@@ -47,7 +47,7 @@ Hugo와 Terminal 테마로 만든 GitHub Pages 블로그입니다.
 
 첫 개발일지를 발행하면 홈 맨 위에 최신 글이 나타난다. 홈의 큰 그림은 아래 "판화 디자인"의 삽화이고, 글 폴더의 `cover.png`는 글 본문의 제목 아래에 보인다. 프로젝트별로 묶으려면 머리말에 `series: ["Jipsa"]`처럼 적는다.
 
-개발 용어는 `hugo new content glossary/용어이름/index.md`로 시작한다. `title`은 용어명, `english`는 영문 표기, `question`은 처음 든 질문, `description`은 그 상황의 설명이다. `examples`에 두 사례의 제목(`label`)과 내용(`text`)을 적고 본문에 이해한 뜻을 쓴다. 예시에 마크다운 그림도 쓸 수 있다.
+개발 용어는 `hugo new content glossary/용어이름/index.md`로 시작한다. `title`은 용어명, `english`는 영문 표기, `question`은 개발 용어 메뉴 화면에 보이는 받은 부탁이고 글에는 싣지 않는다. `description`은 글 첫머리에 놓이는 설명이라 질문 없이 읽히게 쓴다. `examples`에 두 사례의 제목(`label`)과 내용(`text`)을 적고 본문에 이해한 뜻을 쓴다. 예시에 마크다운 그림도 쓸 수 있다.
 
 `meaning`은 용어의 한 줄 뜻, `print`는 삽화 이름, `part`는 글 묶음(`content/glossary/_index.md`의 `parts` 가운데 하나)이다. `terms`에는 글에서 함께 설명한 용어를 이름(`name`), 영문(`english`), 한 줄 뜻(`meaning`), 설명한 절의 제목 id(`section`)로 적는다. 본문에 없는 `section`이나 `parts`에 없는 `part`를 적으면 빌드가 멈춘다.
 

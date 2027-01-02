@@ -7,13 +7,7 @@
     {{ partial "press/print.html" . }}
   </div>
   <div class="copy post-body post-content">
-    {{ with .Params.question }}
-      <div class="question">
-        <strong>처음 든 질문</strong>
-        <h2>{{ . }}</h2>
-        {{ with $.Description }}<p>{{ . }}</p>{{ end }}
-      </div>
-    {{ end }}
+    {{ with .Description }}<p class="term-lead">{{ . }}</p>{{ end }}
     {{ with where (.Params.examples | default slice) "text" "ne" "" }}
       <div class="examples">
         {{ range . }}
