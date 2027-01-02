@@ -247,8 +247,7 @@ html:has(dialog.zoom[open]) { overflow:hidden }
 .gl-lead h2 { font-size:clamp(92px,9.6vw,216px); line-height:1.05; margin-top:.12em }
 .gl-lead.long h2 { font-size:clamp(46px,5.4vw,122px); line-height:1.15; margin-top:.25em }
 .gl-lead h2 small { display:block; font-size:clamp(16px,1.3vw,28px); line-height:1.4 }
-.gl-lead h3 { font-size:clamp(25px,2.5vw,52px); margin:.35em 0 .4em }
-.gl-lead h3+p { font-size:clamp(17px,14px + .4vw,24px); line-height:1.6 }
+.gl-lead h2+p { margin-top:.5em; font-size:clamp(17px,14px + .4vw,24px); line-height:1.6 }
 .read-more { display:inline-block; margin-top:1.1em; padding:.65em 1.3em; background:var(--black); color:var(--newsprint); font-weight:700 }
 :where(html:not(.touch)) .gl-lead:hover .read-more { background:var(--red) }
 :where(html:not(.touch)) :is(.gl-row,.gl-term):hover h3 { color:var(--red) }
@@ -259,7 +258,6 @@ html:has(dialog.zoom[open]) { overflow:hidden }
 .gl-row h3 { font-size:clamp(25px,1.9vw,40px) }
 .gl-row small { display:block; font-size:var(--small) }
 .gl-row p,.gl-term p { color:var(--grey); line-height:1.6; text-wrap:pretty }
-.gl-row b { display:block; color:var(--black); font:700 1.16em/1.5 var(--type); letter-spacing:-.03em }
 #find>h2 { font-size:clamp(28px,2.2vw,46px); padding-block:clamp(16px,1.6vw,32px) 10px }
 .gl-cols { columns:3 300px; column-gap:var(--gap) }
 .gl-term { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; align-items:baseline; break-inside:avoid; padding-block:12px; border-bottom:1px solid var(--rule) }

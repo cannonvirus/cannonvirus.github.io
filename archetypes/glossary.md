@@ -5,7 +5,6 @@ meaning: ""
 part: ""
 print: ""
 date: {{ .Date }}
-question: ""
 description: ""
 terms:
   - { name: "", english: "", meaning: "", section: "" }

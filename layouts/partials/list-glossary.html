@@ -24,7 +24,6 @@
       <div>
         <p class="meta"><strong class="label">새 글</strong><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
         <h2>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h2>
-        {{ with .Params.question }}<h3>{{ . }}</h3>{{ end }}
         {{ with .Params.meaning }}<p>{{ . }}</p>{{ end }}
         <span class="read-more">글 읽기　→</span>
       </div>
@@ -41,7 +40,7 @@
             {{ range .Reverse }}
               <a class="gl-row" href="{{ .RelPermalink }}">
                 <h3>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h3>
-                <p>{{ with .Params.question }}<b>{{ . }}</b>{{ end }}{{ .Params.meaning }}</p>
+                <p>{{ .Params.meaning }}</p>
               </a>
             {{ end }}
           </div>

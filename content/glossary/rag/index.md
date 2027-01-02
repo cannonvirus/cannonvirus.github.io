@@ -5,7 +5,6 @@ meaning: "질문에 맞는 문서를 찾아 모델에 함께 주고 답하게 �
 part: "문서를 보고 답한다"
 print: "retriever"
 date: 2027-01-02
-question: "“우리 도움말 보고 답하는 챗봇, 만들 수 있죠?”"
 description: "채팅창에 문서를 붙여넣고 물어본 적이 있다면 이미 손으로 해 본 일이다. RAG는 그 복사와 붙여넣기를 프로그램이 대신하게 만든 것이다."
 terms:
   - { name: "할루시네이션", english: "Hallucination", meaning: "모델이 사실이 아닌 말을 그럴듯하게 하는 일", section: "도움말을-함께-보내면-제대로-답한다" }
