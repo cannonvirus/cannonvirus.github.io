@@ -86,7 +86,9 @@ td { border-bottom:1px solid var(--rule) }
 .copy pre { overflow:auto; background:var(--black); color:var(--newsprint); padding:1.1em 1.3em; line-height:1.6; letter-spacing:normal; font-size:.86em; border-left:8px solid var(--red) }
 .copy code,.copy pre { font-family:var(--mono) }
 .code-title { display:flex; justify-content:space-between; align-items:center; padding:6px 12px; border:2px solid var(--black); border-bottom:0; font:700 14px var(--mono) }
-.code-title+pre { margin-top:0 }
+/* 본문의 문단 간격이 상자 안의 제목 띠와 코드 사이에 끼지 않게 한다. */
+.copy .highlight { border:0 }
+.copy .highlight>* { margin:0 }
 .copy-button { min-height:32px; padding:0 14px; border:2px solid var(--black); background:none; color:inherit; font:700 14px var(--sans); cursor:pointer }
 .copy-button:hover { background:var(--black); color:var(--newsprint) }
 .copy :not(pre)>code { background:var(--ink-wash); border:1px solid var(--rule); padding:1px 5px }
