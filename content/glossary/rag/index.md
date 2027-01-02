@@ -1,9 +1,21 @@
 ---
 title: "RAG"
 english: "Retrieval-Augmented Generation"
+meaning: "질문에 맞는 문서를 찾아 모델에 함께 주고 답하게 하는 방식"
+part: "문서를 보고 답한다"
+print: "retriever"
 date: 2027-01-02
 question: "“우리 도움말 보고 답하는 챗봇, 만들 수 있죠?”"
 description: "만들 수 있다. 채팅창에 문서를 붙여넣고 물어본 적이 있다면 이미 손으로 해 본 일이다. RAG는 그 복사와 붙여넣기를 프로그램이 대신하게 만든 것이다."
+terms:
+  - { name: "할루시네이션", english: "Hallucination", meaning: "모델이 사실이 아닌 말을 그럴듯하게 하는 일", section: "도움말을-함께-보내면-제대로-답한다" }
+  - { name: "컨텍스트", english: "Context", meaning: "모델이 답을 쓰면서 읽는 글 전체", section: "도움말을-함께-보내면-제대로-답한다" }
+  - { name: "임베딩", english: "Embedding", meaning: "글의 뜻을 견줄 수 있게 숫자 목록으로 바꾼 것", section: "환불이라고-쓰지-않아도-찾는다" }
+  - { name: "벡터 DB", english: "Vector DB", meaning: "숫자 목록을 저장하고 가까운 것을 빨리 찾는 저장소", section: "환불이라고-쓰지-않아도-찾는다" }
+  - { name: "청킹", english: "Chunking", meaning: "긴 문서를 찾기 좋은 조각으로 미리 자르는 일", section: "도움말을-잘못-자르면-답도-틀린다" }
+  - { name: "하이브리드 검색", english: "Hybrid Search", meaning: "뜻으로 찾기와 글자로 찾기를 함께 쓰는 검색", section: "손으로-하던-일과-이름" }
+  - { name: "리랭킹", english: "Reranking", meaning: "먼저 찾은 몇 개를 질문에 맞는 순서로 다시 세우는 일", section: "손으로-하던-일과-이름" }
+  - { name: "코사인 유사도", english: "Cosine Similarity", meaning: "두 숫자 목록이 얼마나 비슷한지 나타낸 점수", section: "손으로-하던-일과-이름" }
 examples:
   - label: "고객이 이렇게 묻는다"
     text: "“열흘 전에 1년 치 결제하고 몇 강 들었는데, 돈 돌려받을 수 있어요?”"

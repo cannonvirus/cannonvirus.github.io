@@ -1,9 +1,14 @@
 ---
 title: "{{ replace .File.ContentBaseName "-" " " }}"
 english: ""
+meaning: ""
+part: ""
+print: ""
 date: {{ .Date }}
 question: ""
 description: ""
+terms:
+  - { name: "", english: "", meaning: "", section: "" }
 examples:
   - label: ""
     text: ""

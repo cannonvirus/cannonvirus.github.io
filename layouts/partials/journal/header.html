@@ -7,11 +7,7 @@
       {{ $posts := (site.GetPage .Identifier).RegularPages }}
       {{/* 개발 용어는 글이 없어도 메뉴에 둔다. */}}
       {{ if or $posts (eq .Identifier "glossary") }}
-        {{ $url := .URL }}
-        {{ if and (eq .Identifier "glossary") (eq (len $posts) 1) }}
-          {{ $url = (index $posts 0).RelPermalink }}
-        {{ end }}
-        <a class="{{ .Identifier }}" href="{{ $url }}"{{ if or (eq $.Section .Identifier) (and (eq .Identifier "projects") (eq $.Section "series")) }} aria-current="location"{{ end }}>{{ .Name }}</a>
+        <a class="{{ .Identifier }}" href="{{ .URL }}"{{ if or (eq $.Section .Identifier) (and (eq .Identifier "projects") (eq $.Section "series")) }} aria-current="location"{{ end }}>{{ .Name }}</a>
       {{ end }}
     {{ end }}
     {{ with site.GetPage "/search" }}

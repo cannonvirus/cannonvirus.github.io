@@ -4,7 +4,7 @@
       <strong>{{ .CurrentSection.Title }}</strong>
       <h1>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h1>
     </div>
-    <img src="{{ "dev-terms.svg" | relURL }}" alt="" width="102" height="94">
+    {{ partial "press/print.html" . }}
   </div>
   <div class="copy post-body post-content">
     {{ with .Params.question }}
@@ -27,10 +27,6 @@
     {{ .Content }}
   </div>
   <div class="related" data-pagefind-ignore="all">
-    {{ if gt (len .CurrentSection.RegularPages) 1 }}
-      <a href="{{ .CurrentSection.RelPermalink }}">개발 용어 목록</a>
-    {{ else }}
-      <a href="{{ site.Home.RelPermalink }}">첫 화면으로</a>
-    {{ end }}
+    <a href="{{ .CurrentSection.RelPermalink }}">개발 용어 목록</a>
   </div>
 </article>

@@ -1,13 +1,66 @@
-<div class="narrow glossary">
-  <h1 class="pagehead">{{ .Title }}</h1>
-  {{ if not .RegularPages }}<p>아직 올라온 용어가 없습니다. 첫 글을 준비하고 있습니다.</p>{{ end }}
-  {{ range .RegularPages.ByDate.Reverse }}
-    <a class="rowlink" href="{{ .RelPermalink }}">
+{{- /* 개발 용어 메뉴 화면. 새 글을 판화와 함께 크게 두고, 두 편부터는 묶음(part)별 글 목록을, 맨 아래에는 글에서 설명한 용어를 모은다.
+       용어와 뜻은 글 머리말의 meaning과 terms에서 읽는다. */ -}}
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ $terms := slice }}
+{{ range $post := $posts }}
+  {{ if not (in $.Params.parts .Params.part) }}{{ errorf "%s: part ‘%v’가 content/glossary/_index.md의 parts에 없다" .File.Path .Params.part }}{{ end }}
+  {{ $own := slice (dict "name" .Title "english" .Params.english "meaning" .Params.meaning) }}
+  {{ range $own | append (.Params.terms | default slice) }}
+    {{ $url := $post.RelPermalink }}
+    {{ with .section }}
+      {{ if not ($post.Fragments.Identifiers.Contains .) }}{{ errorf "%s: terms의 section ‘%s’인 제목이 본문에 없다" $post.File.Path . }}{{ end }}
+      {{ $url = printf "%s#%s" $url . }}
+    {{ end }}
+    {{/* 한글을 앞에, 로마자를 뒤에 둔다. */}}
+    {{ $key := printf "%s%s" (cond (findRE `^[A-Za-z]` .name | len | lt 0) "1" "0") (lower .name) }}
+    {{ $terms = $terms | append (dict "name" .name "english" .english "meaning" .meaning "url" $url "from" $post.Title "key" $key) }}
+  {{ end }}
+{{ end }}
+<div class="gl">
+  <h1 class="pagehead">{{ .Title }}{{ if $posts }}<small>글 {{ len $posts }}편 · <a href="#find">용어 {{ len $terms }}개 찾아보기 ↓</a></small>{{ end }}</h1>
+  {{ with index $posts 0 }}
+    <a class="gl-lead{{ if gt (strings.RuneCount .Title) 5 }} long{{ end }}" href="{{ .RelPermalink }}">
+      {{ partial "press/print.html" . }}
       <div>
+        <p class="meta"><strong class="label">새 글</strong><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
         <h2>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h2>
-        {{ with .Params.question }}<p>{{ . }}</p>{{ end }}
+        {{ with .Params.question }}<h3>{{ . }}</h3>{{ end }}
+        {{ with .Params.meaning }}<p>{{ . }}</p>{{ end }}
+        <span class="read-more">글 읽기　→</span>
       </div>
-      {{ partial "journal/icon.html" "diag" }}
     </a>
+  {{ else }}
+    <p>아직 올라온 용어가 없습니다. 첫 글을 준비하고 있습니다.</p>
+  {{ end }}
+  {{ if gt (len $posts) 1 }}
+    {{ range .Params.parts }}
+      {{ with where $posts "Params.part" . }}
+        <section class="week">
+          <div class="stamp"><h2>{{ (index . 0).Params.part }}</h2><p>{{ len . }}편</p></div>
+          <div>
+            {{ range .Reverse }}
+              <a class="gl-row" href="{{ .RelPermalink }}">
+                <h3>{{ .Title }}{{ with .Params.english }} <small lang="en">{{ . }}</small>{{ end }}</h3>
+                <p>{{ with .Params.question }}<b>{{ . }}</b>{{ end }}{{ .Params.meaning }}</p>
+              </a>
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with $terms }}
+    <section id="find">
+      <h2>용어 찾아보기</h2>
+      <div class="gl-cols">
+        {{ range sort . "key" }}
+          <a class="gl-term" href="{{ .url }}">
+            <h3>{{ .name }}{{ with .english }} <small lang="en">{{ . }}</small>{{ end }}</h3>
+            <i>{{ .from }} 글</i>
+            <p>{{ .meaning }}</p>
+          </a>
+        {{ end }}
+      </div>
+    </section>
   {{ end }}
 </div>
